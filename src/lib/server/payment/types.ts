@@ -1,0 +1,31 @@
+export interface CreateOrderInput {
+	kind: 'individual' | 'team';
+	id: string; // identification_number or team_id
+	amount: number; // in rupees
+	name: string;
+	email: string;
+	phone: string;
+	appUrl: string; // base URL for callbacks
+}
+
+// How the browser should proceed to pay.
+export type CreateOrderResult =
+	| { mode: 'redirect'; url: string } // navigate straight to this URL
+	| { mode: 'form'; url: string; fields: Record<string, string> }; // auto-POST these fields
+
+export interface VerifyInput {
+	url: URL;
+	body: Record<string, string>;
+}
+
+export interface VerifyResult {
+	success: boolean;
+	id: string;
+	kind: 'individual' | 'team';
+}
+
+export interface PaymentProvider {
+	name: string;
+	createOrder(input: CreateOrderInput): Promise<CreateOrderResult>;
+	verifyCallback(input: VerifyInput): Promise<VerifyResult>;
+}
