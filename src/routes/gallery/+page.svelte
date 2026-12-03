@@ -11,8 +11,8 @@
 		'/img/gallery/g5.jpg',
 		'/img/gallery/g6.jpg',
 		'/img/gallery/g7.jpg',
-		'/img/gallery/g8.webp',
-		'/img/gallery/g9.webp'
+		'/img/gallery/g8.jpg',
+		'/img/gallery/g9.jpg'
 	];
 </script>
 

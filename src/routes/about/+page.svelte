@@ -10,7 +10,7 @@
 
 <section class="mx-auto max-w-4xl px-4 py-14">
 	<div class="mad-card mb-8 overflow-hidden">
-		<img src="/img/gallery/g1.jpg" alt="Bastar landscape" class="aspect-[16/7] w-full object-cover" />
+		<img src="/img/gallery/g4.jpg" alt="AbujhMAD Marathon participants, Narayanpur" class="aspect-[16/7] w-full object-cover" />
 	</div>
 	<p class="mx-auto max-w-3xl text-lg leading-relaxed text-mad-sand/80">{$t('home.about_body')}</p>
 

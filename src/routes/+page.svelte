@@ -28,7 +28,7 @@
 <section class="relative flex min-h-[90vh] items-center justify-center overflow-hidden">
 	<img
 		src="/img/hero/hero.jpg"
-		alt="Chitrakote Falls, Bastar"
+		alt="AbujhMAD Marathon runners, Narayanpur"
 		class="absolute inset-0 h-full w-full object-cover"
 		fetchpriority="high"
 	/>
@@ -76,7 +76,7 @@
 			<a href="/about" class="btn-outline mt-6">{$t('nav.about')}</a>
 		</div>
 		<div class="mad-card overflow-hidden">
-			<img src="/img/gallery/g5.jpg" alt="Bastar culture" class="aspect-[4/3] h-full w-full object-cover" />
+			<img src="/img/gallery/g1.jpg" alt="AbujhMAD Marathon winners, Narayanpur" class="aspect-[4/3] h-full w-full object-cover" />
 		</div>
 	</div>
 </section>
