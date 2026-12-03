@@ -45,6 +45,9 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'home.stats_runners': 'Runners',
 		'home.stats_prize': 'Prize pool',
 		'home.stats_edition': 'Edition',
+		'home.partners_title': 'Organised & Supported by',
+		'home.watch_title': 'Feel the energy',
+		'home.watch_sub': 'A glimpse of the AbujhMAD Marathon',
 
 		'reg.title': 'Marathon Registration',
 		'reg.choose': 'How do you want to register?',
@@ -138,6 +141,9 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'home.stats_runners': 'धावक',
 		'home.stats_prize': 'इनामी राशि',
 		'home.stats_edition': 'संस्करण',
+		'home.partners_title': 'आयोजन एवं सहयोग',
+		'home.watch_title': 'इस ऊर्जा को महसूस कीजिए',
+		'home.watch_sub': 'अबूझमाड़ मैराथन की एक झलक',
 
 		'reg.title': 'मैराथन रजिस्ट्रेशन',
 		'reg.choose': 'आप कैसे रजिस्टर करना चाहते हैं?',

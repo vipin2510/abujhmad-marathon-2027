@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { t } from '$lib/i18n';
 	import { EVENT, PRIZE_TOTAL_LABEL } from '$lib/config/event';
+	import Partners from '$lib/components/Partners.svelte';
+	import RunnerDivider from '$lib/components/RunnerDivider.svelte';
 
 	const highlights = [
 		{ icon: '🌿', title: 'home.h1_title', body: 'home.h1_body' },
@@ -67,6 +69,8 @@
 	</div>
 </section>
 
+<RunnerDivider />
+
 <!-- About with image -->
 <section class="mx-auto max-w-5xl px-4 py-16">
 	<div class="grid items-center gap-8 md:grid-cols-2">
@@ -99,6 +103,25 @@
 	</div>
 </section>
 
+<!-- Video -->
+<section class="bg-mad-ink">
+	<div class="mx-auto max-w-5xl px-4 py-16">
+		<h2 class="text-center text-3xl font-black text-mad-sand sm:text-4xl">{$t('home.watch_title')}</h2>
+		<p class="mt-2 text-center text-mad-sand/70">{$t('home.watch_sub')}</p>
+		<div class="mad-card mt-8 overflow-hidden">
+			<!-- svelte-ignore a11y_media_has_caption -->
+			<video
+				class="h-full w-full"
+				src="/video/highlights.mp4"
+				poster="/img/video-poster.jpg"
+				controls
+				playsinline
+				preload="none"
+			></video>
+		</div>
+	</div>
+</section>
+
 <!-- Gallery preview -->
 <section class="mx-auto max-w-5xl px-4 py-16">
 	<div class="flex items-end justify-between">
@@ -113,6 +136,8 @@
 		{/each}
 	</div>
 </section>
+
+<Partners />
 
 <!-- CTA band -->
 <section class="relative overflow-hidden border-t border-mad-line">
