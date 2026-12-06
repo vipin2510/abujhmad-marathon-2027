@@ -1,5 +1,7 @@
 <!--
-  FormSection — a titled card that groups related fields (a <fieldset>).
+  FormSection — groups related fields under a heading. Open layout: sections
+  are separated by a hairline and whitespace, not boxed. Without a title it's
+  just a spaced group.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
@@ -14,21 +16,19 @@
 	}: { title?: string; description?: string; icon?: IconName; children: Snippet } = $props();
 </script>
 
-<fieldset class="min-w-0 rounded-surface border border-line bg-surface-raised p-5 sm:p-6">
-	{#if title}
-		<legend class="float-left mb-5 w-full">
-			<span class="flex items-start gap-3">
-				{#if icon}
-					<span class="flex size-10 shrink-0 items-center justify-center rounded-control bg-secondary-soft text-accent">
-						<Icon name={icon} />
-					</span>
-				{/if}
-				<span class="flex flex-col gap-0.5">
+{#if title}
+	<fieldset class="min-w-0 border-t border-line pt-8">
+		<legend class="float-left mb-6 w-full">
+			<span class="flex flex-col gap-1">
+				<span class="flex items-center gap-2.5">
+					{#if icon}<span class="text-accent"><Icon name={icon} size="sm" /></span>{/if}
 					<span class="font-display text-heading font-bold [font-stretch:90%]">{title}</span>
-					{#if description}<span class="text-callout text-text-muted">{description}</span>{/if}
 				</span>
+				{#if description}<span class="text-callout text-text-muted">{description}</span>{/if}
 			</span>
 		</legend>
-	{/if}
-	<div class="clear-both flex flex-col gap-5">{@render children()}</div>
-</fieldset>
+		<div class="clear-both flex flex-col gap-5">{@render children()}</div>
+	</fieldset>
+{:else}
+	<div class="flex min-w-0 flex-col gap-5">{@render children()}</div>
+{/if}

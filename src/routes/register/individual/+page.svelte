@@ -265,7 +265,6 @@
 					optional
 					options={bloodOptions}
 					bind:value={f.blood_group}
-					columns={4}
 					size="sm"
 				/>
 			</FormSection>
@@ -286,7 +285,6 @@
 						label={$t('reg.tshirt_size')}
 						options={sizeOptions}
 						bind:value={f.t_shirt_size}
-						columns={{ base: 3, sm: 5 }}
 						size="sm"
 						error={errors.t_shirt_size}
 					/>
@@ -295,9 +293,7 @@
 
 			<Show below="lg">{@render summary()}</Show>
 
-			<FormSection>
-				<Checkbox bind:checked={f.terms} error={errors.terms}>{$t('reg.terms')}</Checkbox>
-			</FormSection>
+			<Checkbox bind:checked={f.terms} error={errors.terms}>{$t('reg.terms')}</Checkbox>
 		{/if}
 
 		{#if formError}<Alert tone="danger" title={formError} />{/if}

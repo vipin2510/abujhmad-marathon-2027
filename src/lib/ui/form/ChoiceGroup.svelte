@@ -32,16 +32,16 @@
 	const name = $props.id();
 
 	const option = tv({
-		base: 'flex cursor-pointer items-center gap-3 rounded-control border-2 bg-surface-raised transition-colors peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus',
+		base: 'flex cursor-pointer items-center gap-3 border bg-surface-raised transition-[background-color,border-color,box-shadow] duration-150 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus',
 		variants: {
 			size: {
-				sm: 'h-12 justify-center px-3 font-semibold',
-				md: 'min-h-14 px-4 py-3 font-semibold',
-				lg: 'min-h-24 flex-col items-start justify-center gap-1 px-5 py-4'
+				sm: 'h-10 min-w-14 justify-center rounded-chip px-4 text-callout font-semibold',
+				md: 'min-h-14 rounded-control px-4 py-3 font-semibold',
+				lg: 'min-h-24 flex-col items-start justify-center gap-1 rounded-control px-5 py-4'
 			},
 			selected: {
-				true: 'border-action bg-action-soft',
-				false: 'border-line hover:border-line-strong'
+				true: 'border-action bg-action-soft ring-1 ring-action',
+				false: 'border-line-strong/60 hover:border-text-muted'
 			}
 		}
 	});
@@ -52,7 +52,7 @@
 		{label}
 		{#if optional}<span class="font-normal text-text-subtle"> ({$t('common.optional')})</span>{/if}
 	</legend>
-	<div class="grid gap-3 {responsive(columns, (c) => `grid-cols-${c}`)}">
+	<div class={size === 'sm' ? 'flex flex-wrap gap-2' : `grid gap-3 ${responsive(columns, (c) => `grid-cols-${c}`)}`}>
 		{#each options as o (o.value)}
 			<label class="relative">
 				<input type="radio" {name} value={o.value} bind:group={value} class="peer sr-only" />

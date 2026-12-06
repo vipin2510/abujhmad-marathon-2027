@@ -116,9 +116,7 @@
 
 		<Show below="lg">{@render summary()}</Show>
 
-		<FormSection>
-			<Checkbox bind:checked={f.terms} error={errors.terms}>{$t('reg.terms')}</Checkbox>
-		</FormSection>
+		<Checkbox bind:checked={f.terms} error={errors.terms}>{$t('reg.terms')}</Checkbox>
 
 		{#if formError}<Alert tone="danger" title={formError} />{/if}
 
