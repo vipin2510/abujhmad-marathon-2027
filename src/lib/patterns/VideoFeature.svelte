@@ -5,7 +5,7 @@
 	import { t } from '$lib/i18n';
 </script>
 
-<Section tone="sunken" size="content">
+<Section tone="sunken" size="wide">
 	<VStack spacing="xl">
 		<SectionHeading title={$t('home.watch_title')} lead={$t('home.watch_sub')} />
 		<Video src={VIDEO.src} poster={VIDEO.poster} label={$t('home.video_label')} />

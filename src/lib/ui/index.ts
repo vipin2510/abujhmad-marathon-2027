@@ -14,6 +14,7 @@ export { default as Grid } from './layout/Grid.svelte';
 export { default as GridItem } from './layout/GridItem.svelte';
 export { default as Container } from './layout/Container.svelte';
 export { default as Section } from './layout/Section.svelte';
+export { default as Marquee } from './layout/Marquee.svelte';
 export { default as ScrollView } from './layout/ScrollView.svelte';
 export { default as Divider } from './layout/Divider.svelte';
 export { default as Show } from './layout/Show.svelte';

@@ -14,7 +14,7 @@
 	const cls = $derived(
 		boxClasses(
 			props,
-			`flex overflow-x-auto snap-x snap-mandatory overscroll-x-contain scroll-smooth [scrollbar-width:thin] *:shrink-0 *:snap-start ${ITEM[itemWidth]} ${responsive(spacing, space('gap'))}`
+			`flex overflow-x-auto snap-x snap-mandatory overscroll-x-contain scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden *:shrink-0 *:snap-start ${ITEM[itemWidth]} ${responsive(spacing, space('gap'))}`
 		)
 	);
 	const attrs = $derived(splitBox(props));
