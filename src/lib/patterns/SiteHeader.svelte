@@ -13,7 +13,7 @@
 
 <Box as="header" sticky="top" layer="overlay" background="surface" border="bottom">
 	<Container size="wide">
-		<HStack spacing="md" justify="between" paddingY="xs">
+		<HStack spacing="md" justify="between" height="header">
 			<Box href="/" aria-label={$t('nav.home')}><Logo size="sm" /></Box>
 
 			<Show above="lg">

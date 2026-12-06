@@ -45,6 +45,7 @@ export { default as StepProgress } from './form/StepProgress.svelte';
 export { default as Alert } from './feedback/Alert.svelte';
 export { default as Disclosure } from './presentation/Disclosure.svelte';
 export { default as Sheet } from './presentation/Sheet.svelte';
+export { default as Dock } from './presentation/Dock.svelte';
 
 // system
 export { default as Head } from './system/Head.svelte';

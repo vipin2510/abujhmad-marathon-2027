@@ -13,7 +13,8 @@
 		variants: {
 			variant: {
 				primary: 'bg-action text-on-action hover:bg-action-hover',
-				secondary: 'border border-line-strong text-text hover:border-text hover:bg-surface-sunken',
+				secondary: 'bg-secondary-soft text-accent hover:bg-secondary-soft-hover',
+				outline: 'border border-line-strong text-text hover:border-text hover:bg-surface-sunken',
 				ghost: 'text-accent hover:bg-surface-sunken',
 				contrast: 'bg-paper text-ink hover:bg-white',
 				onMedia: 'border border-white/50 text-white hover:bg-white/10'
@@ -41,7 +42,7 @@
 		onclick,
 		children
 	}: {
-		variant?: 'primary' | 'secondary' | 'ghost' | 'contrast' | 'onMedia';
+		variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'contrast' | 'onMedia';
 		size?: 'sm' | 'md' | 'lg';
 		full?: boolean;
 		href?: string;

@@ -233,7 +233,8 @@ No backend/API changes in this revamp; security fixes stay a separate track.
 
 | Change… | Edit |
 |---|---|
-| A colour, radius, font size | `src/lib/ui/tokens/tokens.css` |
+| A colour, radius, font size | `src/lib/ui/tokens/tokens.css` (primary red = `--action`, secondary green = `--accent`) |
+| Scroll reveal / parallax timing | `src/lib/ui/tokens/motion.css`; opt a view in with `reveal` or `reveal="stagger"` (Sections reveal by default) |
 | The spacing scale (all gaps/paddings) | `src/lib/ui/tokens/scale.ts` |
 | How every button / field / text style looks | the component in `src/lib/ui/` |
 | Home section order | `src/lib/content/home.ts` |

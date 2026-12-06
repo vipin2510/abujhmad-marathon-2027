@@ -255,7 +255,7 @@
 
 	<HStack spacing="sm">
 		{#if step > 1}
-			<Button variant="secondary" size="lg" icon="chevron-left" onclick={back} disabled={submitting}>
+			<Button variant="outline" size="lg" icon="chevron-left" onclick={back} disabled={submitting}>
 				{$t('common.back')}
 			</Button>
 		{/if}

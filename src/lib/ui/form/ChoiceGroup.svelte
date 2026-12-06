@@ -37,7 +37,7 @@
 				lg: 'min-h-24 flex-col items-start justify-center gap-1 px-5 py-4'
 			},
 			selected: {
-				true: 'border-action bg-success-soft',
+				true: 'border-action bg-action-soft',
 				false: 'border-line hover:border-line-strong'
 			}
 		}
@@ -59,7 +59,7 @@
 						{/if}
 					</span>
 					{#if value === o.value && size !== 'sm'}
-						<span class="ml-auto text-accent {size === 'lg' ? 'absolute top-4 right-4' : ''}">
+						<span class="ml-auto text-action {size === 'lg' ? 'absolute top-4 right-4' : ''}">
 							<Icon name="success" />
 						</span>
 					{/if}

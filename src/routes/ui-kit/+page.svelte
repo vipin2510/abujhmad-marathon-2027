@@ -63,6 +63,7 @@
 			<HStack spacing="sm" wrap>
 				<Button>Primary</Button>
 				<Button variant="secondary">Secondary</Button>
+				<Button variant="outline">Outline</Button>
 				<Button variant="ghost" iconEnd="chevron-right">Ghost</Button>
 				<Button loading>Loading</Button>
 				<Button disabled>Disabled</Button>

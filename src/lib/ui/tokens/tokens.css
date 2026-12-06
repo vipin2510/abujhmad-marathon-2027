@@ -22,9 +22,12 @@
 	--p-raised: #111513;
 	--p-raised-2: #1a201d;
 	--p-line-dark: #28302b;
-	--p-mint: #8ef0b8;
-	--p-forest: #1f7a3d;
-	--p-forest-deep: #175e2f;
+	--p-red: #c4291f; /* primary — the logo's figure red */
+	--p-red-deep: #a3201a;
+	--p-red-bright: #d23a2e; /* primary on black */
+	--p-sage: #78d6a0; /* secondary on black */
+	--p-forest: #1e6b3a; /* secondary — the logo's tree green */
+	--p-forest-deep: #175530;
 	--p-earth: #7a1414;
 	--p-earth-deep: #5c0e0e;
 	--p-sand: #e9e2d0;
@@ -51,27 +54,36 @@
 	--text-on-strong: var(--p-sand);
 	--text-on-media: var(--p-white);
 
-	--accent: light-dark(var(--p-forest), var(--p-mint));
-	--action: light-dark(var(--p-forest), var(--p-mint));
-	--action-hover: light-dark(var(--p-forest-deep), #a9f5c9);
-	--on-action: light-dark(var(--p-white), var(--p-black));
+	/* primary = red: every call to action, selection, progress */
+	--action: light-dark(var(--p-red), var(--p-red-bright));
+	--action-hover: light-dark(var(--p-red-deep), var(--p-red));
+	--on-action: var(--p-white);
+	--action-soft: light-dark(rgb(196 41 31 / 0.08), rgb(210 58 46 / 0.16));
+
+	/* secondary = green: supporting information — icons, figures, links, success */
+	--accent: light-dark(var(--p-forest), var(--p-sage));
+	--secondary-soft: light-dark(rgb(30 107 58 / 0.1), rgb(120 214 160 / 0.12));
+	--secondary-soft-hover: light-dark(rgb(30 107 58 / 0.16), rgb(120 214 160 / 0.2));
 
 	--line: light-dark(var(--p-line-light), var(--p-line-dark));
 	--line-strong: light-dark(rgb(23 26 24 / 0.35), rgb(233 226 208 / 0.35));
 
 	--danger: light-dark(var(--p-danger-light), var(--p-danger-dark));
 	--danger-soft: light-dark(rgb(180 35 24 / 0.08), rgb(255 107 107 / 0.12));
-	--success: light-dark(var(--p-forest), var(--p-mint));
-	--success-soft: light-dark(rgb(31 122 61 / 0.08), rgb(142 240 184 / 0.1));
+	--success: light-dark(var(--p-forest), var(--p-sage));
+	--success-soft: var(--secondary-soft);
 
 	--bib: var(--p-earth);
 	--bib-ink: var(--p-bib);
 
-	--figure: light-dark(var(--p-earth), #a51f1f);
+	--figure: light-dark(var(--p-red), var(--p-red-bright));
 	--figure-detail: light-dark(var(--p-ink), var(--p-sand));
-	--figure-leaf: light-dark(var(--p-forest), #3fbf7a);
+	--figure-leaf: light-dark(var(--p-forest), var(--p-sage));
 
-	--focus: light-dark(var(--p-forest), var(--p-mint));
+	--focus: var(--action);
+
+	/* layout */
+	--header-h: 3.75rem;
 
 	/* ---- type ---- */
 	--leading-body: 1.6;
@@ -104,6 +116,9 @@
 	--color-action: var(--action);
 	--color-action-hover: var(--action-hover);
 	--color-on-action: var(--on-action);
+	--color-action-soft: var(--action-soft);
+	--color-secondary-soft: var(--secondary-soft);
+	--color-secondary-soft-hover: var(--secondary-soft-hover);
 	--color-line: var(--line);
 	--color-line-strong: var(--line-strong);
 	--color-danger: var(--danger);
@@ -145,14 +160,19 @@
 
 /* ---- figure palettes on photos / on the earth surface ---- */
 .figure-on-media {
-	--figure: #b52222;
+	--figure: var(--p-red-bright);
 	--figure-detail: #ffffff;
-	--figure-leaf: #4fd08a;
+	--figure-leaf: var(--p-sage);
 }
 .figure-on-strong {
 	--figure: #3d0808;
 	--figure-detail: var(--p-sand);
-	--figure-leaf: var(--p-mint);
+	--figure-leaf: var(--p-sage);
+}
+
+::selection {
+	background: var(--action);
+	color: var(--on-action);
 }
 
 /* ---- theme-conditional visibility (logo swap etc.) ---- */

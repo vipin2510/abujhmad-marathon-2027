@@ -37,7 +37,7 @@
 	};
 
 	const cls = $derived(
-		boxClasses(props, `relative grid grid-cols-1 grid-rows-1 *:col-start-1 *:row-start-1 *:min-w-0 ${PLACE[align]}`)
+		boxClasses(props, `relative isolate grid grid-cols-1 grid-rows-1 *:col-start-1 *:row-start-1 *:min-w-0 ${PLACE[align]}`)
 	);
 	const attrs = $derived(splitBox(props));
 </script>

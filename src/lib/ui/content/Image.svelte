@@ -1,6 +1,8 @@
 <!--
   Image — `alt` is required (pass "" only for purely decorative images).
-  `fill` makes it cover its ZStack layer.
+  `fill` makes it fill its cell. `backdrop` pins it behind a ZStack's other
+  layers without letting the photo's own size dictate the stack's height.
+  `parallax` lets it drift slower than the page while scrolling.
 -->
 <script lang="ts">
 	import { cn } from '../utils/tv';
@@ -13,6 +15,8 @@
 		ratio = 'auto',
 		fit = 'cover',
 		fill = false,
+		backdrop = false,
+		parallax = false,
 		radius = 'none',
 		priority = false,
 		width,
@@ -24,6 +28,8 @@
 		ratio?: Ratio;
 		fit?: 'cover' | 'contain';
 		fill?: boolean;
+		backdrop?: boolean;
+		parallax?: boolean;
 		radius?: Radius;
 		priority?: boolean;
 		width?: number;
@@ -60,7 +66,8 @@
 	decoding="async"
 	class={cn(
 		'block',
-		fill ? 'h-full w-full' : 'w-full',
+		backdrop ? 'absolute inset-0 -z-10 h-full w-full' : fill ? 'h-full w-full' : 'w-full',
+		parallax && 'parallax will-change-transform',
 		fit === 'cover' ? 'object-cover' : 'object-contain',
 		FOCUS[focus],
 		RATIO[ratio],

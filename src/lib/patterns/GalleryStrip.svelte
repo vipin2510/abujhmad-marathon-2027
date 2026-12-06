@@ -12,7 +12,7 @@
 				<Button href="/gallery" variant="ghost" iconEnd="chevron-right">{$t('home.gallery_link')}</Button>
 			{/snippet}
 		</SectionHeading>
-		<ScrollView itemWidth="lg" aria-label={$t('home.gallery_title')}>
+		<ScrollView itemWidth="lg" reveal="stagger" aria-label={$t('home.gallery_title')}>
 			{#each GALLERY_PREVIEW as src, i (src)}
 				<Image {src} alt={$t('gallery.photo_alt', { n: i + 1 })} ratio="3/2" radius="media" />
 			{/each}

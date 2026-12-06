@@ -18,7 +18,7 @@
 </script>
 
 <Section size="wide" paddingY={{ base: 'xl', md: '2xl' }} border="bottom" aria-label={$t('home.facts_label')}>
-	<Grid columns={{ base: 1, sm: 2, lg: 4 }} spacing="lg">
+	<Grid columns={{ base: 1, sm: 2, lg: 4 }} spacing="lg" reveal="stagger">
 		{#each facts as fact (fact.icon)}
 			<HStack spacing="sm" align="start">
 				<Icon name={fact.icon} size="lg" tone="accent" />

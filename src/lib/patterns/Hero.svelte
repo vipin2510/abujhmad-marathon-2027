@@ -10,9 +10,9 @@
 	import { t, locale } from '$lib/i18n';
 </script>
 
-<ZStack as="section" height="hero" background="scrim" aria-label={$t('home.tagline')}>
-	<Image src={HERO_IMAGE} alt={$t('home.hero_alt')} fill priority focus="top" />
-	<Box background="media-fade" />
+<ZStack as="section" height="hero" background="scrim" clip aria-label={$t('home.tagline')}>
+	<Image src={HERO_IMAGE} alt={$t('home.hero_alt')} backdrop parallax priority focus="top" />
+	<Box background="media-fade" height="full" />
 	<VStack justify="end" spacing="none">
 		<Container size="wide" paddingBottom={{ base: 'lg', md: '2xl' }}>
 			<VStack spacing="lg" align="start">

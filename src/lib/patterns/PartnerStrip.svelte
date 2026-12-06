@@ -7,7 +7,7 @@
 <Section size="wide" border="top">
 	<VStack spacing="lg">
 		<Text variant="heading" as="h2">{$t('home.partners_title')}</Text>
-		<Grid as="ul" columns={{ base: 2, sm: 3, lg: 5 }} spacing="sm">
+		<Grid as="ul" columns={{ base: 2, sm: 3, lg: 5 }} spacing="sm" reveal="stagger">
 			{#each PARTNERS as p (p.src)}
 				<Box as="li" background="raised" border radius="control" padding="md">
 					<Image src={p.src} alt={p.alt} ratio="3/2" fit="contain" />

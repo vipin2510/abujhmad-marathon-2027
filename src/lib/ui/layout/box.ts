@@ -2,6 +2,7 @@ import type { HTMLAttributes } from 'svelte/elements';
 import type { Snippet } from 'svelte';
 import { responsive, space, type Responsive, type Space } from '../tokens/scale';
 import { tv, cn } from '../utils/tv';
+import { revealAttrs, type Reveal } from '../system/reveal';
 
 export type Background =
 	| 'none'
@@ -32,10 +33,12 @@ export interface BoxProps extends Omit<HTMLAttributes<HTMLElement>, 'class' | 's
 	shrink?: boolean;
 	clip?: boolean;
 	width?: 'auto' | 'full' | 'fit';
-	height?: 'auto' | 'full' | 'screen' | 'hero';
+	height?: 'auto' | 'full' | 'screen' | 'hero' | 'header';
 	textAlign?: Responsive<TextAlign>;
 	sticky?: 'top' | 'bottom';
 	layer?: 'base' | 'raised' | 'overlay';
+	/** Fade up into place when scrolled into view. 'stagger' reveals each child in turn. */
+	reveal?: Reveal;
 	/** Escape hatch for code inside src/lib/ui only. Patterns/routes must not use it. */
 	class?: string;
 	style?: string;
@@ -77,7 +80,7 @@ const boxStyle = tv({
 		noShrink: { true: 'shrink-0' },
 		clip: { true: 'overflow-hidden' },
 		width: { auto: '', full: 'w-full', fit: 'w-fit' },
-		height: { auto: '', full: 'h-full', screen: 'min-h-dvh', hero: 'min-h-[calc(100svh-4.25rem)] max-h-[1100px]' },
+		height: { auto: '', full: 'h-full', screen: 'min-h-dvh', hero: 'min-h-[max(34rem,calc(100svh-var(--header-h)-1px))]', header: 'h-(--header-h)' },
 		sticky: { top: 'sticky top-0', bottom: 'sticky bottom-0' },
 		layer: { base: '', raised: 'z-10', overlay: 'z-50' }
 	}
@@ -126,6 +129,7 @@ const BOX_KEYS = [
 	'textAlign',
 	'sticky',
 	'layer',
+	'reveal',
 	'class',
 	'children',
 	'ref'
@@ -137,5 +141,6 @@ export function splitBox<T extends Record<string, unknown>>(props: T, own: reado
 	for (const k of Object.keys(props)) {
 		if (!(BOX_KEYS as readonly string[]).includes(k) && !own.includes(k)) rest[k] = props[k];
 	}
+	if (props.reveal) Object.assign(rest, revealAttrs(props.reveal as Reveal));
 	return rest;
 }

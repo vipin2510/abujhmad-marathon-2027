@@ -1,6 +1,7 @@
 <!--
   Section — one page band. Owns the site's vertical rhythm and wraps its
-  content in a Container (unless `bleed`).
+  content in a Container (unless `bleed`). Content fades up as it scrolls in;
+  pass reveal={false} to opt out.
 -->
 <script lang="ts">
 	import Box from './Box.svelte';
@@ -11,6 +12,7 @@
 		tone = 'surface',
 		size = 'content',
 		bleed = false,
+		reveal = true,
 		paddingY = { base: '2xl', md: '3xl' },
 		children,
 		...props
@@ -21,6 +23,6 @@
 	{#if bleed}
 		{@render children?.()}
 	{:else}
-		<Container {size}>{@render children?.()}</Container>
+		<Container {size} {reveal}>{@render children?.()}</Container>
 	{/if}
 </Box>
