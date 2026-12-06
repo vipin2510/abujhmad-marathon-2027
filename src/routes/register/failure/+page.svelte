@@ -1,16 +1,18 @@
 <script lang="ts">
-	import RegBar from '$lib/components/RegBar.svelte';
+	import { Head, VStack, Stack, Text, Button, Illustration } from '$lib/ui';
 	import { t } from '$lib/i18n';
-	import { EVENT } from '$lib/config/event';
 </script>
 
-<svelte:head><title>Payment Failed — {EVENT.name} {EVENT.year}</title></svelte:head>
+<Head title={$t('reg.fail_title')} />
 
-<RegBar />
-
-<div class="mx-auto max-w-md px-4 py-16 text-center">
-	<div class="text-6xl">😕</div>
-	<h1 class="mt-4 font-display text-2xl font-black text-mad-sand">{$t('reg.fail_title')}</h1>
-	<p class="mt-4 text-mad-sand/80">{$t('reg.fail_body')}</p>
-	<a href="/register" class="btn-primary mt-8">{$t('home.cta')}</a>
-</div>
+<VStack spacing="xl" align="center" textAlign="center">
+	<Illustration name="runner" size="lg" />
+	<VStack spacing="xs" align="center">
+		<Text variant="title" as="h1">{$t('reg.fail_title')}</Text>
+		<Text tone="muted" measure>{$t('reg.fail_body')}</Text>
+	</VStack>
+	<Stack axis={{ base: 'v', sm: 'h' }} spacing="sm" width="full" justify="center">
+		<Button href="/register" size="lg">{$t('reg.try_again')}</Button>
+		<Button href="/contact" size="lg" variant="secondary">{$t('nav.contact')}</Button>
+	</Stack>
+</VStack>

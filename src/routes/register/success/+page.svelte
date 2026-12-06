@@ -1,26 +1,33 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import RegBar from '$lib/components/RegBar.svelte';
-	import { t } from '$lib/i18n';
+	import { Head, VStack, Text, Button, Illustration } from '$lib/ui';
+	import BibCard from '$lib/patterns/BibCard.svelte';
 	import { EVENT } from '$lib/config/event';
+	import { formatDate } from '$lib/format';
+	import { t, locale } from '$lib/i18n';
 
 	const id = $derived(page.url.searchParams.get('id') ?? '');
+	const isTeam = $derived(page.url.searchParams.get('kind') === 'team');
 </script>
 
-<svelte:head><title>Registered! — {EVENT.name} {EVENT.year}</title></svelte:head>
+<Head title={$t('reg.success_title')} />
 
-<RegBar />
-
-<div class="mx-auto max-w-md px-4 py-16 text-center">
-	<div class="text-6xl">🎉</div>
-	<h1 class="mt-4 font-display text-3xl font-black text-mad-mint">{$t('reg.success_title')}</h1>
-	<p class="mt-4 text-mad-sand/80">{$t('reg.success_body')}</p>
-	<div class="mad-card mx-auto mt-3 inline-block px-8 py-4">
-		<span class="font-display text-4xl font-black tracking-widest text-mad-sand">{id}</span>
-	</div>
-	<p class="mt-6 text-sm text-mad-sand/70">{$t('reg.success_note')}</p>
-	<p class="mt-2 text-sm text-mad-sand/60">
-		{EVENT.dateLabel} · {EVENT.startPoint}, {EVENT.venue}
-	</p>
-	<a href="/" class="btn-outline mt-8">{$t('nav.home')}</a>
-</div>
+<VStack spacing="xl" align="center" textAlign="center">
+	<Illustration name="drummer" size="lg" />
+	<VStack spacing="xs" align="center">
+		<Text variant="title" as="h1">{$t('reg.success_title')}</Text>
+		<Text tone="muted" measure>{$t('reg.success_body')}</Text>
+	</VStack>
+	<BibCard
+		{id}
+		label={$t(isTeam ? 'reg.team_id_label' : 'reg.id_label')}
+		caption={$t('reg.bib_caption', { dates: $t('schedule.expo.date') })}
+	/>
+	<VStack spacing="2xs" align="center">
+		<Text variant="callout" tone="muted">{$t('reg.success_note')}</Text>
+		<Text variant="callout" tone="muted">
+			{formatDate(EVENT.dateISO, $locale)}, {$t('event.start_point')}, {$t('event.venue')}
+		</Text>
+	</VStack>
+	<Button href="/" variant="secondary">{$t('reg.back_home')}</Button>
+</VStack>

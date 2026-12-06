@@ -1,31 +1,13 @@
 <script lang="ts">
-	import PageTitle from '$lib/components/PageTitle.svelte';
+	import { Head, Section } from '$lib/ui';
+	import PageHeader from '$lib/patterns/PageHeader.svelte';
+	import GalleryGrid from '$lib/patterns/GalleryGrid.svelte';
 	import { t } from '$lib/i18n';
-	import { EVENT } from '$lib/config/event';
-
-	const photos = [
-		'/img/gallery/g1.jpg',
-		'/img/gallery/g2.jpg',
-		'/img/gallery/g3.jpg',
-		'/img/gallery/g4.jpg',
-		'/img/gallery/g5.jpg',
-		'/img/gallery/g6.jpg',
-		'/img/gallery/g7.jpg',
-		'/img/gallery/g8.jpg',
-		'/img/gallery/g9.jpg'
-	];
 </script>
 
-<svelte:head><title>Gallery — {EVENT.name} {EVENT.year}</title></svelte:head>
+<Head title={$t('nav.gallery')} description={$t('gallery.lead')} />
+<PageHeader title={$t('nav.gallery')} lead={$t('gallery.lead')} />
 
-<PageTitle title={$t('nav.gallery')} subtitle="Bastar — nature, culture & the run" />
-
-<section class="mx-auto max-w-5xl px-4 py-14">
-	<div class="columns-2 gap-3 sm:columns-3 [&>*]:mb-3">
-		{#each photos as src (src)}
-			<div class="mad-card overflow-hidden">
-				<img {src} alt="AbujhMAD Marathon" class="w-full object-cover" loading="lazy" />
-			</div>
-		{/each}
-	</div>
-</section>
+<Section size="wide">
+	<GalleryGrid />
+</Section>

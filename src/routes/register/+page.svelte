@@ -1,31 +1,23 @@
 <script lang="ts">
-	import RegBar from '$lib/components/RegBar.svelte';
-	import { t } from '$lib/i18n';
+	import { Head, VStack, Text, LinkCard, Alert } from '$lib/ui';
 	import { EVENT } from '$lib/config/event';
+	import { t } from '$lib/i18n';
 </script>
 
-<svelte:head><title>Register — {EVENT.name} {EVENT.year}</title></svelte:head>
+<Head title={$t('reg.title')} />
 
-<RegBar />
-
-<div class="mx-auto max-w-2xl px-4 py-10">
-	<h1 class="text-center font-display text-3xl font-black text-mad-sand">{$t('reg.title')}</h1>
-	<p class="mt-2 text-center text-mad-sand/70">{$t('reg.choose')}</p>
+<VStack spacing="xl">
+	<VStack spacing="xs">
+		<Text variant="title" as="h1">{$t('reg.title')}</Text>
+		<Text tone="muted">{$t('reg.choose')}</Text>
+	</VStack>
 
 	{#if EVENT.registrationStatus !== 'OPEN'}
-		<div class="mad-card mt-8 p-6 text-center text-mad-sand/80">{$t('reg.closed')}</div>
+		<Alert tone="info" title={$t('reg.closed')} />
 	{:else}
-		<div class="mt-8 grid gap-4 sm:grid-cols-2">
-			<a href="/register/individual" class="mad-card group p-7 text-center hover:border-mad-mint">
-				<div class="text-5xl">🏃</div>
-				<h2 class="mt-4 text-xl font-bold text-mad-mint">{$t('reg.individual')}</h2>
-				<p class="mt-1 text-sm text-mad-sand/70">{$t('reg.individual_sub')}</p>
-			</a>
-			<a href="/register/team" class="mad-card group p-7 text-center hover:border-mad-mint">
-				<div class="text-5xl">👥</div>
-				<h2 class="mt-4 text-xl font-bold text-mad-mint">{$t('reg.team')}</h2>
-				<p class="mt-1 text-sm text-mad-sand/70">{$t('reg.team_sub')}</p>
-			</a>
-		</div>
+		<VStack spacing="sm">
+			<LinkCard href="/register/individual" icon="user" title={$t('reg.individual')} description={$t('reg.individual_sub')} />
+			<LinkCard href="/register/team" icon="users" title={$t('reg.team')} description={$t('reg.team_sub')} />
+		</VStack>
 	{/if}
-</div>
+</VStack>

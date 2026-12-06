@@ -1,24 +1,35 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import RegBar from '$lib/components/RegBar.svelte';
-	import { t } from '$lib/i18n';
 	import {
-		EVENT,
-		PRICING,
-		TSHIRT_SIZES,
-		BLOOD_GROUPS,
-		ID_TYPES,
-		resolveCategory,
-		isFreeDistrict
-	} from '$lib/config/event';
-	import { startPayment } from '$lib/pay';
+		Head,
+		VStack,
+		HStack,
+		Grid,
+		GridItem,
+		Text,
+		Button,
+		Form,
+		TextField,
+		Picker,
+		Checkbox,
+		ChoiceGroup,
+		StepProgress,
+		Alert,
+		PaymentRedirect
+	} from '$lib/ui';
+	import FeeSummary from '$lib/patterns/FeeSummary.svelte';
+	import { t } from '$lib/i18n';
+	import { PRICING, TSHIRT_SIZES, BLOOD_GROUPS, ID_TYPES, resolveCategory, isFreeDistrict } from '$lib/config/event';
+	import { formatRupees } from '$lib/format';
+	import { startPayment, type FormOrder } from '$lib/pay';
 
 	const TOTAL = 3;
 	let step = $state(1);
 	let submitting = $state(false);
-	let errorMsg = $state('');
+	let formError = $state('');
+	let errors = $state<Record<string, string>>({});
+	let order = $state<FormOrder | null>(null);
 
-	// form state
 	let f = $state({
 		mobile: '',
 		gender: '' as '' | 'Male' | 'Female',
@@ -41,7 +52,7 @@
 		terms: false
 	});
 
-	// Narayanpur checkbox auto-fills location
+	// Narayanpur residents: location is known, fill it in.
 	$effect(() => {
 		if (f.is_from_narayanpur) {
 			f.city = 'Narayanpur';
@@ -51,12 +62,21 @@
 	});
 
 	const free = $derived(isFreeDistrict(f.city, f.is_from_narayanpur));
-	const category = $derived(
-		f.city && f.gender ? resolveCategory(f.city, f.gender) : ''
-	);
-	const total = $derived(
-		(free ? 0 : PRICING.registrationFee) + (f.wants_tshirt ? PRICING.tshirtFee : 0)
-	);
+	const category = $derived(f.city && f.gender ? resolveCategory(f.city, f.gender) : '');
+	const fee = $derived(free ? 0 : PRICING.registrationFee);
+	const total = $derived(fee + (f.wants_tshirt ? PRICING.tshirtFee : 0));
+	const feeLines = $derived([
+		{ label: $t('reg.fee_line'), amount: fee },
+		...(f.wants_tshirt ? [{ label: $t('reg.tshirt_line'), amount: PRICING.tshirtFee }] : [])
+	]);
+
+	const genderOptions = $derived([
+		{ value: 'Male', label: $t('reg.male') },
+		{ value: 'Female', label: $t('reg.female') }
+	]);
+	const sizeOptions = TSHIRT_SIZES.map((s) => ({ value: s, label: s }));
+	const bloodOptions = BLOOD_GROUPS.map((b) => ({ value: b, label: b }));
+	const idOptions = ID_TYPES.map((i) => ({ value: i.value, label: i.label }));
 
 	async function lookupPincode() {
 		if (!/^\d{6}$/.test(f.pincode) || f.is_from_narayanpur) return;
@@ -68,294 +88,189 @@
 				f.city = data.district;
 			}
 		} catch {
-			/* ignore */
+			/* manual entry still works */
 		}
 	}
 
-	function validStep(): boolean {
-		errorMsg = '';
-		if (step === 1) {
-			if (f.is_international ? f.mobile.length < 7 : !/^[6-9]\d{9}$/.test(f.mobile)) {
-				errorMsg = $t('reg.phone_err');
-				return false;
-			}
+	function validate(s: number): boolean {
+		const e: Record<string, string> = {};
+		if (s === 1) {
+			const ok = f.is_international ? /^\d{7,15}$/.test(f.mobile) : /^[6-9]\d{9}$/.test(f.mobile);
+			if (!ok) e.mobile = $t(f.is_international ? 'reg.phone_err_intl' : 'reg.phone_err');
 		}
-		if (step === 2) {
-			if (!f.gender) {
-				errorMsg = $t('reg.gender') + ' — ' + $t('common.required');
-				return false;
-			}
+		if (s === 2 && !f.gender) e.gender = $t('reg.gender_err');
+		if (s === 3) {
+			if (!f.first_name.trim()) e.first_name = $t('reg.name_err');
+			if (!f.city.trim()) e.city = $t('reg.city_err');
+			if (f.wants_tshirt && !f.t_shirt_size) e.t_shirt_size = $t('reg.tshirt_size_err');
+			if (!f.terms) e.terms = $t('reg.terms_err');
 		}
-		if (step === 3) {
-			if (!f.first_name || !f.city) {
-				errorMsg = $t('common.required');
-				return false;
-			}
-		}
-		return true;
+		errors = e;
+		return Object.keys(e).length === 0;
 	}
 
-	function next() {
-		if (validStep()) step = Math.min(TOTAL, step + 1);
-	}
 	function back() {
-		errorMsg = '';
+		errors = {};
+		formError = '';
 		step = Math.max(1, step - 1);
 	}
 
+	function onsubmit() {
+		formError = '';
+		if (!validate(step)) return;
+		if (step < TOTAL) step += 1;
+		else submit();
+	}
+
 	async function submit() {
-		if (!f.terms) {
-			errorMsg = $t('reg.terms');
-			return;
-		}
-		if (!validStep()) return;
 		submitting = true;
-		errorMsg = '';
 		try {
+			const { terms: _terms, ...body } = f;
 			const res = await fetch('/api/register', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					first_name: f.first_name,
-					last_name: f.last_name,
-					email: f.email,
-					mobile: f.mobile,
-					gender: f.gender,
-					date_of_birth: f.date_of_birth,
-					pincode: f.pincode,
-					state: f.state,
-					city: f.city,
-					blood_group: f.blood_group,
-					emergency_contact_name: f.emergency_contact_name,
-					emergency_contact_number: f.emergency_contact_number,
-					id_type: f.id_type,
-					govt_id: f.govt_id,
-					wants_tshirt: f.wants_tshirt,
-					t_shirt_size: f.t_shirt_size,
-					is_from_narayanpur: f.is_from_narayanpur,
-					is_international: f.is_international
-				})
+				body: JSON.stringify(body)
 			});
 			if (!res.ok) throw new Error('register failed');
 			const data = await res.json();
+			const name = `${f.first_name} ${f.last_name}`.trim();
 
 			if (data.amount === 0) {
-				// free path — confirm & finish, no gateway
 				fetch('/api/send-confirmation', {
 					method: 'POST',
 					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify({
-						id: data.id,
-						name: `${f.first_name} ${f.last_name}`.trim(),
-						email: f.email,
-						phone: f.mobile,
-						category: data.race_category
-					})
+					body: JSON.stringify({ id: data.id, name, email: f.email, phone: f.mobile, category: data.race_category })
 				});
 				goto(`/register/success?id=${encodeURIComponent(data.id)}&kind=individual`);
 				return;
 			}
 
-			await startPayment({
+			order = await startPayment({
 				kind: 'individual',
 				id: data.id,
 				amount: data.amount,
-				name: `${f.first_name} ${f.last_name}`.trim(),
+				name,
 				email: f.email,
 				phone: f.mobile
 			});
 		} catch (e) {
 			console.error(e);
-			errorMsg = 'Something went wrong. Please try again.';
+			formError = $t('reg.error_generic');
 			submitting = false;
 		}
 	}
 </script>
 
-<svelte:head><title>Register — {EVENT.name} {EVENT.year}</title></svelte:head>
+<Head title={$t('reg.title')} />
 
-<RegBar />
-
-<div class="mx-auto max-w-xl px-4 py-6">
-	<!-- progress -->
-	<div class="mb-6">
-		<div class="mb-2 flex items-center justify-between text-sm text-mad-sand/60">
-			<span>{$t('reg.step')} {step} {$t('reg.of')} {TOTAL}</span>
-			<a href="/register" class="hover:text-mad-mint">✕</a>
-		</div>
-		<div class="h-2 w-full overflow-hidden rounded-full bg-mad-line">
-			<div
-				class="h-full rounded-full bg-mad-mint transition-all"
-				style="width: {(step / TOTAL) * 100}%"
-			></div>
-		</div>
-	</div>
+<Form {onsubmit} spacing="xl" label={$t('reg.title')}>
+	<StepProgress current={step} total={TOTAL} label={$t('reg.step_label', { n: step, total: TOTAL })} />
 
 	{#if step === 1}
-		<h2 class="font-display text-2xl font-black text-mad-sand">{$t('reg.phone_title')}</h2>
-		<p class="mt-1 text-mad-sand/70">{$t('reg.phone_sub')}</p>
-		<div class="mt-6">
-			<label class="mad-label" for="mobile">{$t('reg.phone_label')}</label>
-			<input
-				id="mobile"
-				class="mad-input"
+		<VStack spacing="lg">
+			<VStack spacing="2xs">
+				<Text variant="title" as="h1">{$t('reg.phone_title')}</Text>
+				<Text tone="muted">{$t('reg.phone_sub')}</Text>
+			</VStack>
+			<TextField
+				label={$t('reg.phone_label')}
 				type="tel"
 				inputmode="numeric"
-				maxlength="15"
+				autocomplete="tel-national"
+				maxlength={15}
+				prefix={f.is_international ? undefined : '+91'}
 				bind:value={f.mobile}
-				placeholder="9876543210"
+				error={errors.mobile}
 			/>
-		</div>
-		<label class="mt-4 flex items-center gap-3 text-mad-sand/80">
-			<input type="checkbox" class="h-5 w-5" bind:checked={f.is_international} />
-			{$t('reg.international')}
-		</label>
+			<Checkbox bind:checked={f.is_international}>{$t('reg.international')}</Checkbox>
+		</VStack>
 	{:else if step === 2}
-		<h2 class="font-display text-2xl font-black text-mad-sand">{$t('reg.details_title')}</h2>
-		<div class="mt-6">
-			<span class="mad-label">{$t('reg.gender')}</span>
-			<div class="grid grid-cols-2 gap-3">
-				<button type="button" class="mad-choice" data-selected={f.gender === 'Male'} onclick={() => (f.gender = 'Male')}>
-					👨 {$t('reg.male')}
-				</button>
-				<button type="button" class="mad-choice" data-selected={f.gender === 'Female'} onclick={() => (f.gender = 'Female')}>
-					👩 {$t('reg.female')}
-				</button>
-			</div>
-		</div>
-		<label class="mt-5 flex items-center gap-3 text-mad-sand/80">
-			<input type="checkbox" class="h-5 w-5" bind:checked={f.is_from_narayanpur} />
-			{$t('reg.from_narayanpur')}
-		</label>
-		{#if f.is_from_narayanpur}
-			<p class="mt-2 rounded-xl bg-mad-mint/10 p-3 text-sm text-mad-mint">
-				✓ {$t('reg.free')} — Narayanpur
-			</p>
-		{/if}
-	{:else if step === 3}
-		<h2 class="font-display text-2xl font-black text-mad-sand">{$t('reg.details_title')}</h2>
-		<div class="mt-5 grid gap-4 sm:grid-cols-2">
-			<div>
-				<label class="mad-label" for="fn">{$t('reg.first_name')}</label>
-				<input id="fn" class="mad-input" bind:value={f.first_name} />
-			</div>
-			<div>
-				<label class="mad-label" for="ln">{$t('reg.last_name')}</label>
-				<input id="ln" class="mad-input" bind:value={f.last_name} />
-			</div>
-			<div class="sm:col-span-2">
-				<label class="mad-label" for="em">{$t('reg.email')}</label>
-				<input id="em" class="mad-input" type="email" bind:value={f.email} />
-			</div>
-			<div>
-				<label class="mad-label" for="dob">{$t('reg.dob')}</label>
-				<input id="dob" class="mad-input" type="date" bind:value={f.date_of_birth} />
-			</div>
-			<div>
-				<label class="mad-label" for="pin">{$t('reg.pincode')}</label>
-				<input
-					id="pin"
-					class="mad-input"
+		<VStack spacing="lg">
+			<Text variant="title" as="h1">{$t('reg.about_title')}</Text>
+			<ChoiceGroup label={$t('reg.gender')} options={genderOptions} bind:value={f.gender} error={errors.gender} />
+			<Checkbox bind:checked={f.is_from_narayanpur} hint={$t('reg.from_narayanpur_hint')}>
+				{$t('reg.from_narayanpur')}
+			</Checkbox>
+		</VStack>
+	{:else}
+		<VStack spacing="xl">
+			<VStack spacing="2xs">
+				<Text variant="title" as="h1">{$t('reg.details_title')}</Text>
+				<Text tone="muted">{$t('reg.details_sub')}</Text>
+			</VStack>
+
+			<Grid columns={{ base: 1, sm: 2 }} spacing="md">
+				<TextField label={$t('reg.first_name')} autocomplete="given-name" bind:value={f.first_name} error={errors.first_name} />
+				<TextField label={$t('reg.last_name')} autocomplete="family-name" optional bind:value={f.last_name} />
+				<GridItem span={{ base: 1, sm: 2 }}>
+					<TextField label={$t('reg.email')} type="email" autocomplete="email" optional bind:value={f.email} />
+				</GridItem>
+				<TextField label={$t('reg.dob')} optional type="date" autocomplete="bday" bind:value={f.date_of_birth} />
+				<TextField
+					label={$t('reg.pincode')}
 					inputmode="numeric"
-					maxlength="6"
+					autocomplete="postal-code"
+					maxlength={6}
+					hint={$t('reg.pincode_hint')}
 					bind:value={f.pincode}
 					onblur={lookupPincode}
 					disabled={f.is_from_narayanpur}
 				/>
-			</div>
-			<div>
-				<label class="mad-label" for="st">{$t('reg.state')}</label>
-				<input id="st" class="mad-input" bind:value={f.state} disabled={f.is_from_narayanpur} />
-			</div>
-			<div>
-				<label class="mad-label" for="ci">{$t('reg.city')}</label>
-				<input id="ci" class="mad-input" bind:value={f.city} disabled={f.is_from_narayanpur} />
-			</div>
-			<div>
-				<label class="mad-label" for="bg">{$t('reg.blood_group')}</label>
-				<select id="bg" class="mad-input" bind:value={f.blood_group}>
-					<option value="">—</option>
-					{#each BLOOD_GROUPS as bg (bg)}<option value={bg}>{bg}</option>{/each}
-				</select>
-			</div>
-			<div>
-				<label class="mad-label" for="ecn">{$t('reg.emergency_name')}</label>
-				<input id="ecn" class="mad-input" bind:value={f.emergency_contact_name} />
-			</div>
-			<div>
-				<label class="mad-label" for="ecp">{$t('reg.emergency_phone')}</label>
-				<input id="ecp" class="mad-input" inputmode="numeric" maxlength="10" bind:value={f.emergency_contact_number} />
-			</div>
-			<div>
-				<label class="mad-label" for="idt">{$t('reg.id_type')}</label>
-				<select id="idt" class="mad-input" bind:value={f.id_type}>
-					<option value="">—</option>
-					{#each ID_TYPES as it (it.value)}<option value={it.value}>{it.label}</option>{/each}
-				</select>
-			</div>
-			<div>
-				<label class="mad-label" for="gid">{$t('reg.govt_id')}</label>
-				<input id="gid" class="mad-input" bind:value={f.govt_id} />
-			</div>
-		</div>
+				<TextField label={$t('reg.state')} bind:value={f.state} disabled={f.is_from_narayanpur} />
+				<TextField label={$t('reg.city')} bind:value={f.city} disabled={f.is_from_narayanpur} error={errors.city} />
+				<Picker label={$t('reg.blood_group')} options={bloodOptions} bind:value={f.blood_group} />
+				<TextField label={$t('reg.emergency_name')} bind:value={f.emergency_contact_name} />
+				<TextField label={$t('reg.emergency_phone')} type="tel" inputmode="numeric" maxlength={10} bind:value={f.emergency_contact_number} />
+				<Picker label={$t('reg.id_type')} options={idOptions} bind:value={f.id_type} />
+				<TextField label={$t('reg.govt_id')} bind:value={f.govt_id} />
+			</Grid>
 
-		{#if category}
-			<div class="mad-card mt-5 p-4">
-				<div class="text-sm text-mad-sand/60">{$t('reg.category')}</div>
-				<div class="mt-1 font-bold text-mad-mint">{category}</div>
-			</div>
-		{/if}
-
-		<!-- T-shirt add-on -->
-		<div class="mad-card mt-4 p-4">
-			<label class="flex items-center gap-3 text-mad-sand">
-				<input type="checkbox" class="h-5 w-5" bind:checked={f.wants_tshirt} />
-				{$t('reg.want_tshirt')} (+₹{PRICING.tshirtFee})
-			</label>
-			{#if f.wants_tshirt}
-				<div class="mt-3 flex flex-wrap gap-2">
-					{#each TSHIRT_SIZES as sz (sz)}
-						<button
-							type="button"
-							class="mad-choice !px-4 !py-2"
-							data-selected={f.t_shirt_size === sz}
-							onclick={() => (f.t_shirt_size = sz)}
-						>
-							{sz}
-						</button>
-					{/each}
-				</div>
+			{#if category}
+				<Alert tone="success" title={$t('reg.category')}>{category}</Alert>
 			{/if}
-		</div>
 
-		<!-- total + terms -->
-		<div class="mad-card mt-4 flex items-center justify-between p-4">
-			<span class="font-semibold text-mad-sand">{$t('reg.total')}</span>
-			<span class="font-display text-2xl font-black text-mad-mint">
-				{total === 0 ? $t('reg.free') : `₹${total}`}
-			</span>
-		</div>
-		<label class="mt-4 flex items-start gap-3 text-sm text-mad-sand/80">
-			<input type="checkbox" class="mt-1 h-5 w-5" bind:checked={f.terms} />
-			{$t('reg.terms')}
-		</label>
+			<VStack spacing="sm">
+				<Checkbox bind:checked={f.wants_tshirt}>
+					{$t('reg.want_tshirt', { fee: formatRupees(PRICING.tshirtFee) })}
+				</Checkbox>
+				{#if f.wants_tshirt}
+					<ChoiceGroup
+						label={$t('reg.tshirt_size')}
+						options={sizeOptions}
+						bind:value={f.t_shirt_size}
+						columns={5}
+						size="sm"
+						error={errors.t_shirt_size}
+					/>
+				{/if}
+			</VStack>
+
+			<FeeSummary lines={feeLines} {total} />
+
+			<Checkbox bind:checked={f.terms} error={errors.terms}>{$t('reg.terms')}</Checkbox>
+		</VStack>
 	{/if}
 
-	{#if errorMsg}
-		<p class="mt-4 rounded-xl bg-mad-red/20 px-4 py-3 text-sm text-mad-red-bright">{errorMsg}</p>
-	{/if}
+	{#if formError}<Alert tone="danger" title={formError} />{/if}
 
-	<!-- nav buttons -->
-	<div class="mt-8 flex gap-3">
+	<HStack spacing="sm">
 		{#if step > 1}
-			<button class="btn-outline flex-1" onclick={back} disabled={submitting}>{$t('common.back')}</button>
+			<Button variant="secondary" size="lg" icon="chevron-left" onclick={back} disabled={submitting}>
+				{$t('common.back')}
+			</Button>
 		{/if}
-		{#if step < TOTAL}
-			<button class="btn-primary flex-1" onclick={next}>{$t('common.next')}</button>
-		{:else}
-			<button class="btn-primary flex-1" onclick={submit} disabled={submitting}>
-				{submitting ? $t('common.loading') : total === 0 ? $t('reg.pay_free') : $t('reg.pay')}
-			</button>
-		{/if}
-	</div>
-</div>
+		<Button type="submit" size="lg" full loading={submitting}>
+			{#if step < TOTAL}
+				{$t('common.next')}
+			{:else if submitting && total > 0}
+				{$t('reg.redirecting')}
+			{:else if total === 0}
+				{$t('reg.pay_free')}
+			{:else}
+				{$t('reg.pay', { amount: formatRupees(total) })}
+			{/if}
+		</Button>
+	</HStack>
+</Form>
+
+{#if order}<PaymentRedirect url={order.url} fields={order.fields} />{/if}

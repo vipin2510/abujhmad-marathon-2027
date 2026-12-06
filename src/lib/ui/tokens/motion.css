@@ -1,0 +1,33 @@
+/* The one orchestrated moment: tribal figures step in once on first paint. */
+@keyframes figure-step-in {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.figure-enter {
+	animation: figure-step-in 700ms var(--ease-out-soft) both;
+	animation-delay: calc(var(--i, 0) * 45ms + 200ms);
+}
+
+/* Disclosure chevron */
+.disclosure-chevron {
+	transition: transform 200ms var(--ease-out-soft);
+}
+details[open] > summary .disclosure-chevron {
+	transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.figure-enter {
+		animation: none;
+	}
+	.disclosure-chevron {
+		transition: none;
+	}
+}
