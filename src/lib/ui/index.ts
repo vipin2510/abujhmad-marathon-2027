@@ -40,6 +40,7 @@ export { default as TextField } from './form/TextField.svelte';
 export { default as Picker } from './form/Picker.svelte';
 export { default as Checkbox } from './form/Checkbox.svelte';
 export { default as ChoiceGroup } from './form/ChoiceGroup.svelte';
+export { default as FormSection } from './form/FormSection.svelte';
 export { default as StepProgress } from './form/StepProgress.svelte';
 
 // feedback & presentation

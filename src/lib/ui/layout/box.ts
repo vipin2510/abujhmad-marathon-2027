@@ -36,7 +36,7 @@ export interface BoxProps extends Omit<HTMLAttributes<HTMLElement>, 'class' | 's
 	width?: 'auto' | 'full' | 'fit';
 	height?: 'auto' | 'full' | 'screen' | 'hero' | 'header';
 	textAlign?: Responsive<TextAlign>;
-	sticky?: 'top' | 'bottom';
+	sticky?: 'top' | 'bottom' | 'belowHeader';
 	layer?: 'base' | 'raised' | 'overlay';
 	/** Fade up into place when scrolled into view. 'stagger' reveals each child in turn. */
 	reveal?: Reveal;
@@ -83,7 +83,7 @@ const boxStyle = tv({
 		clip: { true: 'overflow-hidden' },
 		width: { auto: '', full: 'w-full', fit: 'w-fit' },
 		height: { auto: '', full: 'h-full', screen: 'min-h-dvh', hero: 'min-h-[max(34rem,calc(100svh-var(--header-h)-1px))]', header: 'h-(--header-h)' },
-		sticky: { top: 'sticky top-0', bottom: 'sticky bottom-0' },
+		sticky: { top: 'sticky top-0', bottom: 'sticky bottom-0', belowHeader: 'sticky top-[calc(var(--header-h)+1.5rem)]' },
 		layer: { base: '', raised: 'z-10', overlay: 'z-50' }
 	}
 });

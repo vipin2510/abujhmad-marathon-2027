@@ -33,6 +33,10 @@ import Droplet from '@lucide/svelte/icons/droplet';
 import ArrowLeft from '@lucide/svelte/icons/arrow-left';
 import Images from '@lucide/svelte/icons/images';
 import Map from '@lucide/svelte/icons/map';
+import Lock from '@lucide/svelte/icons/lock';
+import IdCard from '@lucide/svelte/icons/id-card';
+import HeartPulse from '@lucide/svelte/icons/heart-pulse';
+import House from '@lucide/svelte/icons/house';
 
 export const ICONS = {
 	calendar: Calendar,
@@ -68,7 +72,11 @@ export const ICONS = {
 	water: Droplet,
 	back: ArrowLeft,
 	images: Images,
-	map: Map
+	map: Map,
+	lock: Lock,
+	'id-card': IdCard,
+	emergency: HeartPulse,
+	home: House
 } as const;
 
 export type IconName = keyof typeof ICONS;

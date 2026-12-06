@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { Head, VStack, Text, Button, Form, TextField, Checkbox, Alert, PaymentRedirect } from '$lib/ui';
-	import FeeSummary from '$lib/patterns/FeeSummary.svelte';
+	import { Head, VStack, Grid, Show, Text, Button, Form, FormSection, TextField, Checkbox, Alert, PaymentRedirect } from '$lib/ui';
+	import RegistrationLayout from '$lib/patterns/RegistrationLayout.svelte';
+	import RegistrationSummary from '$lib/patterns/RegistrationSummary.svelte';
 	import { t } from '$lib/i18n';
 	import { PRICING } from '$lib/config/event';
 	import { formatRupees } from '$lib/format';
@@ -63,40 +64,68 @@
 
 <Head title={$t('reg.team_title')} />
 
-<Form {onsubmit} spacing="xl" label={$t('reg.team_title')}>
-	<VStack spacing="2xs">
-		<Text variant="title" as="h1">{$t('reg.team_title')}</Text>
-		<Text tone="muted">{$t('reg.team_sub2')}</Text>
-	</VStack>
+{#snippet summary()}
+	<RegistrationSummary showCategory={false} lines={feeLines} {total} />
+{/snippet}
 
-	<VStack spacing="md">
-		<TextField label={$t('reg.team_name')} bind:value={f.team_name} error={errors.team_name} />
-		<TextField
-			label={$t('reg.phone_label')}
-			type="tel"
-			inputmode="numeric"
-			autocomplete="tel-national"
-			maxlength={10}
-			prefix="+91"
-			bind:value={f.mobile}
-			error={errors.mobile}
-		/>
-		<TextField label={$t('reg.email')} type="email" autocomplete="email" optional bind:value={f.email} />
-	</VStack>
+<RegistrationLayout aside={summary}>
+	<Form {onsubmit} spacing="xl" label={$t('reg.team_title')}>
+		<VStack spacing="2xs">
+			<Text variant="title" as="h1">{$t('reg.team_title')}</Text>
+			<Text tone="muted">{$t('reg.team_sub2')}</Text>
+		</VStack>
 
-	<Checkbox bind:checked={f.wants_tshirt}>
-		{$t('reg.team_tshirt', { fee: formatRupees(PRICING.teamTshirtFee) })}
-	</Checkbox>
+		<FormSection>
+			<TextField
+				label={$t('reg.team_name')}
+				placeholder={$t('reg.ph_team')}
+				bind:value={f.team_name}
+				error={errors.team_name}
+			/>
+		</FormSection>
 
-	<FeeSummary lines={feeLines} {total} />
+		<FormSection icon="phone" title={$t('reg.sec_contact')} description={$t('reg.sec_contact_sub')}>
+			<Grid columns={{ base: 1, sm: 2 }} spacing="md">
+				<TextField
+					label={$t('reg.phone_label')}
+					type="tel"
+					inputmode="numeric"
+					autocomplete="tel-national"
+					maxlength={10}
+					prefix="+91"
+					placeholder={$t('reg.ph_mobile')}
+					bind:value={f.mobile}
+					error={errors.mobile}
+				/>
+				<TextField
+					label={$t('reg.email')}
+					type="email"
+					autocomplete="email"
+					optional
+					placeholder={$t('reg.ph_email')}
+					bind:value={f.email}
+				/>
+			</Grid>
+		</FormSection>
 
-	<Checkbox bind:checked={f.terms} error={errors.terms}>{$t('reg.terms')}</Checkbox>
+		<FormSection icon="shirt" title={$t('reg.sec_kit')}>
+			<Checkbox bind:checked={f.wants_tshirt}>
+				{$t('reg.team_tshirt', { fee: formatRupees(PRICING.teamTshirtFee) })}
+			</Checkbox>
+		</FormSection>
 
-	{#if formError}<Alert tone="danger" title={formError} />{/if}
+		<Show below="lg">{@render summary()}</Show>
 
-	<Button type="submit" size="lg" full loading={submitting}>
-		{submitting ? $t('reg.redirecting') : $t('reg.pay', { amount: formatRupees(total) })}
-	</Button>
-</Form>
+		<FormSection>
+			<Checkbox bind:checked={f.terms} error={errors.terms}>{$t('reg.terms')}</Checkbox>
+		</FormSection>
+
+		{#if formError}<Alert tone="danger" title={formError} />{/if}
+
+		<Button type="submit" size="lg" full loading={submitting}>
+			{submitting ? $t('reg.redirecting') : $t('reg.pay', { amount: formatRupees(total) })}
+		</Button>
+	</Form>
+</RegistrationLayout>
 
 {#if order}<PaymentRedirect url={order.url} fields={order.fields} />{/if}

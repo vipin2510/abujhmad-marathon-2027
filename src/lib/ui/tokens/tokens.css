@@ -10,7 +10,7 @@
 @source inline("{,sm:,md:,lg:,xl:}{gap,gap-x,gap-y,p,px,py,pt,pb}-{0,0.5,1,2,3,4,6,8,12,16,24}");
 @source inline("{,sm:,md:,lg:,xl:}grid-cols-{1,2,3,4,5,6}");
 @source inline("{,sm:,md:,lg:,xl:}{col,row}-span-{1,2,3,4,full}");
-@source inline("{,sm:,md:,lg:,xl:}flex-{row,col}");
+@source inline("{,sm:,md:,lg:,xl:}flex-{row,col,col-reverse}");
 @source inline("{,sm:,md:,lg:,xl:}items-{start,center,end,stretch,baseline}");
 @source inline("{,sm:,md:,lg:,xl:}justify-{start,center,end,between}");
 @source inline("{,sm:,md:,lg:,xl:}text-{left,center,right}");

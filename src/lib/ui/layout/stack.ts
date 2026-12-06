@@ -1,7 +1,8 @@
 import { responsive, space, type Responsive, type Space } from '../tokens/scale';
 import type { BoxProps } from './box';
 
-export type Axis = 'v' | 'h';
+/** v-reverse: vertical with the last child on top (e.g. primary action first on phones). */
+export type Axis = 'v' | 'h' | 'v-reverse';
 /** SwiftUI aliases are accepted: leading/trailing (VStack), top/bottom (HStack). */
 export type Align =
 	| 'start'
@@ -40,7 +41,7 @@ export const STACK_KEYS = ['axis', 'spacing', 'align', 'justify', 'wrap'] as con
 export function stackClasses(p: StackProps, defaults: { axis: Axis; align: Align }): string {
 	return [
 		'flex',
-		responsive(p.axis ?? defaults.axis, (a) => (a === 'v' ? 'flex-col' : 'flex-row')),
+		responsive(p.axis ?? defaults.axis, (a) => (a === 'v' ? 'flex-col' : a === 'v-reverse' ? 'flex-col-reverse' : 'flex-row')),
 		responsive(p.spacing ?? 'md', space('gap')),
 		responsive(p.align ?? defaults.align, (a) => ALIGN[a]),
 		responsive(p.justify, (j) => `justify-${j}`),

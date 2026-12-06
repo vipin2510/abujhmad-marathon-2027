@@ -6,7 +6,7 @@
 		Disclosure, Divider, LinkCard, type IconName, type FigureName
 	} from '$lib/ui';
 	import BibCard from '$lib/patterns/BibCard.svelte';
-	import FeeSummary from '$lib/patterns/FeeSummary.svelte';
+	import RegistrationSummary from '$lib/patterns/RegistrationSummary.svelte';
 	import PrizeTable from '$lib/patterns/PrizeTable.svelte';
 	import ThemeToggle from '$lib/patterns/ThemeToggle.svelte';
 	import LocaleToggle from '$lib/patterns/LocaleToggle.svelte';
@@ -91,7 +91,7 @@
 		<Grid columns={{ base: 1, md: 2 }} spacing="2xl">
 			<VStack spacing="md">
 				<Text variant="heading" as="h2" tone="accent">Form</Text>
-				<StepProgress current={2} total={3} label="Step 2 of 3" />
+				<StepProgress current={2} steps={['Mobile', 'About you', 'Details']} label="Step 2 of 3" />
 				<TextField label="First name" bind:value={name} />
 				<TextField label="Mobile number" prefix="+91" type="tel" error="Enter a 10-digit mobile number" />
 				<TextField label="Email" optional hint="We’ll send your bib details here." />
@@ -104,7 +104,7 @@
 			<VStack spacing="md">
 				<Text variant="heading" as="h2" tone="accent">Registration pieces</Text>
 				<LinkCard href="/ui-kit" icon="user" title="Just me" description="Register one runner" />
-				<FeeSummary lines={[{ label: 'Registration', amount: 299 }, { label: 'T-shirt', amount: 200 }]} total={499} />
+				<RegistrationSummary category="Open 21 KM" lines={[{ label: 'Registration', amount: 299 }, { label: 'T-shirt', amount: 200 }]} total={499} />
 				<BibCard id="7KQ2" label="Registration ID" caption="Show this at the Bib Expo, 19–20 Feb" />
 				<PrizeTable title="21 km Open" prizes={[100000, 50000, 20000, 15000]} />
 			</VStack>

@@ -7,6 +7,7 @@
 	import type { IconName } from '../content/icons';
 	import { tv } from '../utils/tv';
 	import { responsive, type Responsive } from '../tokens/scale';
+	import { t } from '$lib/i18n';
 
 	type Option = { value: string; label: string; description?: string; icon?: IconName };
 
@@ -16,6 +17,7 @@
 		value = $bindable(''),
 		columns = 2,
 		size = 'md',
+		optional = false,
 		error
 	}: {
 		label: string;
@@ -23,6 +25,7 @@
 		value?: string;
 		columns?: Responsive<1 | 2 | 3 | 4 | 5 | 6>;
 		size?: 'sm' | 'md' | 'lg';
+		optional?: boolean;
 		error?: string;
 	} = $props();
 
@@ -45,7 +48,10 @@
 </script>
 
 <fieldset class="flex flex-col gap-2">
-	<legend class="mb-2 text-callout font-semibold text-text">{label}</legend>
+	<legend class="mb-2 text-callout font-semibold text-text">
+		{label}
+		{#if optional}<span class="font-normal text-text-subtle"> ({$t('common.optional')})</span>{/if}
+	</legend>
 	<div class="grid gap-3 {responsive(columns, (c) => `grid-cols-${c}`)}">
 		{#each options as o (o.value)}
 			<label class="relative">

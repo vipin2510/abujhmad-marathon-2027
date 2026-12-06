@@ -3,10 +3,12 @@
 	import {
 		Head,
 		VStack,
-		HStack,
+		Stack,
 		Grid,
-		GridItem,
 		Text,
+		Divider,
+		Show,
+		FormSection,
 		Button,
 		Form,
 		TextField,
@@ -17,7 +19,8 @@
 		Alert,
 		PaymentRedirect
 	} from '$lib/ui';
-	import FeeSummary from '$lib/patterns/FeeSummary.svelte';
+	import RegistrationLayout from '$lib/patterns/RegistrationLayout.svelte';
+	import RegistrationSummary from '$lib/patterns/RegistrationSummary.svelte';
 	import { t } from '$lib/i18n';
 	import { PRICING, TSHIRT_SIZES, BLOOD_GROUPS, ID_TYPES, resolveCategory, isFreeDistrict } from '$lib/config/event';
 	import { formatRupees } from '$lib/format';
@@ -69,6 +72,8 @@
 		{ label: $t('reg.fee_line'), amount: fee },
 		...(f.wants_tshirt ? [{ label: $t('reg.tshirt_line'), amount: PRICING.tshirtFee }] : [])
 	]);
+
+	const stepNames = $derived([$t('reg.step_mobile'), $t('reg.step_about'), $t('reg.step_details')]);
 
 	const genderOptions = $derived([
 		{ value: 'Male', label: $t('reg.male') },
@@ -163,73 +168,116 @@
 
 <Head title={$t('reg.title')} />
 
-<Form {onsubmit} spacing="xl" label={$t('reg.title')}>
-	<StepProgress current={step} total={TOTAL} label={$t('reg.step_label', { n: step, total: TOTAL })} />
+{#snippet summary()}
+	<RegistrationSummary {category} lines={feeLines} {total} {free} />
+{/snippet}
 
-	{#if step === 1}
-		<VStack spacing="lg">
+<RegistrationLayout aside={summary}>
+	<Form {onsubmit} spacing="xl" label={$t('reg.title')}>
+		<StepProgress current={step} steps={stepNames} label={$t('reg.step_label', { n: step, total: TOTAL })} />
+
+		{#if step === 1}
 			<VStack spacing="2xs">
 				<Text variant="title" as="h1">{$t('reg.phone_title')}</Text>
 				<Text tone="muted">{$t('reg.phone_sub')}</Text>
 			</VStack>
-			<TextField
-				label={$t('reg.phone_label')}
-				type="tel"
-				inputmode="numeric"
-				autocomplete="tel-national"
-				maxlength={15}
-				prefix={f.is_international ? undefined : '+91'}
-				bind:value={f.mobile}
-				error={errors.mobile}
-			/>
-			<Checkbox bind:checked={f.is_international}>{$t('reg.international')}</Checkbox>
-		</VStack>
-	{:else if step === 2}
-		<VStack spacing="lg">
-			<Text variant="title" as="h1">{$t('reg.about_title')}</Text>
-			<ChoiceGroup label={$t('reg.gender')} options={genderOptions} bind:value={f.gender} error={errors.gender} />
-			<Checkbox bind:checked={f.is_from_narayanpur} hint={$t('reg.from_narayanpur_hint')}>
-				{$t('reg.from_narayanpur')}
-			</Checkbox>
-		</VStack>
-	{:else}
-		<VStack spacing="xl">
+			<FormSection>
+				<TextField
+					label={$t('reg.phone_label')}
+					type="tel"
+					inputmode="numeric"
+					autocomplete="tel-national"
+					maxlength={15}
+					placeholder={$t('reg.ph_mobile')}
+					prefix={f.is_international ? undefined : '+91'}
+					bind:value={f.mobile}
+					error={errors.mobile}
+				/>
+				<Checkbox bind:checked={f.is_international}>{$t('reg.international')}</Checkbox>
+			</FormSection>
+		{:else if step === 2}
+			<VStack spacing="2xs">
+				<Text variant="title" as="h1">{$t('reg.about_title')}</Text>
+				<Text tone="muted">{$t('reg.sec_runner_sub')}</Text>
+			</VStack>
+			<FormSection>
+				<ChoiceGroup label={$t('reg.gender')} options={genderOptions} bind:value={f.gender} error={errors.gender} />
+				<Divider />
+				<Checkbox bind:checked={f.is_from_narayanpur} hint={$t('reg.from_narayanpur_hint')}>
+					{$t('reg.from_narayanpur')}
+				</Checkbox>
+			</FormSection>
+		{:else}
 			<VStack spacing="2xs">
 				<Text variant="title" as="h1">{$t('reg.details_title')}</Text>
 				<Text tone="muted">{$t('reg.details_sub')}</Text>
 			</VStack>
 
-			<Grid columns={{ base: 1, sm: 2 }} spacing="md">
-				<TextField label={$t('reg.first_name')} autocomplete="given-name" bind:value={f.first_name} error={errors.first_name} />
-				<TextField label={$t('reg.last_name')} autocomplete="family-name" optional bind:value={f.last_name} />
-				<GridItem span={{ base: 1, sm: 2 }}>
-					<TextField label={$t('reg.email')} type="email" autocomplete="email" optional bind:value={f.email} />
-				</GridItem>
-				<TextField label={$t('reg.dob')} optional type="date" autocomplete="bday" bind:value={f.date_of_birth} />
-				<TextField
-					label={$t('reg.pincode')}
-					inputmode="numeric"
-					autocomplete="postal-code"
-					maxlength={6}
-					hint={$t('reg.pincode_hint')}
-					bind:value={f.pincode}
-					onblur={lookupPincode}
-					disabled={f.is_from_narayanpur}
+			<FormSection icon="user" title={$t('reg.sec_personal')} description={$t('reg.sec_personal_sub')}>
+				<Grid columns={{ base: 1, sm: 2 }} spacing="md">
+					<TextField label={$t('reg.first_name')} autocomplete="given-name" bind:value={f.first_name} error={errors.first_name} />
+					<TextField label={$t('reg.last_name')} autocomplete="family-name" optional bind:value={f.last_name} />
+					<TextField
+						label={$t('reg.email')}
+						type="email"
+						autocomplete="email"
+						optional
+						placeholder={$t('reg.ph_email')}
+						bind:value={f.email}
+					/>
+					<TextField label={$t('reg.dob')} optional type="date" autocomplete="bday" bind:value={f.date_of_birth} />
+				</Grid>
+			</FormSection>
+
+			<FormSection icon="home" title={$t('reg.sec_address')} description={$t('reg.sec_address_sub')}>
+				<Grid columns={{ base: 1, sm: 3 }} spacing="md">
+					<TextField
+						label={$t('reg.pincode')}
+						inputmode="numeric"
+						autocomplete="postal-code"
+						maxlength={6}
+						placeholder={$t('reg.ph_pincode')}
+						bind:value={f.pincode}
+						onblur={lookupPincode}
+						disabled={f.is_from_narayanpur}
+					/>
+					<TextField label={$t('reg.state')} bind:value={f.state} disabled={f.is_from_narayanpur} />
+					<TextField label={$t('reg.city')} bind:value={f.city} disabled={f.is_from_narayanpur} error={errors.city} />
+				</Grid>
+			</FormSection>
+
+			<FormSection icon="emergency" title={$t('reg.sec_emergency')} description={$t('reg.sec_emergency_sub')}>
+				<Grid columns={{ base: 1, sm: 2 }} spacing="md">
+					<TextField label={$t('reg.emergency_name')} optional bind:value={f.emergency_contact_name} />
+					<TextField
+						label={$t('reg.emergency_phone')}
+						optional
+						type="tel"
+						inputmode="numeric"
+						maxlength={10}
+						prefix="+91"
+						placeholder={$t('reg.ph_mobile')}
+						bind:value={f.emergency_contact_number}
+					/>
+				</Grid>
+				<ChoiceGroup
+					label={$t('reg.blood_group')}
+					optional
+					options={bloodOptions}
+					bind:value={f.blood_group}
+					columns={4}
+					size="sm"
 				/>
-				<TextField label={$t('reg.state')} bind:value={f.state} disabled={f.is_from_narayanpur} />
-				<TextField label={$t('reg.city')} bind:value={f.city} disabled={f.is_from_narayanpur} error={errors.city} />
-				<Picker label={$t('reg.blood_group')} options={bloodOptions} bind:value={f.blood_group} />
-				<TextField label={$t('reg.emergency_name')} bind:value={f.emergency_contact_name} />
-				<TextField label={$t('reg.emergency_phone')} type="tel" inputmode="numeric" maxlength={10} bind:value={f.emergency_contact_number} />
-				<Picker label={$t('reg.id_type')} options={idOptions} bind:value={f.id_type} />
-				<TextField label={$t('reg.govt_id')} bind:value={f.govt_id} />
-			</Grid>
+			</FormSection>
 
-			{#if category}
-				<Alert tone="success" title={$t('reg.category')}>{category}</Alert>
-			{/if}
+			<FormSection icon="id-card" title={$t('reg.sec_id')} description={$t('reg.sec_id_sub')}>
+				<Grid columns={{ base: 1, sm: 2 }} spacing="md">
+					<Picker label={$t('reg.id_type')} optional options={idOptions} bind:value={f.id_type} />
+					<TextField label={$t('reg.govt_id')} optional bind:value={f.govt_id} />
+				</Grid>
+			</FormSection>
 
-			<VStack spacing="sm">
+			<FormSection icon="shirt" title={$t('reg.sec_kit')}>
 				<Checkbox bind:checked={f.wants_tshirt}>
 					{$t('reg.want_tshirt', { fee: formatRupees(PRICING.tshirtFee) })}
 				</Checkbox>
@@ -238,39 +286,41 @@
 						label={$t('reg.tshirt_size')}
 						options={sizeOptions}
 						bind:value={f.t_shirt_size}
-						columns={5}
+						columns={{ base: 3, sm: 5 }}
 						size="sm"
 						error={errors.t_shirt_size}
 					/>
 				{/if}
-			</VStack>
+			</FormSection>
 
-			<FeeSummary lines={feeLines} {total} />
+			<Show below="lg">{@render summary()}</Show>
 
-			<Checkbox bind:checked={f.terms} error={errors.terms}>{$t('reg.terms')}</Checkbox>
-		</VStack>
-	{/if}
-
-	{#if formError}<Alert tone="danger" title={formError} />{/if}
-
-	<HStack spacing="sm">
-		{#if step > 1}
-			<Button variant="outline" size="lg" icon="chevron-left" onclick={back} disabled={submitting}>
-				{$t('common.back')}
-			</Button>
+			<FormSection>
+				<Checkbox bind:checked={f.terms} error={errors.terms}>{$t('reg.terms')}</Checkbox>
+			</FormSection>
 		{/if}
-		<Button type="submit" size="lg" full loading={submitting}>
-			{#if step < TOTAL}
-				{$t('common.next')}
-			{:else if submitting && total > 0}
-				{$t('reg.redirecting')}
-			{:else if total === 0}
-				{$t('reg.pay_free')}
-			{:else}
-				{$t('reg.pay', { amount: formatRupees(total) })}
+
+		{#if formError}<Alert tone="danger" title={formError} />{/if}
+
+		<Stack axis={{ base: 'v-reverse', sm: 'h' }} spacing="sm">
+			{#if step > 1}
+				<Button variant="outline" size="lg" icon="chevron-left" onclick={back} disabled={submitting}>
+					{$t('common.back')}
+				</Button>
 			{/if}
-		</Button>
-	</HStack>
-</Form>
+			<Button type="submit" size="lg" full loading={submitting} iconEnd={step < TOTAL ? 'chevron-right' : undefined}>
+				{#if step < TOTAL}
+					{$t('common.next')}
+				{:else if submitting && total > 0}
+					{$t('reg.redirecting')}
+				{:else if total === 0}
+					{$t('reg.pay_free')}
+				{:else}
+					{$t('reg.pay', { amount: formatRupees(total) })}
+				{/if}
+			</Button>
+		</Stack>
+	</Form>
+</RegistrationLayout>
 
 {#if order}<PaymentRedirect url={order.url} fields={order.fields} />{/if}
