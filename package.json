@@ -12,8 +12,9 @@
 		"build": "vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && node scripts/lint-ui.mjs",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"lint:ui": "node scripts/lint-ui.mjs"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-auto": "^8.0.1",
@@ -30,9 +31,12 @@
 		"vite": "^8.3.8"
 	},
 	"dependencies": {
+		"@lucide/svelte": "^1.88.0",
 		"@supabase/supabase-js": "^2.120.0",
 		"axios": "^1.21.1",
 		"nodemailer": "^10.6.3",
+		"tailwind-merge": "^3.7.3",
+		"tailwind-variants": "^4.1.0",
 		"zod": "^4.6.7"
 	}
 }

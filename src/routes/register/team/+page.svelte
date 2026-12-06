@@ -1,26 +1,37 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
-	import RegBar from '$lib/components/RegBar.svelte';
+	import { Head, VStack, Grid, Show, Text, Button, Form, FormSection, TextField, Checkbox, Alert, PaymentRedirect } from '$lib/ui';
+	import RegistrationLayout from '$lib/patterns/RegistrationLayout.svelte';
+	import RegistrationSummary from '$lib/patterns/RegistrationSummary.svelte';
 	import { t } from '$lib/i18n';
-	import { EVENT, PRICING } from '$lib/config/event';
-	import { startPayment } from '$lib/pay';
+	import { PRICING } from '$lib/config/event';
+	import { formatRupees } from '$lib/format';
+	import { startPayment, type FormOrder } from '$lib/pay';
 
 	let f = $state({ team_name: '', mobile: '', email: '', wants_tshirt: false, terms: false });
 	let submitting = $state(false);
-	let errorMsg = $state('');
+	let formError = $state('');
+	let errors = $state<Record<string, string>>({});
+	let order = $state<FormOrder | null>(null);
 
-	const total = $derived(PRICING.registrationFee * 4 + (f.wants_tshirt ? PRICING.teamTshirtFee : 0));
+	const fee = PRICING.registrationFee * 4;
+	const total = $derived(fee + (f.wants_tshirt ? PRICING.teamTshirtFee : 0));
+	const feeLines = $derived([
+		{ label: $t('reg.fee_team'), amount: fee },
+		...(f.wants_tshirt ? [{ label: $t('reg.tshirt_team_line'), amount: PRICING.teamTshirtFee }] : [])
+	]);
 
-	async function submit() {
-		errorMsg = '';
-		if (!f.team_name || !/^[6-9]\d{9}$/.test(f.mobile)) {
-			errorMsg = $t('reg.phone_err');
-			return;
-		}
-		if (!f.terms) {
-			errorMsg = $t('reg.terms');
-			return;
-		}
+	function validate(): boolean {
+		const e: Record<string, string> = {};
+		if (!f.team_name.trim()) e.team_name = $t('reg.team_name_err');
+		if (!/^[6-9]\d{9}$/.test(f.mobile)) e.mobile = $t('reg.phone_err');
+		if (!f.terms) e.terms = $t('reg.terms_err');
+		errors = e;
+		return Object.keys(e).length === 0;
+	}
+
+	async function onsubmit() {
+		formError = '';
+		if (!validate()) return;
 		submitting = true;
 		try {
 			const res = await fetch('/api/register-team', {
@@ -35,7 +46,7 @@
 			});
 			if (!res.ok) throw new Error('register-team failed');
 			const data = await res.json();
-			await startPayment({
+			order = await startPayment({
 				kind: 'team',
 				id: data.id,
 				amount: data.amount,
@@ -45,61 +56,74 @@
 			});
 		} catch (e) {
 			console.error(e);
-			errorMsg = 'Something went wrong. Please try again.';
+			formError = $t('reg.error_generic');
 			submitting = false;
 		}
 	}
 </script>
 
-<svelte:head><title>Team Registration — {EVENT.name} {EVENT.year}</title></svelte:head>
+<Head title={$t('reg.team_title')} />
 
-<RegBar />
+{#snippet summary()}
+	<RegistrationSummary showCategory={false} lines={feeLines} {total} />
+{/snippet}
 
-<div class="mx-auto max-w-xl px-4 py-8">
-	<div class="mb-6 flex items-center justify-between text-sm text-mad-sand/60">
-		<span>{$t('reg.team')} · 4 {$t('reg.individual').toLowerCase()}</span>
-		<a href="/register" class="hover:text-mad-mint">✕</a>
-	</div>
+<RegistrationLayout aside={summary}>
+	<Form {onsubmit} spacing="xl" label={$t('reg.team_title')}>
+		<VStack spacing="2xs">
+			<Text variant="title" as="h1">{$t('reg.team_title')}</Text>
+			<Text tone="muted">{$t('reg.team_sub2')}</Text>
+		</VStack>
 
-	<h2 class="font-display text-2xl font-black text-mad-sand">{$t('reg.team')}</h2>
+		<FormSection>
+			<TextField
+				label={$t('reg.team_name')}
+				placeholder={$t('reg.ph_team')}
+				bind:value={f.team_name}
+				error={errors.team_name}
+			/>
+		</FormSection>
 
-	<div class="mt-6 space-y-4">
-		<div>
-			<label class="mad-label" for="tn">{$t('reg.team_name')}</label>
-			<input id="tn" class="mad-input" bind:value={f.team_name} />
-		</div>
-		<div>
-			<label class="mad-label" for="tm">{$t('reg.phone_label')}</label>
-			<input id="tm" class="mad-input" type="tel" inputmode="numeric" maxlength="10" bind:value={f.mobile} placeholder="9876543210" />
-		</div>
-		<div>
-			<label class="mad-label" for="te">{$t('reg.email')}</label>
-			<input id="te" class="mad-input" type="email" bind:value={f.email} />
-		</div>
-	</div>
+		<FormSection icon="phone" title={$t('reg.sec_contact')} description={$t('reg.sec_contact_sub')}>
+			<Grid columns={{ base: 1, sm: 2 }} spacing="md">
+				<TextField
+					label={$t('reg.phone_label')}
+					type="tel"
+					inputmode="numeric"
+					autocomplete="tel-national"
+					maxlength={10}
+					prefix="+91"
+					placeholder={$t('reg.ph_mobile')}
+					bind:value={f.mobile}
+					error={errors.mobile}
+				/>
+				<TextField
+					label={$t('reg.email')}
+					type="email"
+					autocomplete="email"
+					optional
+					placeholder={$t('reg.ph_email')}
+					bind:value={f.email}
+				/>
+			</Grid>
+		</FormSection>
 
-	<div class="mad-card mt-4 p-4">
-		<label class="flex items-center gap-3 text-mad-sand">
-			<input type="checkbox" class="h-5 w-5" bind:checked={f.wants_tshirt} />
-			{$t('reg.team_tshirt')}
-		</label>
-	</div>
+		<FormSection icon="shirt" title={$t('reg.sec_kit')}>
+			<Checkbox bind:checked={f.wants_tshirt}>
+				{$t('reg.team_tshirt', { fee: formatRupees(PRICING.teamTshirtFee) })}
+			</Checkbox>
+		</FormSection>
 
-	<div class="mad-card mt-4 flex items-center justify-between p-4">
-		<span class="font-semibold text-mad-sand">{$t('reg.total')}</span>
-		<span class="font-display text-2xl font-black text-mad-mint">₹{total}</span>
-	</div>
+		<Show below="lg">{@render summary()}</Show>
 
-	<label class="mt-4 flex items-start gap-3 text-sm text-mad-sand/80">
-		<input type="checkbox" class="mt-1 h-5 w-5" bind:checked={f.terms} />
-		{$t('reg.terms')}
-	</label>
+		<Checkbox bind:checked={f.terms} error={errors.terms}>{$t('reg.terms')}</Checkbox>
 
-	{#if errorMsg}
-		<p class="mt-4 rounded-xl bg-mad-red/20 px-4 py-3 text-sm text-mad-red-bright">{errorMsg}</p>
-	{/if}
+		{#if formError}<Alert tone="danger" title={formError} />{/if}
 
-	<button class="btn-primary mt-8 w-full" onclick={submit} disabled={submitting}>
-		{submitting ? $t('common.loading') : $t('reg.pay')}
-	</button>
-</div>
+		<Button type="submit" size="lg" full loading={submitting}>
+			{submitting ? $t('reg.redirecting') : $t('reg.pay', { amount: formatRupees(total) })}
+		</Button>
+	</Form>
+</RegistrationLayout>
+
+{#if order}<PaymentRedirect url={order.url} fields={order.fields} />{/if}

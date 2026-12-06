@@ -1,14 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="hi">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" href="/img/mark.png" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="theme-color" content="#0b0d0c" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="theme-color" content="#f6f3ea" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+		<script>
+			// Apply saved theme + language before first paint (no flash).
+			document.documentElement.classList.add('js');
+			try {
+				var t = localStorage.getItem('mad-theme');
+				if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+				var l = localStorage.getItem('mad-locale');
+				if (l === 'en' || l === 'hi') document.documentElement.lang = l;
+			} catch (e) {}
+		</script>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..900&family=Mukta:wght@400;500;600;700;800&display=swap"
 			rel="stylesheet"
 		/>
 		%sveltekit.head%

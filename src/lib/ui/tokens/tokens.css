@@ -1,0 +1,198 @@
+/* ============================================================================
+   AbujhMAD design tokens — the ONLY place colours, type, radii and motion live.
+   Primitive palette → semantic tokens (light-dark pairs) → Tailwind @theme.
+   Theme: follows the device; [data-theme="light"|"dark"] on <html> overrides.
+   ============================================================================ */
+
+/* ---- Spacing / responsive safelist ----------------------------------------
+   Layout views build these utility names at runtime from src/lib/ui/tokens/scale.ts,
+   so Tailwind must be told they exist. Keep in sync with scale.ts. */
+@source inline("{,sm:,md:,lg:,xl:}{gap,gap-x,gap-y,p,px,py,pt,pb}-{0,0.5,1,2,3,4,6,8,12,16,24}");
+@source inline("{,sm:,md:,lg:,xl:}grid-cols-{1,2,3,4,5,6}");
+@source inline("{,sm:,md:,lg:,xl:}{col,row}-span-{1,2,3,4,full}");
+@source inline("{,sm:,md:,lg:,xl:}flex-{row,col,col-reverse}");
+@source inline("{,sm:,md:,lg:,xl:}items-{start,center,end,stretch,baseline}");
+@source inline("{,sm:,md:,lg:,xl:}justify-{start,center,end,between}");
+@source inline("{,sm:,md:,lg:,xl:}text-{left,center,right}");
+@source inline("{,sm:,md:,lg:,xl:}{hidden,flex,grid,block}");
+
+:root {
+	/* ---- primitive palette (from the logo & the event) ---- */
+	--p-black: #000000;
+	--p-raised: #111513;
+	--p-raised-2: #1a201d;
+	--p-line-dark: #28302b;
+	--p-red: #c4291f; /* primary — the logo's figure red */
+	--p-red-deep: #a3201a;
+	--p-red-bright: #d23a2e; /* primary on black */
+	--p-sage: #78d6a0; /* secondary on black */
+	--p-forest: #1e6b3a; /* secondary — the logo's tree green */
+	--p-forest-deep: #175530;
+	--p-earth: #7a1414;
+	--p-earth-deep: #5c0e0e;
+	--p-sand: #e9e2d0;
+	--p-paper: #f6f3ea;
+	--p-white: #ffffff;
+	--p-ink: #171a18;
+	--p-line-light: #d9d2c1;
+	--p-bib: #f2e14b;
+	--p-danger-dark: #ff6b6b;
+	--p-danger-light: #b42318;
+
+	color-scheme: light dark;
+
+	/* ---- semantic tokens: light-dark(<light>, <dark>) ---- */
+	--surface: light-dark(var(--p-paper), var(--p-black));
+	--surface-raised: light-dark(var(--p-white), var(--p-raised));
+	--surface-sunken: light-dark(#ece7da, var(--p-raised-2));
+	--surface-strong: light-dark(var(--p-earth), var(--p-earth));
+	--surface-scrim: rgb(0 0 0 / 0.62);
+	/* stays light in both themes so third-party logos keep their own colours */
+	--surface-plate: light-dark(var(--p-white), var(--p-sand));
+
+	--text: light-dark(var(--p-ink), var(--p-sand));
+	--text-muted: light-dark(rgb(23 26 24 / 0.68), rgb(233 226 208 / 0.7));
+	--text-subtle: light-dark(rgb(23 26 24 / 0.5), rgb(233 226 208 / 0.5));
+	--text-on-strong: var(--p-sand);
+	--text-on-media: var(--p-white);
+
+	/* primary = red: every call to action, selection, progress */
+	--action: light-dark(var(--p-red), var(--p-red-bright));
+	--action-hover: light-dark(var(--p-red-deep), var(--p-red));
+	--on-action: var(--p-white);
+	--action-soft: light-dark(rgb(196 41 31 / 0.08), rgb(210 58 46 / 0.16));
+
+	/* secondary = green: supporting information — icons, figures, links, success */
+	--accent: light-dark(var(--p-forest), var(--p-sage));
+	--secondary-soft: light-dark(rgb(30 107 58 / 0.1), rgb(120 214 160 / 0.12));
+	--secondary-soft-hover: light-dark(rgb(30 107 58 / 0.16), rgb(120 214 160 / 0.2));
+
+	--line: light-dark(var(--p-line-light), var(--p-line-dark));
+	--line-strong: light-dark(rgb(23 26 24 / 0.35), rgb(233 226 208 / 0.35));
+
+	--danger: light-dark(var(--p-danger-light), var(--p-danger-dark));
+	--danger-soft: light-dark(rgb(180 35 24 / 0.08), rgb(255 107 107 / 0.12));
+	--success: light-dark(var(--p-forest), var(--p-sage));
+	--success-soft: var(--secondary-soft);
+
+	--bib: var(--p-earth);
+	--bib-ink: var(--p-bib);
+
+	--figure: light-dark(var(--p-red), var(--p-red-bright));
+	--figure-detail: light-dark(var(--p-ink), var(--p-sand));
+	--figure-leaf: light-dark(var(--p-forest), var(--p-sage));
+
+	--focus: var(--action);
+
+	/* layout */
+	--header-h: 3.75rem;
+
+	/* ---- type ---- */
+	--leading-body: 1.6;
+}
+
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+:root[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+/* Devanagari needs more vertical room */
+:root:lang(hi) {
+	--leading-body: 1.75;
+}
+
+@theme inline {
+	--color-surface: var(--surface);
+	--color-surface-raised: var(--surface-raised);
+	--color-surface-sunken: var(--surface-sunken);
+	--color-surface-strong: var(--surface-strong);
+	--color-surface-scrim: var(--surface-scrim);
+	--color-surface-plate: var(--surface-plate);
+	--color-text: var(--text);
+	--color-text-muted: var(--text-muted);
+	--color-text-subtle: var(--text-subtle);
+	--color-text-on-strong: var(--text-on-strong);
+	--color-text-on-media: var(--text-on-media);
+	--color-accent: var(--accent);
+	--color-action: var(--action);
+	--color-action-hover: var(--action-hover);
+	--color-on-action: var(--on-action);
+	--color-action-soft: var(--action-soft);
+	--color-secondary-soft: var(--secondary-soft);
+	--color-secondary-soft-hover: var(--secondary-soft-hover);
+	--color-line: var(--line);
+	--color-line-strong: var(--line-strong);
+	--color-danger: var(--danger);
+	--color-danger-soft: var(--danger-soft);
+	--color-success: var(--success);
+	--color-success-soft: var(--success-soft);
+	--color-bib: var(--bib);
+	--color-bib-ink: var(--bib-ink);
+	--color-paper: var(--p-paper);
+	--color-ink: var(--p-ink);
+	--color-focus: var(--focus);
+}
+
+@theme {
+	--font-display: 'Archivo', 'Mukta', system-ui, sans-serif;
+	--font-body: 'Mukta', system-ui, sans-serif;
+
+	/* type scale (rem) — Apple body ≈ 17px */
+	--text-display: clamp(2.75rem, 6.5vw + 1rem, 6rem);
+	--text-display--line-height: 0.92;
+	--text-title: clamp(2rem, 2.5vw + 1.25rem, 3.25rem);
+	--text-title--line-height: 1;
+	--text-heading: 1.375rem;
+	--text-heading--line-height: 1.25;
+	--text-body: 1.0625rem;
+	--text-callout: 1rem;
+	--text-caption: 0.875rem;
+	--text-numeral: clamp(3rem, 10vw, 5rem);
+	--text-numeral--line-height: 1;
+
+	/* radii — different jobs, different radii */
+	--radius-control: 0.75rem;
+	--radius-surface: 1rem;
+	--radius-media: 0.5rem;
+	--radius-chip: 999px;
+
+	--ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---- figure palettes on photos / on the earth surface ---- */
+.figure-on-media {
+	--figure: var(--p-red-bright);
+	--figure-detail: #ffffff;
+	--figure-leaf: var(--p-sage);
+}
+.figure-on-strong {
+	--figure: #3d0808;
+	--figure-detail: var(--p-sand);
+	--figure-leaf: var(--p-sage);
+}
+
+::selection {
+	background: var(--action);
+	color: var(--on-action);
+}
+
+/* ---- theme-conditional visibility (logo swap etc.) ---- */
+.only-light {
+	display: none;
+}
+:root[data-theme='light'] .only-light {
+	display: revert;
+}
+:root[data-theme='light'] .only-dark {
+	display: none;
+}
+@media (prefers-color-scheme: light) {
+	:root:not([data-theme='dark']) .only-light {
+		display: revert;
+	}
+	:root:not([data-theme='dark']) .only-dark {
+		display: none;
+	}
+}

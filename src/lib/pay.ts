@@ -1,7 +1,9 @@
-// Drive the browser to the payment step based on the server's CreateOrderResult.
-type OrderResult =
-	| { mode: 'redirect'; url: string }
-	| { mode: 'form'; url: string; fields: Record<string, string> };
+// Starts payment for a saved registration.
+// - 'redirect' gateways: we navigate the browser to the gateway URL.
+// - 'form' gateways (PayU hosted checkout): we return the form, and the page
+//   renders <PaymentRedirect> which posts it declaratively. No hand-built DOM.
+export type FormOrder = { mode: 'form'; url: string; fields: Record<string, string> };
+type OrderResult = { mode: 'redirect'; url: string } | FormOrder;
 
 export async function startPayment(payload: {
 	kind: 'individual' | 'team';
@@ -10,7 +12,7 @@ export async function startPayment(payload: {
 	name: string;
 	email: string;
 	phone: string;
-}): Promise<void> {
+}): Promise<FormOrder | null> {
 	const res = await fetch('/api/create-order', {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json' },
@@ -20,20 +22,8 @@ export async function startPayment(payload: {
 	const result: OrderResult = await res.json();
 
 	if (result.mode === 'redirect') {
-		window.location.href = result.url;
-		return;
+		window.location.assign(result.url);
+		return null;
 	}
-	// mode === 'form' → build and auto-submit a POST form (PayU hosted checkout)
-	const form = document.createElement('form');
-	form.method = 'POST';
-	form.action = result.url;
-	for (const [k, v] of Object.entries(result.fields)) {
-		const input = document.createElement('input');
-		input.type = 'hidden';
-		input.name = k;
-		input.value = v;
-		form.appendChild(input);
-	}
-	document.body.appendChild(form);
-	form.submit();
+	return result;
 }

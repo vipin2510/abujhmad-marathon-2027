@@ -1,23 +1,24 @@
 <script lang="ts">
 	import '../app.css';
-	import Header from '$lib/components/Header.svelte';
-	import Footer from '$lib/components/Footer.svelte';
 	import { page } from '$app/state';
+	import { Box, VStack } from '$lib/ui';
+	import SiteHeader from '$lib/patterns/SiteHeader.svelte';
+	import SiteFooter from '$lib/patterns/SiteFooter.svelte';
+	import MobileRegisterBar from '$lib/patterns/MobileRegisterBar.svelte';
 
 	let { children } = $props();
 
-	// Registration flow gets a focused chrome-light layout
+	// The registration flow has its own focused chrome (see register/+layout.svelte).
 	const isRegister = $derived(page.url.pathname.startsWith('/register'));
 </script>
 
-<div class="flex min-h-dvh flex-col">
-	{#if !isRegister}
-		<Header />
-	{/if}
-	<main class="flex-1">
-		{@render children()}
-	</main>
-	{#if !isRegister}
-		<Footer />
-	{/if}
-</div>
+{#if isRegister}
+	{@render children()}
+{:else}
+	<VStack spacing="none" height="screen">
+		<SiteHeader />
+		<Box as="main" grow>{@render children()}</Box>
+		<SiteFooter />
+		<MobileRegisterBar />
+	</VStack>
+{/if}

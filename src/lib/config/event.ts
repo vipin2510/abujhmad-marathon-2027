@@ -65,40 +65,26 @@ export function isFreeDistrict(city: string, fromNarayanpur: boolean): boolean {
 }
 
 // ---- Prize pool (TODO(2027): confirm) ----
-export const PRIZE_TOTAL_LABEL = '₹15 Lakhs';
+export const PRIZE_TOTAL_LAKH = 15; // shown as ₹15 lakh via i18n 'common.lakh'
 export const PRIZE_RANKS = [
 	100000, 50000, 20000, 15000, 10000, 5000, 4000, 3000, 2500, 2000
 ];
 export const PRIZE_CATEGORIES = [
-	{ category: '21K Open', prizes: PRIZE_RANKS },
-	{ category: '21K Narayanpur', prizes: PRIZE_RANKS },
-	{ category: '21K Bastar', prizes: PRIZE_RANKS }
+	{ key: 'prizes.cat.open', prizes: PRIZE_RANKS },
+	{ key: 'prizes.cat.narayanpur', prizes: PRIZE_RANKS },
+	{ key: 'prizes.cat.bastar', prizes: PRIZE_RANKS }
 ];
 
 // ---- Schedule (TODO(2027): confirm) ----
-export const SCHEDULE = [
-	{ time: '19–20 Feb', title: 'Bib Expo & Kit Collection', desc: 'Collect your bib and race kit at Narayanpur Stadium.' },
-	{ time: '05:00 AM', title: 'Reporting', desc: 'Runners assemble at the start line.' },
-	{ time: '06:00 AM', title: 'Flag-off — 21 KM', desc: 'Half marathon begins.' },
-	{ time: '09:30 AM', title: 'Prize Distribution', desc: 'Winners felicitated on the main stage.' }
+// Copy lives in the i18n dictionary under `schedule.<key>.*`.
+// `time` is shown as-is; `dateKey` items show a translated date instead.
+export const SCHEDULE: { key: string; time?: string; dateKey?: string }[] = [
+	{ key: 'expo', dateKey: 'schedule.expo.date' },
+	{ key: 'report', time: '05:00' },
+	{ key: 'flag', time: '06:00' },
+	{ key: 'prize', time: '09:30' }
 ];
 
 // ---- FAQ (TODO(2027): confirm) ----
-export const FAQ = [
-	{
-		q: 'Who can participate?',
-		a: 'Anyone aged 16 and above can register for the 21 KM half marathon. Runners under 18 need guardian consent.'
-	},
-	{
-		q: 'Is registration really free for locals?',
-		a: 'Yes. Runners from Narayanpur district register free of cost. Bastar-district runners get special categories.'
-	},
-	{
-		q: 'How do I collect my bib?',
-		a: 'Visit the Bib Expo on 19–20 February 2027 at Narayanpur Stadium with your registration ID.'
-	},
-	{
-		q: 'What do I get with registration?',
-		a: 'A race bib, timing, refreshments on the route, a medal for finishers, and an optional event T-shirt.'
-	}
-];
+// Questions/answers live in the i18n dictionary as `faq.<key>.q` / `faq.<key>.a`.
+export const FAQ = ['who', 'free', 'bib', 'kit', 'payment'] as const;
