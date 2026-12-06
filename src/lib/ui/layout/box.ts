@@ -13,6 +13,7 @@ export type Background =
 	| 'scrim'
 	| 'bib'
 	| 'paper'
+	| 'plate'
 	| 'media-fade';
 export type Radius = 'none' | 'control' | 'surface' | 'media' | 'chip';
 export type ContainerWidth = 'narrow' | 'prose' | 'content' | 'wide';
@@ -59,6 +60,7 @@ const boxStyle = tv({
 			scrim: 'bg-surface-scrim text-text-on-media',
 			bib: 'bg-bib text-text-on-strong',
 			paper: 'bg-paper text-ink',
+			plate: 'bg-surface-plate text-ink',
 			'media-fade':
 				'bg-[linear-gradient(90deg,rgb(0_0_0/0.82)_0%,rgb(0_0_0/0.55)_45%,rgb(0_0_0/0.15)_100%),linear-gradient(0deg,rgb(0_0_0/0.75)_0%,transparent_45%)] text-text-on-media'
 		},

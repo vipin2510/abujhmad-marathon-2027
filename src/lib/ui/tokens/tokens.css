@@ -47,6 +47,8 @@
 	--surface-sunken: light-dark(#ece7da, var(--p-raised-2));
 	--surface-strong: light-dark(var(--p-earth), var(--p-earth));
 	--surface-scrim: rgb(0 0 0 / 0.62);
+	/* stays light in both themes so third-party logos keep their own colours */
+	--surface-plate: light-dark(var(--p-white), var(--p-sand));
 
 	--text: light-dark(var(--p-ink), var(--p-sand));
 	--text-muted: light-dark(rgb(23 26 24 / 0.68), rgb(233 226 208 / 0.7));
@@ -107,6 +109,7 @@
 	--color-surface-sunken: var(--surface-sunken);
 	--color-surface-strong: var(--surface-strong);
 	--color-surface-scrim: var(--surface-scrim);
+	--color-surface-plate: var(--surface-plate);
 	--color-text: var(--text);
 	--color-text-muted: var(--text-muted);
 	--color-text-subtle: var(--text-subtle);
