@@ -90,6 +90,20 @@ details[open] > summary .disclosure-chevron {
 .marquee-track {
 	animation: marquee var(--marquee-duration, 60s) linear infinite;
 }
+.marquee-y {
+	mask-image: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-y .marquee-track {
+	animation-name: marquee-y;
+}
+@keyframes marquee-y {
+	to {
+		transform: translateY(-50%);
+	}
+}
+.marquee-reverse {
+	animation-direction: reverse;
+}
 .marquee:hover .marquee-track,
 .marquee:focus-within .marquee-track {
 	animation-play-state: paused;
@@ -104,6 +118,10 @@ details[open] > summary .disclosure-chevron {
 	.marquee {
 		overflow-x: auto;
 		scrollbar-width: none;
+	}
+	.marquee-y {
+		overflow-x: hidden;
+		overflow-y: auto;
 	}
 	.marquee::-webkit-scrollbar {
 		display: none;
