@@ -364,7 +364,7 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'event.edition': '6वाँ संस्करण',
 
 		// ---- home ----
-		'home.tagline': 'अबूझमाड़ के दिल से दौड़िए',
+		'home.tagline': 'अबूझमाड़ के हृदय स्थल से होकर दौड़ें',
 		'home.hero_free': 'नारायणपुर ज़िले के धावकों के लिए मुफ़्त',
 		'home.cta': 'अभी रजिस्टर करें',
 		'home.hero_secondary': 'दौड़ के बारे में',

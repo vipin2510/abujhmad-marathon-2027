@@ -71,7 +71,7 @@ export async function notifyEventLoop(id: string): Promise<boolean> {
 				gender: r.gender === 'Female' ? 'Female' : 'Male',
 				category: categoryLabel(r.gender ?? '', r.race_category ?? '')
 			}),
-			signal: AbortSignal.timeout(10_000)
+			signal: AbortSignal.timeout(5_000)
 		});
 		const out = await res.json().catch(() => ({}));
 		if (!res.ok || !out.ok) {
