@@ -2,6 +2,7 @@ import { redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getPaymentProvider } from '$lib/server/payment';
 import { db, REG_TABLE } from '$lib/server/supabase';
+import { notifyEventLoop } from '$lib/server/eventloop';
 
 async function handle(url: URL, body: Record<string, string>): Promise<Response> {
 	const provider = getPaymentProvider();
@@ -13,6 +14,8 @@ async function handle(url: URL, body: Record<string, string>): Promise<Response>
 			.update({ payment_status: success ? 'DONE' : 'FAILED' })
 			.eq('identification_number', id);
 		if (dbErr) console.error('[payment-callback] update failed', dbErr);
+		// Paid: EventLoop sends the confirmation email + WhatsApp ticket.
+		else if (success) await notifyEventLoop(id);
 	}
 
 	if (success) redirect(303, `/register/success?id=${encodeURIComponent(id)}`);
