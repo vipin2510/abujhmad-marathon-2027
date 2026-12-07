@@ -25,6 +25,8 @@ export const razorpayProvider: PaymentProvider = {
 			body: JSON.stringify({
 				amount: Math.round(input.amount * 100), // paise
 				currency: 'INR',
+				// HDFC CollectNow mandates an expiry; give the runner 60 minutes.
+				expire_by: Math.floor(Date.now() / 1000) + 60 * 60,
 				accept_partial: false,
 				reference_id: input.id, // our registration id, echoed back on callback
 				description: `AbujhMAD Marathon 2027 registration (${input.id})`,
