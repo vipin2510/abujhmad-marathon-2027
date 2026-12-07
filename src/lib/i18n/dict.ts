@@ -44,7 +44,6 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'home.tagline': 'Run through the heart of Abujhmad',
 		'home.hero_free': 'Free for runners from Narayanpur district',
 		'home.cta': 'Register now',
-		'home.cta_sub': 'Takes about 2 minutes',
 		'home.hero_secondary': 'About the race',
 		'home.facts_label': 'Race facts',
 		'home.fact_distance': 'Half marathon, plus a 10 km run',
@@ -59,7 +58,7 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'home.partners_title': 'Organised and supported by',
 		'home.band_title': 'See you at the start line',
 		'home.band_body':
-			'{date}, {place}. Registration takes about 2 minutes, and runners from Narayanpur district register free.',
+			'{date}, {place}. Runners from Narayanpur district register free.',
 		'home.hero_alt': 'Runners in yellow race T-shirts at the AbujhMAD Marathon start, Narayanpur',
 
 		// ---- about ----
@@ -368,7 +367,6 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'home.tagline': 'अबूझमाड़ के दिल से दौड़िए',
 		'home.hero_free': 'नारायणपुर ज़िले के धावकों के लिए मुफ़्त',
 		'home.cta': 'अभी रजिस्टर करें',
-		'home.cta_sub': 'लगभग 2 मिनट लगते हैं',
 		'home.hero_secondary': 'दौड़ के बारे में',
 		'home.facts_label': 'दौड़ की जानकारी',
 		'home.fact_distance': 'हाफ़ मैराथन, साथ में 10 किमी दौड़',
@@ -383,7 +381,7 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'home.partners_title': 'आयोजन एवं सहयोग',
 		'home.band_title': 'शुरुआती लाइन पर मिलते हैं',
 		'home.band_body':
-			'{date}, {place}। रजिस्ट्रेशन में लगभग 2 मिनट लगते हैं, और नारायणपुर ज़िले के धावकों के लिए यह मुफ़्त है।',
+			'{date}, {place}। नारायणपुर ज़िले के धावकों के लिए रजिस्ट्रेशन मुफ़्त है।',
 		'home.hero_alt': 'नारायणपुर में अबूझमाड़ मैराथन की शुरुआत पर पीली टी-शर्ट में धावक',
 
 		// ---- about ----

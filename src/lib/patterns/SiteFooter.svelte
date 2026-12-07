@@ -51,7 +51,6 @@
 				</VStack>
 
 				<VStack spacing="sm" align="start">
-					<Text variant="label" tone="muted">{$t('home.cta_sub')}</Text>
 					<Button href="/register">{$t('home.cta')}</Button>
 				</VStack>
 			</Grid>
