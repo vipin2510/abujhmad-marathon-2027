@@ -16,7 +16,11 @@
 		paddingY = { base: '2xl', md: '3xl' },
 		children,
 		...props
-	}: Omit<BoxProps, 'width'> & { tone?: Background; size?: ContainerWidth; bleed?: boolean } = $props();
+	}: Omit<BoxProps, 'width'> & {
+		tone?: Background;
+		size?: ContainerWidth;
+		bleed?: boolean;
+	} = $props();
 </script>
 
 <Box as="section" background={tone} {paddingY} {...props}>

@@ -46,7 +46,11 @@
 	tabindex="-1"
 >
 	<div
-		class={['marquee-track flex', axis === 'y' ? 'h-max flex-col' : 'w-max', reverse && 'marquee-reverse']}
+		class={[
+			'marquee-track flex',
+			axis === 'y' ? 'h-max flex-col' : 'w-max',
+			reverse && 'marquee-reverse'
+		]}
 		style="--marquee-duration: {duration}s"
 	>
 		<div class={group}>{@render children()}</div>

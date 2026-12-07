@@ -45,8 +45,10 @@
 			{#if prefix}
 				<span
 					class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-body text-text-muted"
-					aria-hidden="true">{prefix}</span
+					aria-hidden="true"
 				>
+					{prefix}
+				</span>
 			{/if}
 			<input
 				{id}

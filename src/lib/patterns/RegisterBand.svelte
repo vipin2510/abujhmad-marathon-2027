@@ -7,12 +7,22 @@
 </script>
 
 <Section tone="strong" size="wide">
-	<Stack axis={{ base: 'v', md: 'h' }} spacing="xl" justify="between" align={{ base: 'start', md: 'center' }}>
+	<Stack
+		axis={{ base: 'v', md: 'h' }}
+		spacing="xl"
+		justify="between"
+		align={{ base: 'start', md: 'center' }}
+	>
 		<HStack spacing="lg" align="center">
 			<Show above="sm"><Illustration name="drummer" size="lg" onStrong /></Show>
 			<VStack spacing="sm">
 				<Text variant="title" tone="onStrong">{$t('home.band_title')}</Text>
-				<Text tone="onStrong" measure>{$t('home.band_body', { date: formatDate(EVENT.dateISO, $locale), place: $t('event.start_point') })}</Text>
+				<Text tone="onStrong" measure>
+					{$t('home.band_body', {
+						date: formatDate(EVENT.dateISO, $locale),
+						place: $t('event.start_point')
+					})}
+				</Text>
 			</VStack>
 		</HStack>
 		<Button href="/register" size="lg" variant="contrast">{$t('home.cta')}</Button>

@@ -6,7 +6,6 @@ export type FormOrder = { mode: 'form'; url: string; fields: Record<string, stri
 type OrderResult = { mode: 'redirect'; url: string } | FormOrder;
 
 export async function startPayment(payload: {
-	kind: 'individual' | 'team';
 	id: string;
 	amount: number;
 	name: string;

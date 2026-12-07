@@ -11,7 +11,12 @@
 	}: { eyebrow?: string; title: string; lead?: string; action?: Snippet } = $props();
 </script>
 
-<Stack axis={{ base: 'v', sm: 'h' }} justify="between" align={{ base: 'start', sm: 'end' }} spacing="sm">
+<Stack
+	axis={{ base: 'v', sm: 'h' }}
+	justify="between"
+	align={{ base: 'start', sm: 'end' }}
+	spacing="sm"
+>
 	<VStack spacing="xs" align="start">
 		{#if eyebrow}<Text variant="label" tone="accent">{eyebrow}</Text>{/if}
 		<Text variant="title">{title}</Text>

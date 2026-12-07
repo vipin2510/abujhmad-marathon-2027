@@ -3,8 +3,11 @@
 	import type { Snippet } from 'svelte';
 	import Icon from '../content/Icon.svelte';
 
-	let { summary, open = false, children }: { summary: string; open?: boolean; children: Snippet } =
-		$props();
+	let {
+		summary,
+		open = false,
+		children
+	}: { summary: string; open?: boolean; children: Snippet } = $props();
 </script>
 
 <details class="group border-b border-line" {open}>

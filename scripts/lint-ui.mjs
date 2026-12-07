@@ -16,19 +16,73 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const DIRS = ['src/routes', 'src/lib/patterns'];
 
 const RAW_TAGS = [
-	'div', 'span', 'section', 'article', 'aside', 'header', 'footer', 'main', 'nav',
-	'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'a', 'button', 'input', 'select', 'textarea',
-	'label', 'form', 'img', 'video', 'picture', 'ul', 'ol', 'li', 'dl', 'dt', 'dd',
-	'table', 'figure', 'figcaption', 'strong', 'em', 'b', 'i', 'br', 'hr', 'svg'
+	'div',
+	'span',
+	'section',
+	'article',
+	'aside',
+	'header',
+	'footer',
+	'main',
+	'nav',
+	'p',
+	'h1',
+	'h2',
+	'h3',
+	'h4',
+	'h5',
+	'h6',
+	'a',
+	'button',
+	'input',
+	'select',
+	'textarea',
+	'label',
+	'form',
+	'img',
+	'video',
+	'picture',
+	'ul',
+	'ol',
+	'li',
+	'dl',
+	'dt',
+	'dd',
+	'table',
+	'figure',
+	'figcaption',
+	'strong',
+	'em',
+	'b',
+	'i',
+	'br',
+	'hr',
+	'svg'
 ];
 const RULES = [
-	{ name: 'raw-element', re: new RegExp(`<(${RAW_TAGS.join('|')})(\\s|>|/)`, 'g'), msg: 'Raw HTML element; use a $lib/ui view (pick the tag with `as`)' },
-	{ name: 'class-attr', re: /\s(class|style)(=|:)/g, msg: 'class/style attribute; use view props instead' },
-	{ name: 'hex-colour', re: /#[0-9a-fA-F]{3,8}\b/g, msg: 'Hex colour; use a semantic token in $lib/ui' },
+	{
+		name: 'raw-element',
+		re: new RegExp(`<(${RAW_TAGS.join('|')})(\\s|>|/)`, 'g'),
+		msg: 'Raw HTML element; use a $lib/ui view (pick the tag with `as`)'
+	},
+	{
+		name: 'class-attr',
+		re: /\s(class|style)(=|:)/g,
+		msg: 'class/style attribute; use view props instead'
+	},
+	{
+		name: 'hex-colour',
+		re: /#[0-9a-fA-F]{3,8}\b/g,
+		msg: 'Hex colour; use a semantic token in $lib/ui'
+	},
 	{ name: 'emoji', re: /\p{Extended_Pictographic}/gu, msg: 'Emoji; use <Icon> or <Illustration>' }
 ];
 const SCRIPT_RULES = [
-	{ name: 'dom-access', re: /\b(document\.|querySelector|createElement|getElementById)/g, msg: 'Direct DOM access; build it as a $lib/ui view' }
+	{
+		name: 'dom-access',
+		re: /\b(document\.|querySelector|createElement|getElementById)/g,
+		msg: 'Direct DOM access; build it as a $lib/ui view'
+	}
 ];
 
 function walk(dir) {
@@ -66,7 +120,9 @@ for (const dir of DIRS) {
 				for (const m of text.matchAll(rule.re)) {
 					const line = text.slice(0, m.index).split('\n').length;
 					if (lines[line - 1]?.includes('ui-lint-ignore')) continue;
-					problems.push(`${relative(ROOT, file)}:${line}  ${rule.name}  ${rule.msg}  →  ${lines[line - 1].trim()}`);
+					problems.push(
+						`${relative(ROOT, file)}:${line}  ${rule.name}  ${rule.msg}  →  ${lines[line - 1].trim()}`
+					);
 				}
 			}
 		};

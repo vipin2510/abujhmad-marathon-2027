@@ -9,12 +9,12 @@ export const EVENT = {
 	shortName: 'AbujhMAD 2027',
 	edition: '6th Edition',
 	year: 2027,
-	// TODO(2027): confirm date, time & venue
-	dateISO: '2027-02-21T06:00:00+05:30',
-	dateLabel: '21 February 2027',
-	bibExpoLabel: '19–20 February 2027',
+	// Date & venue from the official category-reveal poster. TODO: confirm flag-off time.
+	dateISO: '2026-12-27T06:00:00+05:30',
+	dateLabel: '27 December 2026',
+	bibExpoLabel: 'dates to be announced', // TODO: bib expo dates
 	venue: 'Narayanpur, Chhattisgarh',
-	startPoint: 'Narayanpur Stadium',
+	startPoint: 'High School Ground',
 	supportEmail: 'support@runabhujhmad.in',
 	supportPhone: '+91 00000 00000', // TODO(2027)
 	instagram: 'https://instagram.com/',
@@ -26,7 +26,6 @@ export const EVENT = {
 export const PRICING = {
 	registrationFee: 299,
 	tshirtFee: 200,
-	teamTshirtFee: 200, // bundle for all 4 members
 	currency: '₹'
 };
 
@@ -52,9 +51,27 @@ export const ID_TYPES = [
 	{ value: 'DRIVING_LICENSE', label: 'Driving License', len: 15 }
 ] as const;
 
-// ---- Race category resolution (mirrors the 2026 Abujhmad logic) ----
-export function resolveCategory(city: string, gender: string): string {
+// ---- Races (same fee for both; free for Narayanpur district) ----
+export const RACES = ['21K', '10K', 'LEGEND'] as const;
+export type Race = (typeof RACES)[number];
+
+/** Legend Run: the 21 km for runners aged 45+ on race day. */
+export const LEGEND_MIN_AGE = 45;
+export function ageOnRaceDay(dob: string): number | null {
+	const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dob);
+	if (!m) return null;
+	const [ry, rm, rd] = EVENT.dateISO.slice(0, 10).split('-').map(Number);
+	const [y, mo, d] = [+m[1], +m[2], +m[3]];
+	return ry - y - (rm < mo || (rm === mo && rd < d) ? 1 : 0);
+}
+
+// ---- Race category resolution ----
+// 21 km mirrors the 2026 logic (Open / Narayanpur / Bastar). The 10 km has no
+// district split. The Legend Run is its own 21 km race for runners aged 45+.
+export function resolveCategory(city: string, gender: string, race: Race = '21K'): string {
 	const male = gender === 'Male' || gender === 'male';
+	if (race === '10K') return male ? 'Men 10 KM' : 'Women 10 KM';
+	if (race === 'LEGEND') return 'Legend Run 21 KM (45+)';
 	if (city === 'Narayanpur') return male ? 'Narayanpur Open 21 KM' : 'Narayanpur Women 21 KM';
 	if (BASTAR_DISTRICTS.includes(city)) return male ? 'Bastar Men 21 KM' : 'Bastar Women 21 KM';
 	return male ? 'Open 21 KM' : 'Women Open 21 KM';
@@ -64,16 +81,102 @@ export function isFreeDistrict(city: string, fromNarayanpur: boolean): boolean {
 	return fromNarayanpur || FREE_DISTRICTS.includes(city);
 }
 
-// ---- Prize pool (TODO(2027): confirm) ----
+// ---- Prize pool (2027 sheet: 21 km as in 2026, Team Run removed, 10 km + 21 km Legend Run age 45+ added) ----
 export const PRIZE_TOTAL_LAKH = 15; // shown as ₹15 lakh via i18n 'common.lakh'
-export const PRIZE_RANKS = [
-	100000, 50000, 20000, 15000, 10000, 5000, 4000, 3000, 2500, 2000
-];
-export const PRIZE_CATEGORIES = [
-	{ key: 'prizes.cat.open', prizes: PRIZE_RANKS },
-	{ key: 'prizes.cat.narayanpur', prizes: PRIZE_RANKS },
-	{ key: 'prizes.cat.bastar', prizes: PRIZE_RANKS }
-];
+const PRIZES_21K = [100000, 50000, 20000, 15000, 10000, 5000, 4000, 3000, 2500, 2000];
+const PRIZES_10K = [40000, 20000, 10000, 6000, 4000, 3500, 2500, 2000, 1500, 1000];
+const PRIZES_LEGEND = Array<number>(10).fill(5000);
+
+/** Prize groups → divisions → ten paid places. Copy keys live under `prizes.*`. */
+export const PRIZE_GROUPS = [
+	{
+		key: 'prizes.cat.open',
+		divisions: [
+			{ key: 'prizes.div.open', prizes: PRIZES_21K },
+			{ key: 'prizes.div.women', prizes: PRIZES_21K }
+		]
+	},
+	{
+		key: 'prizes.cat.narayanpur',
+		divisions: [
+			{ key: 'prizes.div.open', prizes: PRIZES_21K },
+			{ key: 'prizes.div.women', prizes: PRIZES_21K }
+		]
+	},
+	{
+		key: 'prizes.cat.bastar',
+		divisions: [
+			{ key: 'prizes.div.open', prizes: PRIZES_21K },
+			{ key: 'prizes.div.women', prizes: PRIZES_21K }
+		]
+	},
+	{
+		key: 'prizes.cat.10k',
+		divisions: [
+			{ key: 'prizes.div.men', prizes: PRIZES_10K },
+			{ key: 'prizes.div.women', prizes: PRIZES_10K }
+		]
+	},
+	{
+		key: 'prizes.cat.legend',
+		divisions: [{ key: 'prizes.div.45', prizes: PRIZES_LEGEND }]
+	}
+].map((g) => ({
+	...g,
+	total: g.divisions.reduce((sum, d) => sum + d.prizes.reduce((a, b) => a + b, 0), 0)
+}));
+
+/** The five races as announced (category reveal poster), in its order. */
+export const RACE_CARDS = [
+	{
+		n: '01',
+		kind: 'race.kind.half',
+		km: 21,
+		title: 'race.t.open',
+		desc: 'race.open_desc',
+		chips: ['prizes.div.men', 'prizes.div.women'],
+		group: 'prizes.cat.open'
+	},
+	{
+		n: '02',
+		kind: 'race.kind.half',
+		km: 21,
+		title: 'race.t.narayanpur',
+		desc: 'race.narayanpur_desc',
+		chips: ['prizes.div.men', 'prizes.div.women'],
+		group: 'prizes.cat.narayanpur'
+	},
+	{
+		n: '03',
+		kind: 'race.kind.half',
+		km: 21,
+		title: 'race.t.bastar',
+		desc: 'race.bastar_desc',
+		chips: ['prizes.div.men', 'prizes.div.women'],
+		group: 'prizes.cat.bastar'
+	},
+	{
+		n: '04',
+		kind: 'race.kind.legend',
+		km: 21,
+		title: 'race.kind.legend',
+		desc: 'race.legend_desc',
+		chips: ['prizes.div.45'],
+		group: 'prizes.cat.legend'
+	},
+	{
+		n: '05',
+		kind: 'race.kind.10k',
+		km: 10,
+		title: 'race.kind.10k',
+		desc: 'race.10k_desc',
+		chips: ['prizes.div.men', 'prizes.div.women'],
+		group: 'prizes.cat.10k'
+	}
+].map((c) => ({
+	...c,
+	prize: PRIZE_GROUPS.find((g) => g.key === c.group)!.total
+}));
 
 // ---- Schedule (TODO(2027): confirm) ----
 // Copy lives in the i18n dictionary under `schedule.<key>.*`.

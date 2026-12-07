@@ -3,15 +3,26 @@
 	import { EVENT } from '$lib/config/event';
 	import { t } from '$lib/i18n';
 
-	const items = $derived<{ icon: IconName; label: string; value: string; href?: string; external?: boolean }[]>([
-		{ icon: 'mail', label: $t('contact.email'), value: EVENT.supportEmail, href: `mailto:${EVENT.supportEmail}` },
+	const items = $derived<
+		{ icon: IconName; label: string; value: string; href?: string; external?: boolean }[]
+	>([
+		{
+			icon: 'mail',
+			label: $t('contact.email'),
+			value: EVENT.supportEmail,
+			href: `mailto:${EVENT.supportEmail}`
+		},
 		{
 			icon: 'phone',
 			label: $t('contact.phone'),
 			value: EVENT.supportPhone,
 			href: `tel:${EVENT.supportPhone.replace(/\s/g, '')}`
 		},
-		{ icon: 'pin', label: $t('contact.venue'), value: `${$t('event.start_point')}, ${$t('event.venue')}` }
+		{
+			icon: 'pin',
+			label: $t('contact.venue'),
+			value: `${$t('event.start_point')}, ${$t('event.venue')}`
+		}
 	]);
 </script>
 

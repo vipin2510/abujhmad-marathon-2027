@@ -1,24 +1,22 @@
 import { redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getPaymentProvider } from '$lib/server/payment';
-import { db, REG_TABLE, TEAM_TABLE } from '$lib/server/supabase';
+import { db, REG_TABLE } from '$lib/server/supabase';
 
 async function handle(url: URL, body: Record<string, string>): Promise<Response> {
 	const provider = getPaymentProvider();
-	const { success, id, kind } = await provider.verifyCallback({ url, body });
+	const { success, id } = await provider.verifyCallback({ url, body });
 
 	if (id) {
-		const table = kind === 'team' ? TEAM_TABLE : REG_TABLE;
-		const col = kind === 'team' ? 'team_id' : 'identification_number';
 		const { error: dbErr } = await db()
-			.from(table)
+			.from(REG_TABLE)
 			.update({ payment_status: success ? 'DONE' : 'FAILED' })
-			.eq(col, id);
+			.eq('identification_number', id);
 		if (dbErr) console.error('[payment-callback] update failed', dbErr);
 	}
 
-	if (success) redirect(303, `/register/success?id=${encodeURIComponent(id)}&kind=${kind}`);
-	redirect(303, `/register/failure?id=${encodeURIComponent(id)}&kind=${kind}`);
+	if (success) redirect(303, `/register/success?id=${encodeURIComponent(id)}`);
+	redirect(303, `/register/failure?id=${encodeURIComponent(id)}`);
 }
 
 export const GET: RequestHandler = async ({ url }) => handle(url, {});

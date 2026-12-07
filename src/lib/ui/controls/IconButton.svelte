@@ -33,7 +33,9 @@
 </script>
 
 {#if href}
-	<a {href} class={iconButton({ variant })} aria-label={label} title={label}><Icon name={icon} /></a>
+	<a {href} class={iconButton({ variant })} aria-label={label} title={label}>
+		<Icon name={icon} />
+	</a>
 {:else}
 	<button
 		type="button"

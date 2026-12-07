@@ -7,7 +7,13 @@
 
 <VStack as="ol" spacing="none" border="top">
 	{#each SCHEDULE as item (item.key)}
-		<Grid as="li" columns={{ base: 1, sm: 4 }} spacing={{ base: '2xs', sm: 'lg' }} paddingY="lg" border="bottom">
+		<Grid
+			as="li"
+			columns={{ base: 1, sm: 4 }}
+			spacing={{ base: '2xs', sm: 'lg' }}
+			paddingY="lg"
+			border="bottom"
+		>
 			<Text variant="heading" tone="accent" as="p" tabular>
 				{item.dateKey ? $t(item.dateKey) : item.time}
 			</Text>

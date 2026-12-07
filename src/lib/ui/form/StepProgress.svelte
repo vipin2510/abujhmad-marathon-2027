@@ -24,7 +24,10 @@
 		{#each steps as name, i (i)}
 			{@const n = i + 1}
 			{@const state = n < current ? 'done' : n === current ? 'current' : 'todo'}
-			<li class="flex items-center gap-2 sm:gap-3 {n < steps.length ? 'flex-1' : ''}" aria-current={state === 'current' ? 'step' : undefined}>
+			<li
+				class="flex items-center gap-2 sm:gap-3 {n < steps.length ? 'flex-1' : ''}"
+				aria-current={state === 'current' ? 'step' : undefined}
+			>
 				<span
 					class="flex size-8 shrink-0 items-center justify-center rounded-full text-caption font-bold tabular-nums transition-colors duration-300 {state ===
 					'done'
@@ -38,10 +41,16 @@
 				<span
 					class="text-callout font-semibold whitespace-nowrap {state === 'current'
 						? 'text-text'
-						: 'hidden text-text-muted sm:inline'}">{name}</span
+						: 'hidden text-text-muted sm:inline'}"
 				>
+					{name}
+				</span>
 				{#if n < steps.length}
-					<span class="h-0.5 min-w-4 flex-1 rounded-full transition-colors duration-300 {n < current ? 'bg-action' : 'bg-line'}"></span>
+					<span
+						class="h-0.5 min-w-4 flex-1 rounded-full transition-colors duration-300 {n < current
+							? 'bg-action'
+							: 'bg-line'}"
+					></span>
 				{/if}
 			</li>
 		{/each}

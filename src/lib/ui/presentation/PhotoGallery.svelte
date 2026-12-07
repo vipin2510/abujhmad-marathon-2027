@@ -90,22 +90,47 @@
 	{#if current}
 		<div class="flex h-full flex-col">
 			<div class="flex items-center justify-between gap-4 px-3 py-2 sm:px-5">
-				<span class="text-callout tabular-nums text-white/70" aria-live="polite">
+				<span class="text-callout text-white/70 tabular-nums" aria-live="polite">
 					{index + 1} / {photos.length}
 				</span>
-				<IconButton icon="close" label={labels.close} variant="onMedia" onclick={() => dialog?.close()} />
+				<IconButton
+					icon="close"
+					label={labels.close}
+					variant="onMedia"
+					onclick={() => dialog?.close()}
+				/>
 			</div>
-			<figure class="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 px-3 pb-4 sm:px-20">
-				<img src={current.src} alt={current.alt} class="min-h-0 max-w-full flex-1 rounded-control object-contain" />
-				<figcaption class="max-w-[62ch] text-center text-callout text-white/80">{current.alt}</figcaption>
+			<figure
+				class="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 px-3 pb-4 sm:px-20"
+			>
+				<img
+					src={current.src}
+					alt={current.alt}
+					class="min-h-0 max-w-full flex-1 rounded-control object-contain"
+				/>
+				<figcaption class="max-w-[62ch] text-center text-callout text-white/80">
+					{current.alt}
+				</figcaption>
 			</figure>
 			{#if photos.length > 1}
-				<div class="pointer-events-none absolute inset-x-0 top-1/2 hidden -translate-y-1/2 justify-between px-3 sm:flex">
+				<div
+					class="pointer-events-none absolute inset-x-0 top-1/2 hidden -translate-y-1/2 justify-between px-3 sm:flex"
+				>
 					<span class="pointer-events-auto rounded-full bg-black/40">
-						<IconButton icon="chevron-left" label={labels.prev} variant="onMedia" onclick={() => step(-1)} />
+						<IconButton
+							icon="chevron-left"
+							label={labels.prev}
+							variant="onMedia"
+							onclick={() => step(-1)}
+						/>
 					</span>
 					<span class="pointer-events-auto rounded-full bg-black/40">
-						<IconButton icon="chevron-right" label={labels.next} variant="onMedia" onclick={() => step(1)} />
+						<IconButton
+							icon="chevron-right"
+							label={labels.next}
+							variant="onMedia"
+							onclick={() => step(1)}
+						/>
 					</span>
 				</div>
 			{/if}

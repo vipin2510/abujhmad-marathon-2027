@@ -14,7 +14,8 @@ const schema = z.object({
 });
 
 async function sendEmail(to: string, name: string, id: string, category: string) {
-	if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS || !to) return false;
+	if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS || !to)
+		return false;
 	const transporter = nodemailer.createTransport({
 		host: process.env.SMTP_HOST,
 		port: Number(process.env.SMTP_PORT ?? 465),
@@ -43,7 +44,8 @@ async function sendEmail(to: string, name: string, id: string, category: string)
 }
 
 async function sendWhatsApp(phone: string, name: string, id: string, category: string) {
-	if (!process.env.WP_USER || !process.env.WP_PASS || !process.env.WP_SENDER || !phone) return false;
+	if (!process.env.WP_USER || !process.env.WP_PASS || !process.env.WP_SENDER || !phone)
+		return false;
 	// bhashsms template with {0}=name {1}=id {2}=category placeholders
 	const text = (process.env.WP_TEMPLATE ?? '{0}, your {reg} is confirmed. ID {1}, Category {2}.')
 		.replace('{0}', name)

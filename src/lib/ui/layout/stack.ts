@@ -5,15 +5,7 @@ import type { BoxProps } from './box';
 export type Axis = 'v' | 'h' | 'v-reverse';
 /** SwiftUI aliases are accepted: leading/trailing (VStack), top/bottom (HStack). */
 export type Align =
-	| 'start'
-	| 'center'
-	| 'end'
-	| 'stretch'
-	| 'baseline'
-	| 'leading'
-	| 'trailing'
-	| 'top'
-	| 'bottom';
+	'start' | 'center' | 'end' | 'stretch' | 'baseline' | 'leading' | 'trailing' | 'top' | 'bottom';
 export type Justify = 'start' | 'center' | 'end' | 'between';
 
 export interface StackProps extends BoxProps {
@@ -41,7 +33,9 @@ export const STACK_KEYS = ['axis', 'spacing', 'align', 'justify', 'wrap'] as con
 export function stackClasses(p: StackProps, defaults: { axis: Axis; align: Align }): string {
 	return [
 		'flex',
-		responsive(p.axis ?? defaults.axis, (a) => (a === 'v' ? 'flex-col' : a === 'v-reverse' ? 'flex-col-reverse' : 'flex-row')),
+		responsive(p.axis ?? defaults.axis, (a) =>
+			a === 'v' ? 'flex-col' : a === 'v-reverse' ? 'flex-col-reverse' : 'flex-row'
+		),
 		responsive(p.spacing ?? 'md', space('gap')),
 		responsive(p.align ?? defaults.align, (a) => ALIGN[a]),
 		responsive(p.justify, (j) => `justify-${j}`),

@@ -22,7 +22,6 @@ export const payuProvider: PaymentProvider = {
 			const u = new URL('/api/payment-callback', input.appUrl);
 			u.searchParams.set('provider', 'payu');
 			u.searchParams.set('id', input.id);
-			u.searchParams.set('kind', input.kind);
 			u.searchParams.set('success', String(success));
 			return u.toString();
 		};
@@ -47,8 +46,7 @@ export const payuProvider: PaymentProvider = {
 	async verifyCallback({ url }) {
 		return {
 			success: url.searchParams.get('success') === 'true',
-			id: url.searchParams.get('id') ?? '',
-			kind: (url.searchParams.get('kind') as 'individual' | 'team') ?? 'individual'
+			id: url.searchParams.get('id') ?? ''
 		};
 	}
 };

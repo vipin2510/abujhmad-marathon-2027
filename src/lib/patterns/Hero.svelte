@@ -3,7 +3,19 @@
   frieze stepping in along the bottom edge (the site's one orchestrated moment).
 -->
 <script lang="ts">
-	import { ZStack, Box, VStack, HStack, Stack, Container, Image, Text, Button, Icon, FigureBand } from '$lib/ui';
+	import {
+		ZStack,
+		Box,
+		VStack,
+		HStack,
+		Stack,
+		Container,
+		Image,
+		Text,
+		Button,
+		Icon,
+		FigureBand
+	} from '$lib/ui';
 	import { HERO_IMAGE } from '$lib/content/media';
 	import { EVENT } from '$lib/config/event';
 	import { formatDate } from '$lib/format';
@@ -23,7 +35,12 @@
 					<Text variant="display" tone="onMedia">{$t('home.tagline')}</Text>
 					<Text tone="onMedia">{$t('event.start_point')}, {$t('event.venue')}</Text>
 				</VStack>
-				<Stack axis={{ base: 'v', sm: 'h' }} spacing="sm" align={{ base: 'stretch', sm: 'center' }} width="full">
+				<Stack
+					axis={{ base: 'v', sm: 'h' }}
+					spacing="sm"
+					align={{ base: 'stretch', sm: 'center' }}
+					width="full"
+				>
 					<Button href="/register" size="lg">{$t('home.cta')}</Button>
 					<Button href="/about" size="lg" variant="onMedia">{$t('home.hero_secondary')}</Button>
 				</Stack>

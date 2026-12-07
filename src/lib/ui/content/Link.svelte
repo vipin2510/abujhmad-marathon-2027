@@ -12,7 +12,9 @@
 				muted: 'text-text-muted hover:text-text',
 				onStrong: 'text-text-on-strong underline hover:opacity-80'
 			},
-			current: { true: 'font-semibold text-text underline decoration-action decoration-2 underline-offset-[0.4em]' },
+			current: {
+				true: 'font-semibold text-text underline decoration-action decoration-2 underline-offset-[0.4em]'
+			},
 			block: { true: 'flex min-h-11 items-center' },
 			pad: { true: 'rounded-control px-3 hover:bg-surface-sunken' }
 		}

@@ -10,7 +10,13 @@
 		label,
 		ratio = '16/9',
 		autoplay = true
-	}: { src: string; poster?: string; label: string; ratio?: '16/9' | '4/3'; autoplay?: boolean } = $props();
+	}: {
+		src: string;
+		poster?: string;
+		label: string;
+		ratio?: '16/9' | '4/3' | '9/16';
+		autoplay?: boolean;
+	} = $props();
 
 	function playInView(video: HTMLVideoElement) {
 		if (!autoplay || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -26,10 +32,13 @@
 	}
 </script>
 
-<!-- svelte-ignore a11y_media_has_caption -->
 <video
 	{@attach playInView}
-	class="block w-full rounded-media bg-black {ratio === '16/9' ? 'aspect-video' : 'aspect-[4/3]'}"
+	class="block w-full rounded-media bg-black {ratio === '16/9'
+		? 'aspect-video'
+		: ratio === '9/16'
+			? 'mx-auto aspect-[9/16] max-w-[22rem]'
+			: 'aspect-[4/3]'}"
 	{src}
 	{poster}
 	aria-label={label}

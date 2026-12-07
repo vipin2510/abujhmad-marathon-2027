@@ -30,12 +30,14 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'common.loading': 'Please wait…',
 		'common.optional': 'optional',
 		'common.lakh': '₹{n} lakh',
+		'common.km_unit': 'km',
 		'common.km': '{n} km',
 
 		// ---- event facts ----
 		'event.venue': 'Narayanpur, Chhattisgarh',
-		'event.start_point': 'Narayanpur Stadium',
+		'event.start_point': 'High School Ground',
 		'event.distance': 'Half marathon, 21 km',
+		'event.distances': 'Half marathon (21 km) and 10 km run',
 		'event.edition': '6th edition',
 
 		// ---- home ----
@@ -45,9 +47,9 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'home.cta_sub': 'Takes about 2 minutes',
 		'home.hero_secondary': 'About the race',
 		'home.facts_label': 'Race facts',
-		'home.fact_distance': 'Half marathon',
+		'home.fact_distance': 'Half marathon, plus a 10 km run',
 		'home.fact_date': 'Flag-off at {time}',
-		'home.fact_prize': 'Prize money in 3 categories',
+		'home.fact_prize': 'Prize money across 5 categories',
 		'home.fact_free_value': 'Free',
 		'home.fact_free': 'For Narayanpur district runners',
 		'home.about_title': 'A run like no other',
@@ -66,24 +68,33 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'about.when_title': 'When and where',
 		'about.categories_title': 'Race categories',
 		'about.categories_body':
-			'One distance: 21 km. Prizes are awarded separately for Open, Narayanpur district and Bastar division runners, for men and women.',
+			'Individual runners only. The 21 km has separate prizes for Open, Narayanpur district and Bastar division runners, for men and women. The 21 km Legend Run is a separate race for runners aged 45 and over. There are separate prizes for the 10 km, for men and women.',
 		'about.who_title': 'Who can run',
 		'about.who_body': 'Anyone aged 16 or older. Runners under 18 need a guardian’s consent.',
 
 		// ---- prizes ----
 		'prizes.lead': '{total} in prize money. Ten places are paid in every category.',
-		'prizes.note': 'Amounts are from the 2026 edition and will be confirmed by the organisers.',
+		'prizes.note':
+			'21 km prizes are the same as in 2026. The 10 km and Legend Run prizes are new for 2027. Total prize money of {total} is provided by the Khel Vibhag.',
+		'prizes.group_total': 'Category total',
 		'prizes.place': 'Place',
 		'prizes.amount': 'Prize',
 		'prizes.cat.open': '21 km Open',
 		'prizes.cat.narayanpur': '21 km Narayanpur',
 		'prizes.cat.bastar': '21 km Bastar',
+		'prizes.cat.10k': '10 km',
+		'prizes.cat.legend': '21 km Legend Run',
+		'prizes.div.open': 'Open',
+		'prizes.div.women': 'Women',
+		'prizes.div.men': 'Men',
+		'prizes.div.45': 'Age 45+',
 
 		// ---- schedule ----
 		'schedule.lead': 'Race day is {date}.',
-		'schedule.expo.date': '19–20 Feb',
+		'schedule.expo.date': 'Dates soon',
 		'schedule.expo.title': 'Bib Expo and kit collection',
-		'schedule.expo.desc': 'Collect your bib and race kit at Narayanpur Stadium. Bring your registration ID.',
+		'schedule.expo.desc':
+			'Collect your bib and race kit in Narayanpur before race day. Bring your registration ID.',
 		'schedule.report.title': 'Reporting',
 		'schedule.report.desc': 'Runners gather at the start line.',
 		'schedule.flag.title': 'Flag-off',
@@ -92,7 +103,7 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'schedule.prize.desc': 'Winners are honoured on the main stage.',
 
 		// ---- route ----
-		'route.lead': 'Start and finish at Narayanpur Stadium.',
+		'route.lead': 'Start and finish at High School Ground, Narayanpur.',
 		'route.map_title': 'Route map coming soon',
 		'route.map_body': 'The official 2027 course will be published here before the Bib Expo.',
 		'route.distance': 'Distance',
@@ -109,45 +120,79 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'gallery.close': 'Close',
 		'gallery.prev': 'Previous photo',
 		'gallery.next': 'Next photo',
-		'ed.lead': 'Narayanpur has run for peace since 2019. Five editions so far, runners from across India and abroad, and a district that turns out to cheer.',
+		'ed.lead':
+			'Narayanpur has run for peace since 2019. Five editions so far, runners from across India and abroad, and a district that turns out to cheer.',
 		'ed.edition': '{n} edition',
 		'ed.timeline_title': 'The story so far',
 		'ed.timeline_lead': 'From a single run in 2019 to a festival of running, music and culture.',
 		'ed.upcoming': 'Up next',
-		'ed.m2019': 'The first “Run for Peace, Run for Abujhmad” half marathon: 21 km for men, 5 km for women.',
+		'ed.m2019':
+			'The first “Run for Peace, Run for Abujhmad” half marathon: 21 km for men, 5 km for women.',
 		'ed.m2020': '11,292 runners registered from 18 states, including 9 runners from Kenya.',
-		'ed.m2021': 'Became part of the Abujhmad Mahotsav. 11,799 runners registered from 23 states and Kenya.',
-		'ed.m2025': 'The race returned with 21, 10 and 5 km races, the Jadoo Bastar cultural night and a run in Kutul village.',
-		'ed.m2026': 'Bastar, Narayanpur and open categories, ₹15 lakh in prizes and a cultural evening the night before.',
+		'ed.m2021':
+			'Became part of the Abujhmad Mahotsav. 11,799 runners registered from 23 states and Kenya.',
+		'ed.m2025':
+			'The race returned with 21, 10 and 5 km races, the Jadoo Bastar cultural night and a run in Kutul village.',
+		'ed.m2026':
+			'Bastar, Narayanpur and open categories, ₹15 lakh in prizes and a cultural evening the night before.',
 		'ed.m2027': 'Registration is open. See you on {date}.',
 		'ed.photos': '{n} photos',
 		'ed.view_all': 'See all photos',
 		'ed.show_more': 'More from {year}',
 		'ed.race26.title': 'Race day',
-		'ed.race26.desc': 'Runners set off before dawn on forest roads lined with drummers, dancers and whole villages, and finished under a thatched arch.',
+		'ed.race26.desc':
+			'Runners set off before dawn on forest roads lined with drummers, dancers and whole villages, and finished under a thatched arch.',
 		'ed.mini26.title': '10 km mini marathon',
-		'ed.mini26.desc': 'A build-up race in December that brought hundreds of students and young runners to the start line.',
+		'ed.mini26.desc':
+			'A build-up race in December that brought hundreds of students and young runners to the start line.',
 		'ed.race25.title': 'Race day',
-		'ed.race25.desc': '21 km, 10 km and 5 km races flagged off from 6 am, finishing through confetti and a red carpet, with a closing ceremony for the winners.',
+		'ed.race25.desc':
+			'21 km, 10 km and 5 km races flagged off from 6 am, finishing through confetti and a red carpet, with a closing ceremony for the winners.',
 		'ed.night25.title': 'Jadoo Bastar cultural night',
-		'ed.night25.desc': 'The night before the race: Bastar folk artists, live bands and a crowd from across the district.',
+		'ed.night25.desc':
+			'The night before the race: Bastar folk artists, live bands and a crowd from across the district.',
 		'ed.kutul25.title': 'Kutul village run',
-		'ed.kutul25.desc': 'A run in Kutul, deep inside Abujhmad, where young people and elders alike pulled on the race T-shirt.',
+		'ed.kutul25.desc':
+			'A run in Kutul, deep inside Abujhmad, where young people and elders alike pulled on the race T-shirt.',
 		'ed.mini25.title': '10 km mini marathon',
-		'ed.mini25.desc': 'A January warm-up race that put hundreds of young runners, many of them girls, on the start line.',
+		'ed.mini25.desc':
+			'A January warm-up race that put hundreds of young runners, many of them girls, on the start line.',
+		'race.eyebrow': 'Choose your race',
+		'race.title': 'Five races, one start line',
+		'race.lead':
+			'Three half marathon categories, a 21 km Legend Run for runners aged 45 and over, and a 10 km run.',
+		'race.video_label': 'Category reveal video: the five races of AbujhMAD Marathon 2027',
+		'race.kind.half': 'Half marathon',
+		'race.t.open': 'Open',
+		'race.t.narayanpur': 'Narayanpur district',
+		'race.t.bastar': 'Bastar division',
+		'race.kind.legend': 'Legend Run',
+		'race.kind.10k': '10 km run',
+		'race.open_desc': 'Open to all runners from India and abroad.',
+		'race.narayanpur_desc': 'Only for runners from Narayanpur district.',
+		'race.bastar_desc': 'For runners from the other districts of Bastar division.',
+		'race.legend_desc': 'The 21 km for runners aged 45 and over on race day.',
+		'race.10k_desc': 'A shorter race with its own prizes for men and women.',
+		'race.prize': '{amount} in prizes',
+		'race.total': 'Total prize money',
+		'race.day': 'Race day',
+		'race.see_prizes': 'See all prizes',
 		'home.eyebrow_story': 'About the race',
 		'home.eyebrow_past': 'Since 2019',
 		'home.eyebrow_weekend': 'Beyond race day',
 		'home.eyebrow_partners': 'Partners',
 		'home.legacy_title': 'Past editions',
-		'home.legacy_lead': 'Five editions since 2019. Here are the last two race days, from the start arch before dawn to the finish line.',
+		'home.legacy_lead':
+			'Five editions since 2019. Here are the last two race days, from the start arch before dawn to the finish line.',
 		'home.legacy_link': 'Explore past editions',
 		'home.legacy_gallery': 'See all photos',
 		'home.side_mini_title': '10 km mini marathons',
-		'home.side_mini_desc': 'Build-up races for students and young runners in the weeks before the main event, with hundreds on the start line.',
+		'home.side_mini_desc':
+			'Build-up races for students and young runners in the weeks before the main event, with hundreds on the start line.',
 		'home.side_more': 'Read the story',
 		'home.weekend_title': 'More than a race',
-		'home.weekend_lead': 'Each edition brings the district together: a cultural night before the race, mini marathons for students, and runs in villages deep inside Abujhmad.',
+		'home.weekend_lead':
+			'Each edition brings the district together: a cultural night before the race, mini marathons for students, and runs in villages deep inside Abujhmad.',
 
 		// ---- faq ----
 		'faq.lead': 'Can’t find your answer? Email us at {email}.',
@@ -156,10 +201,10 @@ export const dict: Record<Locale, Record<string, string>> = {
 			'Anyone aged 16 or older can register for the 21 km half marathon. Runners under 18 need a guardian’s consent.',
 		'faq.free.q': 'Is registration free for local runners?',
 		'faq.free.a':
-			'Yes. Runners from Narayanpur district register free. Runners from Bastar division pay the normal fee and compete in their own prize categories.',
+			'Yes. Runners from Narayanpur district register free; their residence will be verified. Runners from Bastar division pay the normal fee and compete in their own prize categories.',
 		'faq.bib.q': 'How do I collect my bib?',
 		'faq.bib.a':
-			'Come to the Bib Expo on 19–20 February 2027 at Narayanpur Stadium and show your registration ID.',
+			'Come to the Bib Expo in Narayanpur before race day and show your registration ID. Dates will be announced soon.',
 		'faq.kit.q': 'What do I get when I register?',
 		'faq.kit.a':
 			'A race bib with timing, refreshments along the route, and a medal when you finish. You can add an event T-shirt.',
@@ -176,18 +221,13 @@ export const dict: Record<Locale, Record<string, string>> = {
 
 		// ---- footer ----
 		'footer.about':
-			'A 21 km half marathon through the forests of Abujhmad, held every February in Narayanpur, Chhattisgarh.',
+			'A 21 km half marathon through the forests of Abujhmad, held every winter in Narayanpur, Chhattisgarh.',
 		'footer.explore': 'Explore',
 		'footer.help': 'Help',
 		'footer.rights': '© {year} AbujhMAD Marathon, Narayanpur',
 
 		// ---- registration ----
 		'reg.title': 'Register for the marathon',
-		'reg.choose': 'Are you registering yourself or a team?',
-		'reg.individual': 'Just me',
-		'reg.individual_sub': 'Register one runner',
-		'reg.team': 'A team',
-		'reg.team_sub': 'Register a team of 4 runners',
 		'reg.close': 'Leave registration',
 		'reg.step_label': 'Step {n} of {total}',
 		'reg.phone_title': 'Your mobile number',
@@ -197,12 +237,26 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'reg.phone_err_intl': 'Enter your full phone number with country code',
 		'reg.international': 'I live outside India',
 		'reg.about_title': 'About you',
+		'reg.race': 'Race',
+		'reg.race_21k': 'Half marathon, 21 km',
+		'reg.race_21k_sub': 'Open, Narayanpur district and Bastar division prizes',
+		'reg.race_10k': '10 km run',
+		'reg.race_10k_sub': 'Prizes for men and women',
+		'reg.race_legend': 'Legend Run, 21 km',
+		'reg.race_legend_sub': 'For runners aged {age}+ on race day',
+		'reg.dob_err': 'Enter your date of birth',
+		'reg.legend_age_err': 'The Legend Run is for runners aged {age} or over on race day',
+		'reg.race_err': 'Choose a race to continue',
 		'reg.gender': 'Gender',
 		'reg.gender_err': 'Choose one to continue',
 		'reg.male': 'Male',
 		'reg.female': 'Female',
 		'reg.from_narayanpur': 'I live in Narayanpur district',
-		'reg.from_narayanpur_hint': 'Registration is free for Narayanpur district runners.',
+		'reg.from_narayanpur_hint':
+			'Registration is free for Narayanpur district runners. Residence will be verified.',
+		'reg.verify_title': 'Your Narayanpur residence will be verified',
+		'reg.verify_body':
+			'Free registration is only for Narayanpur district residents. Keep a document showing your Narayanpur address ready for verification.',
 		'reg.details_title': 'Your details',
 		'reg.details_sub': 'These go on your race record and help us in an emergency.',
 		'reg.first_name': 'First name',
@@ -227,9 +281,7 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'reg.tshirt_size_err': 'Choose a T-shirt size',
 		'reg.summary_title': 'Summary',
 		'reg.fee_line': 'Registration',
-		'reg.fee_team': 'Registration, 4 runners',
 		'reg.tshirt_line': 'T-shirt',
-		'reg.tshirt_team_line': 'T-shirts for 4 runners',
 		'reg.total': 'Total',
 		'reg.free': 'Free',
 		'reg.terms': 'I accept the terms, liability waiver and use of race-day photos',
@@ -239,16 +291,10 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'reg.redirecting': 'Taking you to the payment page…',
 		'reg.error_generic':
 			'We couldn’t save your registration. Check your internet connection and try again.',
-		'reg.team_title': 'Team details',
-		'reg.team_sub2': 'One contact person registers the team. Fee covers all 4 runners.',
-		'reg.team_name': 'Team name',
-		'reg.team_name_err': 'Enter a team name',
-		'reg.team_tshirt': 'Add T-shirts for all 4 runners (+{fee})',
 		'reg.success_title': 'You’re registered',
 		'reg.success_body': 'This is your registration ID. Screenshot it or note it down.',
 		'reg.success_note': 'We’ve also sent it to you on WhatsApp and email.',
 		'reg.id_label': 'Registration ID',
-		'reg.team_id_label': 'Team ID',
 		'reg.bib_caption': 'Show this at the Bib Expo, {dates}',
 		'reg.fail_title': 'Payment didn’t go through',
 		'reg.fail_body': 'If the payment didn’t complete, no money was taken. You can register again.',
@@ -274,13 +320,13 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'reg.sec_confirm': 'Review and confirm',
 		'reg.your_race': 'Your race',
 		'reg.category_pending': 'Shown once we know your gender and district',
-		'reg.secure': 'Payments are processed securely by the bank. Your registration ID is shown right after.',
+		'reg.secure':
+			'Payments are processed securely by the bank. Your registration ID is shown right after.',
 		'reg.free_note': 'Free entry for Narayanpur district runners.',
 		'reg.help': 'Need help? {email}',
 		'reg.ph_mobile': '98765 43210',
 		'reg.ph_pincode': '494661',
-		'reg.ph_email': 'name@example.com',
-		'reg.ph_team': 'e.g. Narayanpur Runners'
+		'reg.ph_email': 'name@example.com'
 	},
 	hi: {
 		// ---- navigation ----
@@ -308,12 +354,14 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'common.loading': 'कृपया प्रतीक्षा करें…',
 		'common.optional': 'वैकल्पिक',
 		'common.lakh': '₹{n} लाख',
+		'common.km_unit': 'किमी',
 		'common.km': '{n} किमी',
 
 		// ---- event facts ----
 		'event.venue': 'नारायणपुर, छत्तीसगढ़',
-		'event.start_point': 'नारायणपुर स्टेडियम',
+		'event.start_point': 'हाई स्कूल ग्राउंड',
 		'event.distance': 'हाफ़ मैराथन, 21 किमी',
+		'event.distances': 'हाफ़ मैराथन (21 किमी) और 10 किमी दौड़',
 		'event.edition': '6वाँ संस्करण',
 
 		// ---- home ----
@@ -323,9 +371,9 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'home.cta_sub': 'लगभग 2 मिनट लगते हैं',
 		'home.hero_secondary': 'दौड़ के बारे में',
 		'home.facts_label': 'दौड़ की जानकारी',
-		'home.fact_distance': 'हाफ़ मैराथन',
+		'home.fact_distance': 'हाफ़ मैराथन, साथ में 10 किमी दौड़',
 		'home.fact_date': 'सुबह {time} बजे शुरुआत',
-		'home.fact_prize': '3 श्रेणियों में इनामी राशि',
+		'home.fact_prize': '5 श्रेणियों में इनामी राशि',
 		'home.fact_free_value': 'मुफ़्त',
 		'home.fact_free': 'नारायणपुर ज़िले के धावकों के लिए',
 		'home.about_title': 'एक अनोखी दौड़',
@@ -344,24 +392,33 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'about.when_title': 'कब और कहाँ',
 		'about.categories_title': 'दौड़ की श्रेणियाँ',
 		'about.categories_body':
-			'दूरी एक ही है: 21 किमी। ओपन, नारायणपुर ज़िला और बस्तर संभाग के धावकों को पुरुष और महिला वर्ग में अलग-अलग इनाम मिलते हैं।',
+			'केवल व्यक्तिगत धावक। 21 किमी में ओपन, नारायणपुर ज़िला और बस्तर संभाग के धावकों को पुरुष और महिला वर्ग में अलग-अलग इनाम मिलते हैं। 21 किमी लेजेंड रन 45 वर्ष और उससे अधिक आयु के धावकों की अलग दौड़ है। 10 किमी में पुरुष और महिला वर्ग के अलग इनाम हैं।',
 		'about.who_title': 'कौन दौड़ सकता है',
-		'about.who_body': '16 साल या उससे बड़ा कोई भी व्यक्ति। 18 साल से कम उम्र के धावकों को अभिभावक की सहमति चाहिए।',
+		'about.who_body':
+			'16 साल या उससे बड़ा कोई भी व्यक्ति। 18 साल से कम उम्र के धावकों को अभिभावक की सहमति चाहिए।',
 
 		// ---- prizes ----
 		'prizes.lead': '{total} की इनामी राशि। हर श्रेणी में पहले दस स्थानों को इनाम।',
-		'prizes.note': 'राशि 2026 संस्करण के अनुसार है, आयोजक इसकी पुष्टि करेंगे।',
+		'prizes.note':
+			'21 किमी के इनाम 2026 के समान हैं। 10 किमी और लेजेंड रन के इनाम 2027 में नए हैं। कुल {total} की इनामी राशि खेल विभाग की ओर से।',
+		'prizes.group_total': 'श्रेणी की कुल राशि',
 		'prizes.place': 'स्थान',
 		'prizes.amount': 'इनाम',
 		'prizes.cat.open': '21 किमी ओपन',
 		'prizes.cat.narayanpur': '21 किमी नारायणपुर',
 		'prizes.cat.bastar': '21 किमी बस्तर',
+		'prizes.cat.10k': '10 किमी',
+		'prizes.cat.legend': '21 किमी लेजेंड रन',
+		'prizes.div.open': 'ओपन',
+		'prizes.div.women': 'महिला',
+		'prizes.div.men': 'पुरुष',
+		'prizes.div.45': '45+ आयु',
 
 		// ---- schedule ----
 		'schedule.lead': 'दौड़ का दिन: {date}',
-		'schedule.expo.date': '19–20 फ़र.',
+		'schedule.expo.date': 'तारीख़ जल्द',
 		'schedule.expo.title': 'बिब एक्सपो और किट वितरण',
-		'schedule.expo.desc': 'नारायणपुर स्टेडियम से अपना बिब और रेस किट लें। अपनी रजिस्ट्रेशन ID साथ लाएँ।',
+		'schedule.expo.desc': 'दौड़ से पहले नारायणपुर में अपना बिब और रेस किट लें। अपनी रजिस्ट्रेशन ID साथ लाएँ।',
 		'schedule.report.title': 'रिपोर्टिंग',
 		'schedule.report.desc': 'धावक शुरुआती लाइन पर इकट्ठा होते हैं।',
 		'schedule.flag.title': 'फ़्लैग-ऑफ़',
@@ -370,7 +427,7 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'schedule.prize.desc': 'मुख्य मंच पर विजेताओं का सम्मान।',
 
 		// ---- route ----
-		'route.lead': 'शुरुआत और समापन नारायणपुर स्टेडियम में।',
+		'route.lead': 'शुरुआत और समापन हाई स्कूल ग्राउंड, नारायणपुर में।',
 		'route.map_title': 'रूट मैप जल्द आएगा',
 		'route.map_body': '2027 का आधिकारिक रूट बिब एक्सपो से पहले यहाँ दिखाया जाएगा।',
 		'route.distance': 'दूरी',
@@ -387,45 +444,74 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'gallery.close': 'बंद करें',
 		'gallery.prev': 'पिछली फ़ोटो',
 		'gallery.next': 'अगली फ़ोटो',
-		'ed.lead': 'नारायणपुर 2019 से शांति के लिए दौड़ रहा है। अब तक पाँच संस्करण, देश-विदेश से धावक, और उत्साह बढ़ाने उमड़ता पूरा ज़िला।',
+		'ed.lead':
+			'नारायणपुर 2019 से शांति के लिए दौड़ रहा है। अब तक पाँच संस्करण, देश-विदेश से धावक, और उत्साह बढ़ाने उमड़ता पूरा ज़िला।',
 		'ed.edition': '{n} संस्करण',
 		'ed.timeline_title': 'अब तक का सफ़र',
 		'ed.timeline_lead': '2019 की एक दौड़ से लेकर दौड़, संगीत और संस्कृति के उत्सव तक।',
 		'ed.upcoming': 'आगामी',
-		'ed.m2019': 'पहली “रन फ़ॉर पीस, रन फ़ॉर अबूझमाड़” हाफ़ मैराथन: पुरुषों के लिए 21 किमी, महिलाओं के लिए 5 किमी।',
+		'ed.m2019':
+			'पहली “रन फ़ॉर पीस, रन फ़ॉर अबूझमाड़” हाफ़ मैराथन: पुरुषों के लिए 21 किमी, महिलाओं के लिए 5 किमी।',
 		'ed.m2020': '18 राज्यों से 11,292 धावकों ने पंजीयन कराया, जिनमें केन्या के 9 धावक भी थे।',
 		'ed.m2021': 'अबूझमाड़ महोत्सव का हिस्सा बनी। 23 राज्यों और केन्या से 11,799 धावकों ने पंजीयन कराया।',
-		'ed.m2025': '21, 10 और 5 किमी की दौड़, जादू बस्तर सांस्कृतिक संध्या और कुतुल गाँव में दौड़ के साथ मैराथन की वापसी।',
+		'ed.m2025':
+			'21, 10 और 5 किमी की दौड़, जादू बस्तर सांस्कृतिक संध्या और कुतुल गाँव में दौड़ के साथ मैराथन की वापसी।',
 		'ed.m2026': 'बस्तर, नारायणपुर और ओपन श्रेणियाँ, ₹15 लाख के पुरस्कार और दौड़ से पहले की शाम सांस्कृतिक संध्या।',
 		'ed.m2027': 'पंजीयन शुरू है। {date} को मिलते हैं।',
 		'ed.photos': '{n} फ़ोटो',
 		'ed.view_all': 'सभी फ़ोटो देखें',
 		'ed.show_more': '{year} की और झलकियाँ',
 		'ed.race26.title': 'दौड़ का दिन',
-		'ed.race26.desc': 'धावक भोर से पहले निकले, जंगल की सड़कों पर मांदर बजाते कलाकारों, नर्तकों और पूरे-पूरे गाँवों के बीच से, और पत्तों से सजे गेट पर फ़िनिश किया।',
+		'ed.race26.desc':
+			'धावक भोर से पहले निकले, जंगल की सड़कों पर मांदर बजाते कलाकारों, नर्तकों और पूरे-पूरे गाँवों के बीच से, और पत्तों से सजे गेट पर फ़िनिश किया।',
 		'ed.mini26.title': '10 किमी मिनी मैराथन',
 		'ed.mini26.desc': 'दिसंबर की इस तैयारी दौड़ में सैकड़ों विद्यार्थी और युवा धावक स्टार्ट लाइन पर पहुँचे।',
 		'ed.race25.title': 'दौड़ का दिन',
-		'ed.race25.desc': 'सुबह 6 बजे से 21, 10 और 5 किमी की दौड़, कॉन्फ़ेटी और रेड कार्पेट के बीच फ़िनिश, और विजेताओं के लिए समापन समारोह।',
+		'ed.race25.desc':
+			'सुबह 6 बजे से 21, 10 और 5 किमी की दौड़, कॉन्फ़ेटी और रेड कार्पेट के बीच फ़िनिश, और विजेताओं के लिए समापन समारोह।',
 		'ed.night25.title': 'जादू बस्तर सांस्कृतिक संध्या',
 		'ed.night25.desc': 'दौड़ से पहले की रात: बस्तर के लोक कलाकार, लाइव बैंड और पूरे ज़िले से आए दर्शक।',
 		'ed.kutul25.title': 'कुतुल गाँव की दौड़',
 		'ed.kutul25.desc': 'अबूझमाड़ के भीतर कुतुल में दौड़, जहाँ युवाओं से लेकर बुज़ुर्गों तक ने मैराथन की टी-शर्ट पहनी।',
 		'ed.mini25.title': '10 किमी मिनी मैराथन',
-		'ed.mini25.desc': 'जनवरी की इस तैयारी दौड़ में सैकड़ों युवा धावक, जिनमें बड़ी संख्या में लड़कियाँ थीं, स्टार्ट लाइन पर उतरे।',
+		'ed.mini25.desc':
+			'जनवरी की इस तैयारी दौड़ में सैकड़ों युवा धावक, जिनमें बड़ी संख्या में लड़कियाँ थीं, स्टार्ट लाइन पर उतरे।',
+		'race.eyebrow': 'चुनिए अपनी दौड़',
+		'race.title': 'पाँच दौड़, एक स्टार्ट लाइन',
+		'race.lead':
+			'हाफ़ मैराथन की तीन श्रेणियाँ, 45 वर्ष और उससे अधिक आयु के धावकों के लिए 21 किमी लेजेंड रन, और 10 किमी दौड़।',
+		'race.video_label': 'कैटेगरी रिवील वीडियो: अबूझमाड़ मैराथन 2027 की पाँच दौड़',
+		'race.kind.half': 'हाफ़ मैराथन',
+		'race.t.open': 'ओपन',
+		'race.t.narayanpur': 'नारायणपुर ज़िला',
+		'race.t.bastar': 'बस्तर संभाग',
+		'race.kind.legend': 'लेजेंड रन',
+		'race.kind.10k': '10 किमी दौड़',
+		'race.open_desc': 'देश-विदेश के सभी धावकों के लिए।',
+		'race.narayanpur_desc': 'सिर्फ़ नारायणपुर ज़िले के धावकों के लिए।',
+		'race.bastar_desc': 'बस्तर संभाग के अन्य ज़िलों के धावकों के लिए।',
+		'race.legend_desc': 'दौड़ के दिन 45 वर्ष या उससे अधिक आयु के धावकों के लिए 21 किमी।',
+		'race.10k_desc': 'छोटी दौड़, पुरुष और महिला वर्ग के अलग इनाम।',
+		'race.prize': '{amount} के इनाम',
+		'race.total': 'कुल पुरस्कार राशि',
+		'race.day': 'दौड़ का दिन',
+		'race.see_prizes': 'सभी इनाम देखें',
 		'home.eyebrow_story': 'दौड़ के बारे में',
 		'home.eyebrow_past': '2019 से',
 		'home.eyebrow_weekend': 'दौड़ से आगे',
 		'home.eyebrow_partners': 'साझेदार',
 		'home.legacy_title': 'पिछले संस्करण',
-		'home.legacy_lead': '2019 से पाँच संस्करण। ये हैं पिछले दो दौड़ के दिन, भोर से पहले स्टार्ट गेट से फ़िनिश लाइन तक।',
+		'home.legacy_lead':
+			'2019 से पाँच संस्करण। ये हैं पिछले दो दौड़ के दिन, भोर से पहले स्टार्ट गेट से फ़िनिश लाइन तक।',
 		'home.legacy_link': 'पिछले संस्करण देखें',
 		'home.legacy_gallery': 'सभी फ़ोटो देखें',
 		'home.side_mini_title': '10 किमी मिनी मैराथन',
-		'home.side_mini_desc': 'मुख्य दौड़ से पहले के हफ़्तों में विद्यार्थियों और युवा धावकों के लिए तैयारी दौड़, जिनमें सैकड़ों धावक स्टार्ट लाइन पर उतरे।',
+		'home.side_mini_desc':
+			'मुख्य दौड़ से पहले के हफ़्तों में विद्यार्थियों और युवा धावकों के लिए तैयारी दौड़, जिनमें सैकड़ों धावक स्टार्ट लाइन पर उतरे।',
 		'home.side_more': 'पूरी कहानी पढ़ें',
 		'home.weekend_title': 'सिर्फ़ एक दौड़ नहीं',
-		'home.weekend_lead': 'हर संस्करण पूरे ज़िले को जोड़ता है: दौड़ से पहले सांस्कृतिक संध्या, विद्यार्थियों के लिए मिनी मैराथन, और अबूझमाड़ के भीतर गाँवों में दौड़।',
+		'home.weekend_lead':
+			'हर संस्करण पूरे ज़िले को जोड़ता है: दौड़ से पहले सांस्कृतिक संध्या, विद्यार्थियों के लिए मिनी मैराथन, और अबूझमाड़ के भीतर गाँवों में दौड़।',
 
 		// ---- faq ----
 		'faq.lead': 'जवाब नहीं मिला? हमें {email} पर ईमेल करें।',
@@ -434,10 +520,10 @@ export const dict: Record<Locale, Record<string, string>> = {
 			'16 साल या उससे बड़ा कोई भी व्यक्ति 21 किमी हाफ़ मैराथन के लिए रजिस्टर कर सकता है। 18 साल से कम उम्र के धावकों को अभिभावक की सहमति चाहिए।',
 		'faq.free.q': 'क्या स्थानीय धावकों के लिए रजिस्ट्रेशन मुफ़्त है?',
 		'faq.free.a':
-			'हाँ। नारायणपुर ज़िले के धावकों का रजिस्ट्रेशन मुफ़्त है। बस्तर संभाग के धावक सामान्य शुल्क देते हैं और अपनी अलग इनाम श्रेणी में दौड़ते हैं।',
+			'हाँ। नारायणपुर ज़िले के धावकों का रजिस्ट्रेशन मुफ़्त है, उनके निवास का सत्यापन किया जाएगा। बस्तर संभाग के धावक सामान्य शुल्क देते हैं और अपनी अलग इनाम श्रेणी में दौड़ते हैं।',
 		'faq.bib.q': 'मैं अपना बिब कैसे लूँ?',
 		'faq.bib.a':
-			'19–20 फ़रवरी 2027 को नारायणपुर स्टेडियम में बिब एक्सपो में आएँ और अपनी रजिस्ट्रेशन ID दिखाएँ।',
+			'दौड़ से पहले नारायणपुर में बिब एक्सपो में आएँ और अपनी रजिस्ट्रेशन ID दिखाएँ। तारीख़ें जल्द घोषित होंगी।',
 		'faq.kit.q': 'रजिस्ट्रेशन पर मुझे क्या मिलेगा?',
 		'faq.kit.a':
 			'टाइमिंग वाला रेस बिब, रास्ते में जलपान और दौड़ पूरी करने पर मेडल। आप इवेंट टी-शर्ट भी जोड़ सकते हैं।',
@@ -453,19 +539,13 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'contact.instagram': 'इंस्टाग्राम',
 
 		// ---- footer ----
-		'footer.about':
-			'अबूझमाड़ के जंगलों से होकर 21 किमी की हाफ़ मैराथन, हर फ़रवरी नारायणपुर, छत्तीसगढ़ में।',
+		'footer.about': 'अबूझमाड़ के जंगलों से होकर 21 किमी की हाफ़ मैराथन, हर सर्दी नारायणपुर, छत्तीसगढ़ में।',
 		'footer.explore': 'देखें',
 		'footer.help': 'मदद',
 		'footer.rights': '© {year} अबूझमाड़ मैराथन, नारायणपुर',
 
 		// ---- registration ----
 		'reg.title': 'मैराथन के लिए रजिस्टर करें',
-		'reg.choose': 'आप अपना रजिस्ट्रेशन कर रहे हैं या टीम का?',
-		'reg.individual': 'सिर्फ़ मैं',
-		'reg.individual_sub': 'एक धावक का रजिस्ट्रेशन',
-		'reg.team': 'एक टीम',
-		'reg.team_sub': '4 धावकों की टीम का रजिस्ट्रेशन',
 		'reg.close': 'रजिस्ट्रेशन छोड़ें',
 		'reg.step_label': 'चरण {n} / {total}',
 		'reg.phone_title': 'आपका मोबाइल नंबर',
@@ -475,12 +555,26 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'reg.phone_err_intl': 'देश के कोड के साथ पूरा फ़ोन नंबर डालें',
 		'reg.international': 'मैं भारत से बाहर रहता/रहती हूँ',
 		'reg.about_title': 'आपके बारे में',
+		'reg.race': 'दौड़',
+		'reg.race_21k': 'हाफ़ मैराथन, 21 किमी',
+		'reg.race_21k_sub': 'ओपन, नारायणपुर ज़िला और बस्तर संभाग के इनाम',
+		'reg.race_10k': '10 किमी दौड़',
+		'reg.race_10k_sub': 'पुरुष और महिला वर्ग में इनाम',
+		'reg.race_legend': 'लेजेंड रन, 21 किमी',
+		'reg.race_legend_sub': 'दौड़ के दिन {age}+ आयु के धावकों के लिए',
+		'reg.dob_err': 'अपनी जन्म तिथि डालें',
+		'reg.legend_age_err': 'लेजेंड रन दौड़ के दिन {age} या उससे अधिक आयु के धावकों के लिए है',
+		'reg.race_err': 'आगे बढ़ने के लिए दौड़ चुनें',
 		'reg.gender': 'लिंग',
 		'reg.gender_err': 'आगे बढ़ने के लिए एक चुनें',
 		'reg.male': 'पुरुष',
 		'reg.female': 'महिला',
 		'reg.from_narayanpur': 'मैं नारायणपुर ज़िले में रहता/रहती हूँ',
-		'reg.from_narayanpur_hint': 'नारायणपुर ज़िले के धावकों का रजिस्ट्रेशन मुफ़्त है।',
+		'reg.from_narayanpur_hint':
+			'नारायणपुर ज़िले के धावकों का रजिस्ट्रेशन मुफ़्त है। निवास का सत्यापन किया जाएगा।',
+		'reg.verify_title': 'आपके नारायणपुर निवास का सत्यापन किया जाएगा',
+		'reg.verify_body':
+			'मुफ़्त रजिस्ट्रेशन केवल नारायणपुर ज़िले के निवासियों के लिए है। सत्यापन के लिए नारायणपुर का पता दिखाने वाला कोई दस्तावेज़ तैयार रखें।',
 		'reg.details_title': 'आपकी जानकारी',
 		'reg.details_sub': 'यह आपके रेस रिकॉर्ड में जाती है और आपात स्थिति में काम आती है।',
 		'reg.first_name': 'पहला नाम',
@@ -505,9 +599,7 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'reg.tshirt_size_err': 'टी-शर्ट साइज़ चुनें',
 		'reg.summary_title': 'सारांश',
 		'reg.fee_line': 'रजिस्ट्रेशन',
-		'reg.fee_team': 'रजिस्ट्रेशन, 4 धावक',
 		'reg.tshirt_line': 'टी-शर्ट',
-		'reg.tshirt_team_line': '4 धावकों की टी-शर्ट',
 		'reg.total': 'कुल',
 		'reg.free': 'मुफ़्त',
 		'reg.terms': 'मैं नियम, दायित्व-त्याग और दौड़ की तस्वीरों के उपयोग को स्वीकार करता/करती हूँ',
@@ -516,16 +608,10 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'reg.pay_free': 'रजिस्ट्रेशन की पुष्टि करें',
 		'reg.redirecting': 'आपको भुगतान पेज पर ले जा रहे हैं…',
 		'reg.error_generic': 'रजिस्ट्रेशन सेव नहीं हो सका। अपना इंटरनेट कनेक्शन जाँचें और दोबारा कोशिश करें।',
-		'reg.team_title': 'टीम की जानकारी',
-		'reg.team_sub2': 'एक संपर्क व्यक्ति टीम का रजिस्ट्रेशन करता है। शुल्क में चारों धावक शामिल हैं।',
-		'reg.team_name': 'टीम का नाम',
-		'reg.team_name_err': 'टीम का नाम डालें',
-		'reg.team_tshirt': 'चारों धावकों के लिए टी-शर्ट जोड़ें (+{fee})',
 		'reg.success_title': 'आपका रजिस्ट्रेशन हो गया',
 		'reg.success_body': 'यह आपकी रजिस्ट्रेशन ID है। इसका स्क्रीनशॉट लें या लिख लें।',
 		'reg.success_note': 'हमने इसे WhatsApp और ईमेल पर भी भेज दिया है।',
 		'reg.id_label': 'रजिस्ट्रेशन ID',
-		'reg.team_id_label': 'टीम ID',
 		'reg.bib_caption': 'बिब एक्सपो ({dates}) पर यह दिखाएँ',
 		'reg.fail_title': 'भुगतान पूरा नहीं हुआ',
 		'reg.fail_body': 'भुगतान पूरा न होने पर कोई पैसा नहीं कटता। आप दोबारा रजिस्टर कर सकते हैं।',
@@ -556,7 +642,6 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'reg.help': 'मदद चाहिए? {email}',
 		'reg.ph_mobile': '98765 43210',
 		'reg.ph_pincode': '494661',
-		'reg.ph_email': 'name@example.com',
-		'reg.ph_team': 'जैसे नारायणपुर रनर्स'
+		'reg.ph_email': 'name@example.com'
 	}
 };

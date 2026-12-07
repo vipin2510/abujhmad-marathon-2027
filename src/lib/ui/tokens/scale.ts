@@ -28,10 +28,7 @@ export type Responsive<T> = T | Partial<Record<Breakpoint, T>>;
  * Turn a responsive prop into Tailwind classes.
  * `responsive({ base: 'md', lg: 'xl' }, (v) => `gap-${SPACE[v]}`)` → `gap-4 lg:gap-8`
  */
-export function responsive<T>(
-	value: Responsive<T> | undefined,
-	toClass: (v: T) => string
-): string {
+export function responsive<T>(value: Responsive<T> | undefined, toClass: (v: T) => string): string {
 	if (value === undefined || value === null) return '';
 	if (typeof value !== 'object') return toClass(value as T);
 	return BREAKPOINTS.filter((bp) => (value as Record<string, T>)[bp] !== undefined)

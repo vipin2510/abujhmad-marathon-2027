@@ -22,3 +22,8 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Bun only (see scripts/require-bun.js)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml

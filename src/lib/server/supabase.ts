@@ -14,7 +14,6 @@ export function db() {
 }
 
 export const REG_TABLE = 'registrations_2027';
-export const TEAM_TABLE = 'registrations_2027_teams';
 
 function randomId(len = 4): string {
 	const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -35,17 +34,4 @@ export async function getUniqueIdentificationNumber(): Promise<string> {
 		if (!error && !data) return candidate;
 	}
 	return randomId(6);
-}
-
-export async function getUniqueTeamId(): Promise<string> {
-	for (let attempt = 0; attempt < 20; attempt++) {
-		const candidate = 'T' + randomId(4);
-		const { data, error } = await db()
-			.from(TEAM_TABLE)
-			.select('id')
-			.eq('team_id', candidate)
-			.maybeSingle();
-		if (!error && !data) return candidate;
-	}
-	return 'T' + randomId(6);
 }

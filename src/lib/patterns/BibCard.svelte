@@ -5,7 +5,6 @@
 <script lang="ts">
 	import { Box, VStack, HStack, Text, Illustration } from '$lib/ui';
 	import { EVENT } from '$lib/config/event';
-	import { t } from '$lib/i18n';
 
 	let { id, label, caption }: { id: string; label: string; caption?: string } = $props();
 </script>
