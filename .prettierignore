@@ -1,0 +1,12 @@
+# Package managers
+package-lock.json
+bun.lock
+pnpm-lock.yaml
+yarn.lock
+
+# Generated / binary
+/static/
+/.svelte-kit/
+/build/
+/.vercel/
+supabase-2027.sql

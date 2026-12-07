@@ -1,56 +1,35 @@
-# sv
+# AbujhMAD Marathon 2027
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+SvelteKit site and registration for the AbujhMAD Marathon, Narayanpur.
 
-## Creating a project
+## Setup
 
-If you're seeing this, you've probably already done this step. Congrats!
-
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
+This project uses **[Bun](https://bun.sh)** only. `npm`, `pnpm` and `yarn` are blocked at install.
 
 ```sh
-# recreate this project
-npx sv@1.7.1 create --template minimal --types ts --install npm abujhmad-marathon-2027
+bun install        # also installs the git hooks
+cp .env.example .env
+bun run dev        # http://localhost:5173
 ```
 
-## Adding features
+## Scripts
 
-Add features to your project with `sv add`:
+| Command            | What it does                                                     |
+| ------------------ | ---------------------------------------------------------------- |
+| `bun run dev`      | Dev server                                                       |
+| `bun run build`    | Production build (Vercel adapter)                                |
+| `bun run preview`  | Preview the production build                                     |
+| `bun run check`    | Type check (svelte-check) + UI kit rule                          |
+| `bun run lint`     | Prettier check + ESLint + UI kit rule                            |
+| `bun run lint:fix` | Auto-fix ESLint issues and format everything                     |
+| `bun run format`   | Format everything with Prettier                                  |
+| `bun run lint:ui`  | Routes and patterns use `$lib/ui` views only (no raw HTML/class) |
 
-```sh
-npx sv add
-```
+## Git hooks
 
-For example, to add Tailwind CSS:
+`bun install` sets up [Husky](https://typicode.github.io/husky). Before each commit:
 
-```sh
-npx sv add tailwindcss
-```
+1. **lint-staged** runs ESLint `--fix` and Prettier on the staged files (and the UI kit rule when routes or patterns change).
+2. **`bun run check`** type-checks the whole project.
 
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+A commit is blocked if either step fails.
