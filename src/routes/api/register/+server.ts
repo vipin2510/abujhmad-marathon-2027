@@ -2,6 +2,7 @@ import { json, error } from '@sveltejs/kit';
 import { z } from 'zod';
 import type { RequestHandler } from './$types';
 import { db, REG_TABLE, getUniqueIdentificationNumber } from '$lib/server/supabase';
+import { notifyEventLoop } from '$lib/server/eventloop';
 import {
 	PRICING,
 	RACES,
@@ -116,6 +117,9 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
 		console.error('[api/register] insert failed', dbErr);
 		error(500, 'Could not save registration');
 	}
+
+	// Free registration is confirmed right away: EventLoop sends the email + WhatsApp.
+	if (amount === 0) await notifyEventLoop(identification_number);
 
 	return json({ id: identification_number, amount, race_category, free: amount === 0 });
 };

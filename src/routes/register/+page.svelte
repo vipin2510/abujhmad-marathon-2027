@@ -173,17 +173,7 @@
 			const name = `${f.first_name} ${f.last_name}`.trim();
 
 			if (data.amount === 0) {
-				fetch('/api/send-confirmation', {
-					method: 'POST',
-					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify({
-						id: data.id,
-						name,
-						email: f.email,
-						phone: f.mobile,
-						category: data.race_category
-					})
-				});
+				// The confirmation (email + WhatsApp) is sent server-side by /api/register.
 				goto(`/register/success?id=${encodeURIComponent(data.id)}`);
 				return;
 			}
