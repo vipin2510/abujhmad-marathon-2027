@@ -3,9 +3,8 @@
 	"version": "0.0.1",
 	"private": true,
 	"type": "module",
-	"packageManager": "bun@1.3.5",
 	"engines": {
-		"bun": ">=1.3.5"
+		"node": ">=20"
 	},
 	"imports": {
 		"#lib": "./src/lib/index.js",
