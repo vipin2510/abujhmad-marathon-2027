@@ -33,6 +33,7 @@ create table if not exists marathon.registrations_2027 (
   amount integer not null default 0,
   payment_status text not null default 'PENDING'
     check (payment_status in ('PENDING', 'DONE', 'FAILED', 'OFFLINE')),
+  meta jsonb,                       -- device cookie id, ip, user-agent, referrer, utm…
   created_at timestamptz not null default now()
 );
 

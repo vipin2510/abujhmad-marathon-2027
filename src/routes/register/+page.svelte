@@ -22,6 +22,7 @@
 	import RegistrationLayout from '$lib/patterns/RegistrationLayout.svelte';
 	import RegistrationSummary from '$lib/patterns/RegistrationSummary.svelte';
 	import { t } from '$lib/i18n';
+	import { collectClientMeta } from '$lib/meta';
 	import {
 		EVENT,
 		PRICING,
@@ -165,7 +166,7 @@
 			const res = await fetch('/api/register', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify(body)
+				body: JSON.stringify({ ...body, meta: collectClientMeta() })
 			});
 			if (!res.ok) throw new Error('register failed');
 			const data = await res.json();

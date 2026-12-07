@@ -32,10 +32,14 @@ const schema = z.object({
 	t_shirt_size: z.string().optional().default(''),
 	wants_tshirt: z.boolean().default(false),
 	is_from_narayanpur: z.boolean().default(false),
-	is_international: z.boolean().default(false)
+	is_international: z.boolean().default(false),
+	// optional client-captured attribution (utm, referrer, screen, timezone…)
+	meta: z.record(z.string(), z.unknown()).optional()
 });
 
-export const POST: RequestHandler = async ({ request }) => {
+const DEVICE_COOKIE = 'mad_device';
+
+export const POST: RequestHandler = async ({ request, cookies, getClientAddress }) => {
 	if (EVENT.registrationStatus !== 'OPEN') error(403, 'Registration is not open');
 
 	const parsed = schema.safeParse(await request.json());
@@ -44,6 +48,35 @@ export const POST: RequestHandler = async ({ request }) => {
 	if (d.race === 'LEGEND' && (ageOnRaceDay(d.date_of_birth) ?? 0) < LEGEND_MIN_AGE) {
 		error(400, `Legend Run is for runners aged ${LEGEND_MIN_AGE}+ on race day`);
 	}
+
+	// Persistent first-party device cookie (1 year) — set on first registration.
+	let deviceId = cookies.get(DEVICE_COOKIE);
+	if (!deviceId) {
+		deviceId = crypto.randomUUID();
+		cookies.set(DEVICE_COOKIE, deviceId, {
+			path: '/',
+			maxAge: 60 * 60 * 24 * 365,
+			httpOnly: true,
+			sameSite: 'lax'
+		});
+	}
+
+	let ip: string | null = null;
+	try {
+		ip = getClientAddress();
+	} catch {
+		ip = request.headers.get('x-forwarded-for');
+	}
+
+	const meta = {
+		device_id: deviceId,
+		ip,
+		user_agent: request.headers.get('user-agent'),
+		referer: request.headers.get('referer'),
+		accept_language: request.headers.get('accept-language'),
+		registered_at: new Date().toISOString(),
+		...(d.meta ? { client: d.meta } : {})
+	};
 
 	const free = isFreeDistrict(d.city, d.is_from_narayanpur);
 	const amount = (free ? 0 : PRICING.registrationFee) + (d.wants_tshirt ? PRICING.tshirtFee : 0);
@@ -75,7 +108,8 @@ export const POST: RequestHandler = async ({ request }) => {
 			is_from_narayanpur: d.is_from_narayanpur,
 			is_international: d.is_international,
 			amount,
-			payment_status: amount === 0 ? 'OFFLINE' : 'PENDING'
+			payment_status: amount === 0 ? 'OFFLINE' : 'PENDING',
+			meta
 		});
 
 	if (dbErr) {
