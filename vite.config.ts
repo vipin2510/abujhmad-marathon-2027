@@ -17,7 +17,9 @@ export default defineConfig(({ mode }) => {
 					runes: ({ filename }) =>
 						filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 				},
-				adapter: adapter(),
+				// Run serverless functions in Mumbai — co-located with Supabase,
+				// Razorpay and EventLoop (all in India) to cut cross-region latency.
+				adapter: adapter({ regions: ['bom1'] }),
 				alias: { $lib: 'src/lib' }
 			})
 		]
