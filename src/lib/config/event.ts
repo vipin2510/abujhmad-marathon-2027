@@ -22,10 +22,11 @@ export const EVENT = {
 	registrationStatus: 'OPEN' as 'OPEN' | 'CLOSED' | 'MAINTENANCE'
 };
 
-// ---- Pricing (TODO(2027): confirm) ----
+// ---- Pricing ----
+// TEMPORARY TEST PRICING — revert to registrationFee 299 / tshirtFee 220 before launch.
 export const PRICING = {
-	registrationFee: 299,
-	tshirtFee: 220,
+	registrationFee: 1,
+	tshirtFee: 1,
 	currency: '₹'
 };
 
@@ -76,6 +77,18 @@ export function resolveCategory(city: string, gender: string, race: Race = '21K'
 	if (city === 'Narayanpur') return male ? 'Narayanpur Open 21 KM' : 'Narayanpur Women 21 KM';
 	if (BASTAR_DISTRICTS.includes(city)) return male ? 'Bastar Men 21 KM' : 'Bastar Women 21 KM';
 	return male ? 'Open 21 KM' : 'Women Open 21 KM';
+}
+
+/**
+ * 2-letter booking code for the id (district/distance + gender):
+ * NM/NF Narayanpur, BM/BF Bastar, OM/OF Open (21K); TM/TF 10K; LM/LF Legend.
+ */
+export function bookingCode(race: Race, gender: string, city: string, fromNarayanpur: boolean): string {
+	const g = gender === 'Female' ? 'F' : 'M';
+	if (race === '10K') return 'T' + g;
+	if (race === 'LEGEND') return 'L' + g;
+	const d = fromNarayanpur || city === 'Narayanpur' ? 'N' : BASTAR_DISTRICTS.includes(city) ? 'B' : 'O';
+	return d + g;
 }
 
 export function isFreeDistrict(city: string, fromNarayanpur: boolean, pincode = ''): boolean {

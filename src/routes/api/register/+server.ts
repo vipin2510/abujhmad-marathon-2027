@@ -10,6 +10,7 @@ import {
 	ageOnRaceDay,
 	resolveCategory,
 	isFreeDistrict,
+	bookingCode,
 	EVENT
 } from '$lib/config/event';
 
@@ -82,36 +83,44 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
 	const free = isFreeDistrict(d.city, d.is_from_narayanpur, d.pincode);
 	const amount = (free ? 0 : PRICING.registrationFee) + (d.wants_tshirt ? PRICING.tshirtFee : 0);
 	const race_category = resolveCategory(d.city, d.gender, d.race);
-	const identification_number = await getUniqueIdentificationNumber();
+	const prefix = bookingCode(d.race, d.gender, d.city, d.is_from_narayanpur);
 
-	const { error: dbErr } = await db()
-		.from(REG_TABLE)
-		.insert({
-			identification_number,
-			first_name: d.first_name,
-			last_name: d.last_name,
-			email: d.email || null,
-			mobile: d.mobile,
-			gender: d.gender,
-			date_of_birth: d.date_of_birth || null,
-			pincode: d.pincode || null,
-			state: d.state || null,
-			city: d.city,
-			blood_group: d.blood_group || null,
-			occupation: d.occupation || null,
-			emergency_contact_name: d.emergency_contact_name || null,
-			emergency_contact_number: d.emergency_contact_number || null,
-			id_type: d.id_type || null,
-			govt_id: d.govt_id || null,
-			race_category,
-			t_shirt_size: d.wants_tshirt ? d.t_shirt_size || null : null,
-			wants_tshirt: d.wants_tshirt,
-			is_from_narayanpur: d.is_from_narayanpur,
-			is_international: d.is_international,
-			amount,
-			payment_status: amount === 0 ? 'OFFLINE' : 'PENDING',
-			meta
-		});
+	const row = {
+		first_name: d.first_name,
+		last_name: d.last_name,
+		email: d.email || null,
+		mobile: d.mobile,
+		gender: d.gender,
+		date_of_birth: d.date_of_birth || null,
+		pincode: d.pincode || null,
+		state: d.state || null,
+		city: d.city,
+		blood_group: d.blood_group || null,
+		occupation: d.occupation || null,
+		emergency_contact_name: d.emergency_contact_name || null,
+		emergency_contact_number: d.emergency_contact_number || null,
+		id_type: d.id_type || null,
+		govt_id: d.govt_id || null,
+		race_category,
+		t_shirt_size: d.wants_tshirt ? d.t_shirt_size || null : null,
+		wants_tshirt: d.wants_tshirt,
+		is_from_narayanpur: d.is_from_narayanpur,
+		is_international: d.is_international,
+		amount,
+		payment_status: amount === 0 ? 'OFFLINE' : 'PENDING',
+		meta
+	};
+
+	// Sequential ids can collide under concurrent inserts — retry on duplicate.
+	let identification_number = '';
+	let dbErr = null;
+	for (let attempt = 0; attempt < 4; attempt++) {
+		identification_number = await getUniqueIdentificationNumber(prefix);
+		({ error: dbErr } = await db()
+			.from(REG_TABLE)
+			.insert({ identification_number, ...row }));
+		if (!dbErr || dbErr.code !== '23505') break;
+	}
 
 	if (dbErr) {
 		console.error('[api/register] insert failed', dbErr);
