@@ -63,8 +63,8 @@
 		emergency_contact_number: '',
 		id_type: '',
 		govt_id: '',
-		wants_tshirt: false,
-		t_shirt_size: '',
+		wants_tshirt: true,
+		t_shirt_size: 'M',
 		terms: false
 	});
 
