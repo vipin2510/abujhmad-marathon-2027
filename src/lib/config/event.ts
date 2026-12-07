@@ -29,8 +29,9 @@ export const PRICING = {
 	currency: '₹'
 };
 
-// Districts whose residents register free of cost.
+// Districts (and pincodes) whose residents register free of cost.
 export const FREE_DISTRICTS = ['Narayanpur'];
+export const FREE_PINCODES = ['494661']; // Narayanpur
 export const BASTAR_DISTRICTS = [
 	'Jagdalpur',
 	'Kondagaon',
@@ -77,8 +78,12 @@ export function resolveCategory(city: string, gender: string, race: Race = '21K'
 	return male ? 'Open 21 KM' : 'Women Open 21 KM';
 }
 
-export function isFreeDistrict(city: string, fromNarayanpur: boolean): boolean {
-	return fromNarayanpur || FREE_DISTRICTS.includes(city);
+export function isFreeDistrict(city: string, fromNarayanpur: boolean, pincode = ''): boolean {
+	return (
+		fromNarayanpur ||
+		FREE_DISTRICTS.includes(city) ||
+		FREE_PINCODES.includes((pincode || '').trim())
+	);
 }
 
 // ---- Prize pool (2027 sheet: 21 km as in 2026, Team Run removed, 10 km + 21 km Legend Run age 45+ added) ----

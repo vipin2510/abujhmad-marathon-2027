@@ -77,7 +77,7 @@
 		}
 	});
 
-	const free = $derived(isFreeDistrict(f.city, f.is_from_narayanpur));
+	const free = $derived(isFreeDistrict(f.city, f.is_from_narayanpur, f.pincode));
 	const category = $derived(
 		f.race && f.city && f.gender ? resolveCategory(f.city, f.gender, f.race) : ''
 	);

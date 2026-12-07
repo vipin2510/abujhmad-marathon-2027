@@ -78,7 +78,7 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
 		...(d.meta ? { client: d.meta } : {})
 	};
 
-	const free = isFreeDistrict(d.city, d.is_from_narayanpur);
+	const free = isFreeDistrict(d.city, d.is_from_narayanpur, d.pincode);
 	const amount = (free ? 0 : PRICING.registrationFee) + (d.wants_tshirt ? PRICING.tshirtFee : 0);
 	const race_category = resolveCategory(d.city, d.gender, d.race);
 	const identification_number = await getUniqueIdentificationNumber();
