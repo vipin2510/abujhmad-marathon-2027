@@ -27,13 +27,23 @@ function tierFor(raceCategory: string): string {
 	return 'open-21k';
 }
 
+/** Human-readable category for the ticket, e.g. "Men Half Marathon 21 KM Narayanpur". */
+function categoryLabel(gender: string, raceCategory: string): string {
+	const g = gender === 'Female' ? 'Women' : 'Men';
+	const c = raceCategory.toLowerCase();
+	if (c.includes('10 km')) return `${g} 10 KM Run`;
+	if (c.includes('legend')) return `${g} Legend Half Marathon 21 KM (45+)`;
+	const district = c.includes('narayanpur') ? 'Narayanpur' : c.includes('bastar') ? 'Bastar' : 'Open';
+	return `${g} Half Marathon 21 KM ${district}`;
+}
+
 export async function notifyEventLoop(id: string): Promise<boolean> {
 	const key = process.env.EVENTLOOP_API_KEY;
 	if (!key || !id) return false;
 
 	const { data: r, error } = await db()
 		.from(REG_TABLE)
-		.select('identification_number, first_name, last_name, email, mobile, race_category, amount, payment_status')
+		.select('identification_number, first_name, last_name, email, mobile, gender, race_category, amount, payment_status')
 		.eq('identification_number', id)
 		.maybeSingle();
 	if (error || !r) {
@@ -56,7 +66,10 @@ export async function notifyEventLoop(id: string): Promise<boolean> {
 				amountPaid: Number(r.amount ?? 0),
 				name: `${r.first_name ?? ''} ${r.last_name ?? ''}`.trim() || 'Runner',
 				email: r.email ?? '',
-				phone: r.mobile ?? ''
+				phone: r.mobile ?? '',
+				// Extra context for the ticket/email (EventLoop may surface these):
+				gender: r.gender === 'Female' ? 'Female' : 'Male',
+				category: categoryLabel(r.gender ?? '', r.race_category ?? '')
 			}),
 			signal: AbortSignal.timeout(10_000)
 		});
