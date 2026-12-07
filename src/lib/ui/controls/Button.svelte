@@ -9,7 +9,7 @@
 	import type { IconName } from '../content/icons';
 
 	const button = tv({
-		base: 'inline-flex select-none items-center justify-center gap-2 rounded-control font-semibold whitespace-nowrap transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100',
+		base: 'inline-flex items-center justify-center gap-2 rounded-control font-semibold whitespace-nowrap transition-[background-color,border-color,color,transform] duration-150 select-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100',
 		variants: {
 			variant: {
 				primary: 'bg-action text-on-action hover:bg-action-hover',

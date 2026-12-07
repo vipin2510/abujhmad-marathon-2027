@@ -1,6 +1,5 @@
 export interface CreateOrderInput {
-	kind: 'individual' | 'team';
-	id: string; // identification_number or team_id
+	id: string; // identification_number
 	amount: number; // in rupees
 	name: string;
 	email: string;
@@ -21,7 +20,6 @@ export interface VerifyInput {
 export interface VerifyResult {
 	success: boolean;
 	id: string;
-	kind: 'individual' | 'team';
 }
 
 export interface PaymentProvider {

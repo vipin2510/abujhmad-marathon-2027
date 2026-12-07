@@ -13,13 +13,14 @@
 		variants: {
 			variant: {
 				display:
-					'font-display text-display font-extrabold tracking-[-0.02em] [font-stretch:72%] text-balance',
-				title: 'font-display text-title font-extrabold tracking-[-0.015em] [font-stretch:80%] text-balance',
-				heading: 'font-display text-heading font-bold [font-stretch:90%] text-balance',
+					'font-display text-display font-extrabold tracking-[-0.02em] text-balance [font-stretch:72%]',
+				title:
+					'font-display text-title font-extrabold tracking-[-0.015em] text-balance [font-stretch:80%]',
+				heading: 'font-display text-heading font-bold text-balance [font-stretch:90%]',
 				body: 'text-body leading-(--leading-body)',
 				callout: 'text-callout leading-(--leading-body)',
 				caption: 'text-caption leading-snug',
-				label: 'text-callout font-semibold leading-snug',
+				label: 'text-callout leading-snug font-semibold',
 				numeral:
 					'font-display text-numeral font-black tracking-[0.02em] [font-stretch:62%] tabular-nums'
 			},
@@ -49,7 +50,8 @@
 		defaultVariants: { variant: 'body', tone: 'default' }
 	});
 
-	type Variant = 'display' | 'title' | 'heading' | 'body' | 'callout' | 'caption' | 'label' | 'numeral';
+	type Variant =
+		'display' | 'title' | 'heading' | 'body' | 'callout' | 'caption' | 'label' | 'numeral';
 	type Tone =
 		| 'default'
 		| 'muted'
@@ -98,7 +100,10 @@
 	};
 
 	const cls = $derived(
-		cn(text({ variant, tone, weight, measure, nowrap, tabular }), responsive(align, (a) => `text-${a}`))
+		cn(
+			text({ variant, tone, weight, measure, nowrap, tabular }),
+			responsive(align, (a) => `text-${a}`)
+		)
 	);
 </script>
 

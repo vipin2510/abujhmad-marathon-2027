@@ -7,7 +7,6 @@
 	import { t, locale } from '$lib/i18n';
 
 	const id = $derived(page.url.searchParams.get('id') ?? '');
-	const isTeam = $derived(page.url.searchParams.get('kind') === 'team');
 </script>
 
 <Head title={$t('reg.success_title')} />
@@ -20,7 +19,7 @@
 	</VStack>
 	<BibCard
 		{id}
-		label={$t(isTeam ? 'reg.team_id_label' : 'reg.id_label')}
+		label={$t('reg.id_label')}
 		caption={$t('reg.bib_caption', { dates: $t('schedule.expo.date') })}
 	/>
 	<VStack spacing="2xs" align="center">

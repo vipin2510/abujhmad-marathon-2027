@@ -4,17 +4,20 @@
 -->
 <script lang="ts">
 	import { Box, VStack, HStack, Text, Icon, Badge, Divider, Link, type IconName } from '$lib/ui';
-	import { EVENT } from '$lib/config/event';
+	import { EVENT, type Race } from '$lib/config/event';
 	import { formatDate, formatTime, formatRupees } from '$lib/format';
 	import { t, locale } from '$lib/i18n';
 
 	let {
+		race,
 		category = '',
 		showCategory = true,
 		lines = [],
 		total,
 		free = false
 	}: {
+		/** chosen race; before a choice the facts list both distances */
+		race?: Race;
 		category?: string;
 		showCategory?: boolean;
 		lines?: { label: string; amount: number }[];
@@ -22,10 +25,18 @@
 		free?: boolean;
 	} = $props();
 
+	const RACE_LABEL = {
+		'21K': 'event.distance',
+		'10K': 'reg.race_10k',
+		LEGEND: 'reg.race_legend'
+	} as const;
 	const money = (n: number) => (n === 0 ? $t('reg.free') : formatRupees(n));
 	const facts = $derived<{ icon: IconName; text: string }[]>([
-		{ icon: 'route', text: $t('event.distance') },
-		{ icon: 'calendar', text: `${formatDate(EVENT.dateISO, $locale)}, ${formatTime(EVENT.dateISO, $locale)}` },
+		{ icon: 'route', text: race ? $t(RACE_LABEL[race]) : $t('event.distances') },
+		{
+			icon: 'calendar',
+			text: `${formatDate(EVENT.dateISO, $locale)}, ${formatTime(EVENT.dateISO, $locale)}`
+		},
 		{ icon: 'pin', text: `${$t('event.start_point')}, ${$t('event.venue')}` }
 	]);
 </script>
@@ -94,7 +105,9 @@
 				<HStack spacing="xs" align="start">
 					<Icon name="mail" size="sm" tone="muted" />
 					<Text variant="caption" tone="muted">
-						<Link href="mailto:{EVENT.supportEmail}">{$t('reg.help', { email: EVENT.supportEmail })}</Link>
+						<Link href="mailto:{EVENT.supportEmail}">
+							{$t('reg.help', { email: EVENT.supportEmail })}
+						</Link>
 					</Text>
 				</HStack>
 			</VStack>

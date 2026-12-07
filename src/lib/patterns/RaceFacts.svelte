@@ -12,12 +12,21 @@
 			value: formatDate(EVENT.dateISO, $locale),
 			label: $t('home.fact_date', { time: formatTime(EVENT.dateISO, $locale) })
 		},
-		{ icon: 'trophy', value: $t('common.lakh', { n: PRIZE_TOTAL_LAKH }), label: $t('home.fact_prize') },
+		{
+			icon: 'trophy',
+			value: $t('common.lakh', { n: PRIZE_TOTAL_LAKH }),
+			label: $t('home.fact_prize')
+		},
 		{ icon: 'ticket', value: $t('home.fact_free_value'), label: $t('home.fact_free') }
 	]);
 </script>
 
-<Section size="wide" paddingY={{ base: 'xl', md: '2xl' }} border="bottom" aria-label={$t('home.facts_label')}>
+<Section
+	size="wide"
+	paddingY={{ base: 'xl', md: '2xl' }}
+	border="bottom"
+	aria-label={$t('home.facts_label')}
+>
 	<Grid columns={{ base: 1, sm: 2, lg: 4 }} spacing="lg" reveal="stagger">
 		{#each facts as fact (fact.icon)}
 			<HStack spacing="sm" align="start">

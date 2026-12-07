@@ -1,6 +1,18 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { Box, Container, HStack, VStack, Show, Logo, Link, Button, IconButton, Sheet, Divider } from '$lib/ui';
+	import {
+		Box,
+		Container,
+		HStack,
+		VStack,
+		Show,
+		Logo,
+		Link,
+		Button,
+		IconButton,
+		Sheet,
+		Divider
+	} from '$lib/ui';
 	import LocaleToggle from './LocaleToggle.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 	import { NAV } from '$lib/content/nav';
@@ -33,7 +45,12 @@
 					<Button href="/register" size="sm">{$t('nav.register')}</Button>
 				</Show>
 				<Show below="lg">
-					<IconButton icon="menu" label={$t('nav.menu')} expanded={menuOpen} onclick={() => (menuOpen = true)} />
+					<IconButton
+						icon="menu"
+						label={$t('nav.menu')}
+						expanded={menuOpen}
+						onclick={() => (menuOpen = true)}
+					/>
 				</Show>
 			</HStack>
 		</HStack>

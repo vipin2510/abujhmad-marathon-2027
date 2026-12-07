@@ -40,7 +40,9 @@
 				<option value="">{placeholder}</option>
 				{#each options as o (o.value)}<option value={o.value}>{o.label}</option>{/each}
 			</select>
-			<span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-text-muted">
+			<span
+				class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-text-muted"
+			>
 				<Icon name="chevron-down" />
 			</span>
 		</div>

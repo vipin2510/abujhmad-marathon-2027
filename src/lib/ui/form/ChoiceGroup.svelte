@@ -1,5 +1,5 @@
 <!--
-  ChoiceGroup — big tappable options (gender, T-shirt size, individual/team).
+  ChoiceGroup — big tappable options (gender, T-shirt size).
   A native radio group underneath, so keyboard + screen readers just work.
 -->
 <script lang="ts">
@@ -52,7 +52,11 @@
 		{label}
 		{#if optional}<span class="font-normal text-text-subtle"> ({$t('common.optional')})</span>{/if}
 	</legend>
-	<div class={size === 'sm' ? 'flex flex-wrap gap-2' : `grid gap-3 ${responsive(columns, (c) => `grid-cols-${c}`)}`}>
+	<div
+		class={size === 'sm'
+			? 'flex flex-wrap gap-2'
+			: `grid gap-3 ${responsive(columns, (c) => `grid-cols-${c}`)}`}
+	>
 		{#each options as o (o.value)}
 			<label class="relative">
 				<input type="radio" {name} value={o.value} bind:group={value} class="peer sr-only" />
@@ -74,6 +78,8 @@
 		{/each}
 	</div>
 	{#if error}
-		<p class="flex items-center gap-1.5 text-caption text-danger"><Icon name="alert" size="sm" />{error}</p>
+		<p class="flex items-center gap-1.5 text-caption text-danger">
+			<Icon name="alert" size="sm" />{error}
+		</p>
 	{/if}
 </fieldset>

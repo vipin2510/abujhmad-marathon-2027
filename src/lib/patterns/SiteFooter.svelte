@@ -1,5 +1,18 @@
 <script lang="ts">
-	import { Box, Container, Grid, VStack, HStack, Logo, Text, Link, Button, Divider, FigureBand, Icon } from '$lib/ui';
+	import {
+		Box,
+		Container,
+		Grid,
+		VStack,
+		HStack,
+		Logo,
+		Text,
+		Link,
+		Button,
+		Divider,
+		FigureBand,
+		Icon
+	} from '$lib/ui';
 	import { FOOTER_EXPLORE, FOOTER_HELP } from '$lib/content/nav';
 	import { EVENT } from '$lib/config/event';
 	import { t } from '$lib/i18n';
@@ -31,7 +44,9 @@
 						<HStack spacing="xs"><Icon name="mail" size="sm" />{EVENT.supportEmail}</HStack>
 					</Link>
 					<Link href={EVENT.instagram} tone="default" block external>
-						<HStack spacing="xs"><Icon name="instagram" size="sm" />{$t('contact.instagram')}</HStack>
+						<HStack spacing="xs">
+							<Icon name="instagram" size="sm" />{$t('contact.instagram')}
+						</HStack>
 					</Link>
 				</VStack>
 

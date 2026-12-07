@@ -4,7 +4,19 @@
   (gallery page); otherwise the first five as a mosaic (editions page).
 -->
 <script lang="ts">
-	import { Section, VStack, HStack, Grid, GridItem, Text, Badge, Icon, Button, PhotoGallery, Divider } from '$lib/ui';
+	import {
+		Section,
+		VStack,
+		HStack,
+		Grid,
+		GridItem,
+		Text,
+		Badge,
+		Icon,
+		Button,
+		PhotoGallery,
+		Divider
+	} from '$lib/ui';
 	import { toGallery, type Edition } from '$lib/content/editions';
 	import { formatDate, rankLabel } from '$lib/format';
 	import { t, locale } from '$lib/i18n';
@@ -34,7 +46,11 @@
 						<Text variant="heading" as="h3">{$t(`ed.${ev.key}.title`)}</Text>
 						<Text variant="callout" tone="muted">{formatDate(ev.dateISO, $locale)}</Text>
 					</HStack>
-					<PhotoGallery photos={toGallery(ev.photos, $locale)} label={$t(`ed.${ev.key}.title`)} {labels} />
+					<PhotoGallery
+						photos={toGallery(ev.photos, $locale)}
+						label={$t(`ed.${ev.key}.title`)}
+						{labels}
+					/>
 				</VStack>
 			{:else}
 				<Grid columns={{ base: 1, lg: 3 }} spacing={{ base: 'lg', lg: '2xl' }} id={ev.key}>

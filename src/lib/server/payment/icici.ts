@@ -24,7 +24,6 @@ export const iciciProvider: PaymentProvider = {
 		const key = process.env.ICICI_KEY ?? '';
 		const returnURL = new URL('/api/payment-callback', input.appUrl);
 		returnURL.searchParams.set('provider', 'icici');
-		returnURL.searchParams.set('kind', input.kind);
 
 		const payloadParams: Record<string, string> = {
 			merchantId: process.env.ICICI_MERCHANT_ID ?? '',
@@ -39,7 +38,7 @@ export const iciciProvider: PaymentProvider = {
 			txnDate: txnDateStamp(),
 			customerMobileNo: input.phone,
 			customerName: input.name,
-			addlParam1: input.id // identification_number / team_id echoed back on callback
+			addlParam1: input.id // identification_number echoed back on callback
 		};
 		const payload = { ...payloadParams, secureHash: iciciHash(payloadParams, key) };
 
@@ -60,8 +59,7 @@ export const iciciProvider: PaymentProvider = {
 		const code = body.responseCode ?? url.searchParams.get('responseCode') ?? '';
 		return {
 			success: code === '0000' || code === 'R1000',
-			id,
-			kind: (url.searchParams.get('kind') as 'individual' | 'team') ?? 'individual'
+			id
 		};
 	}
 };

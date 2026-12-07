@@ -3,7 +3,9 @@
 	import { EVENT } from '$lib/config/event';
 
 	let { title, description }: { title?: string; description?: string } = $props();
-	const full = $derived(title ? `${title} | ${EVENT.name} ${EVENT.year}` : `${EVENT.name} ${EVENT.year}`);
+	const full = $derived(
+		title ? `${title} | ${EVENT.name} ${EVENT.year}` : `${EVENT.name} ${EVENT.year}`
+	);
 </script>
 
 <svelte:head>

@@ -8,8 +8,12 @@
 		size = 'md',
 		label,
 		onStrong = false
-	}: { name: FigureName; size?: 'xs' | 'sm' | 'md' | 'lg'; label?: string; onStrong?: boolean } =
-		$props();
+	}: {
+		name: FigureName;
+		size?: 'xs' | 'sm' | 'md' | 'lg';
+		label?: string;
+		onStrong?: boolean;
+	} = $props();
 
 	const H = { xs: 'h-4', sm: 'h-12', md: 'h-20', lg: 'h-32' };
 	const fig = $derived(FIGURES[name]);

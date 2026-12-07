@@ -3,7 +3,8 @@
 	let {
 		orientation = 'horizontal',
 		tone = 'default'
-	}: { orientation?: 'horizontal' | 'vertical'; tone?: 'default' | 'strong' | 'onStrong' } = $props();
+	}: { orientation?: 'horizontal' | 'vertical'; tone?: 'default' | 'strong' | 'onStrong' } =
+		$props();
 
 	const TONE = {
 		default: 'border-line',
@@ -15,5 +16,9 @@
 {#if orientation === 'horizontal'}
 	<hr class="w-full border-0 border-t {TONE[tone]}" />
 {:else}
-	<div class="self-stretch border-l {TONE[tone]}" role="separator" aria-orientation="vertical"></div>
+	<div
+		class="self-stretch border-l {TONE[tone]}"
+		role="separator"
+		aria-orientation="vertical"
+	></div>
 {/if}

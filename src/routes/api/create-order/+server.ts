@@ -4,7 +4,6 @@ import type { RequestHandler } from './$types';
 import { getPaymentProvider } from '$lib/server/payment';
 
 const schema = z.object({
-	kind: z.enum(['individual', 'team']),
 	id: z.string().min(1),
 	amount: z.number().int().nonnegative(),
 	name: z.string().min(1),
