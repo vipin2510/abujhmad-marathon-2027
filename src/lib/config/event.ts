@@ -25,7 +25,7 @@ export const EVENT = {
 // ---- Pricing (TODO(2027): confirm) ----
 export const PRICING = {
 	registrationFee: 299,
-	tshirtFee: 200,
+	tshirtFee: 220,
 	currency: '₹'
 };
 
