@@ -10,7 +10,16 @@ export interface CreateOrderInput {
 // How the browser should proceed to pay.
 export type CreateOrderResult =
 	| { mode: 'redirect'; url: string } // navigate straight to this URL
-	| { mode: 'form'; url: string; fields: Record<string, string> }; // auto-POST these fields
+	| { mode: 'form'; url: string; fields: Record<string, string> } // auto-POST these fields
+	| {
+			mode: 'checkout'; // open Razorpay Checkout modal in-page
+			keyId: string;
+			orderId: string;
+			amount: number; // paise
+			name: string;
+			email: string;
+			phone: string;
+	  };
 
 export interface VerifyInput {
 	url: URL;

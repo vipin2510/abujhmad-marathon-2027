@@ -185,6 +185,8 @@
 				email: f.email,
 				phone: f.mobile
 			});
+			// Reached here only if the Checkout modal was dismissed — let them retry.
+			if (!order) submitting = false;
 		} catch (e) {
 			console.error(e);
 			formError = $t('reg.error_generic');
@@ -363,13 +365,6 @@
 						bind:value={f.blood_group}
 						size="sm"
 					/>
-				</FormSection>
-
-				<FormSection icon="id-card" title={$t('reg.sec_id')} description={$t('reg.sec_id_sub')}>
-					<Grid columns={{ base: 1, sm: 2 }} spacing="md">
-						<Picker label={$t('reg.id_type')} optional options={idOptions} bind:value={f.id_type} />
-						<TextField label={$t('reg.govt_id')} optional bind:value={f.govt_id} />
-					</Grid>
 				</FormSection>
 
 				<FormSection icon="shirt" title={$t('reg.sec_kit')}>

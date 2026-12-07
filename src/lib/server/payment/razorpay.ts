@@ -1,10 +1,11 @@
 import crypto from 'node:crypto';
 import type { PaymentProvider } from './types';
 
-// Razorpay Payment Links (works with HDFC Bank CollectNow, which is Razorpay).
-// We create a hosted payment link server-side and redirect the browser to it.
-// On completion Razorpay redirects to our callback_url with a signed payload.
-const API = 'https://api.razorpay.com/v1/payment_links';
+// Razorpay Standard Checkout (works with HDFC Bank CollectNow, which is Razorpay).
+// We create a lightweight Order server-side (fast), then the browser opens the
+// Razorpay Checkout modal in-page — no slow hosted payment-link redirect.
+// Payment is verified at /api/payment-verify (signature check).
+const ORDERS_API = 'https://api.razorpay.com/v1/orders';
 
 function auth(): string {
 	const id = process.env.RAZORPAY_KEY_ID ?? '';
@@ -15,58 +16,49 @@ function auth(): string {
 export const razorpayProvider: PaymentProvider = {
 	name: 'razorpay',
 	async createOrder(input) {
-		const cb = new URL('/api/payment-callback', input.appUrl);
-		cb.searchParams.set('provider', 'razorpay');
-		cb.searchParams.set('id', input.id); // fallback id on callback
-
-		const res = await fetch(API, {
+		const amountPaise = Math.round(input.amount * 100);
+		const res = await fetch(ORDERS_API, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json', Authorization: auth() },
 			body: JSON.stringify({
-				amount: Math.round(input.amount * 100), // paise
+				amount: amountPaise,
 				currency: 'INR',
-				// HDFC CollectNow mandates an expiry; give the runner 60 minutes.
-				expire_by: Math.floor(Date.now() / 1000) + 60 * 60,
-				accept_partial: false,
-				reference_id: input.id, // our registration id, echoed back on callback
-				description: `AbujhMAD Marathon 2027 registration (${input.id})`,
-				customer: {
-					name: input.name,
-					contact: input.phone,
-					...(input.email ? { email: input.email } : {})
-				},
-				notify: { sms: false, email: false },
-				reminder_enable: false,
-				callback_url: cb.toString(),
-				callback_method: 'get',
+				receipt: input.id,
 				notes: { registration_id: input.id }
 			})
 		});
-
-		const data = await res.json();
-		if (!res.ok || !data.short_url) {
-			throw new Error(data?.error?.description || `Razorpay link failed (${res.status})`);
+		const order = await res.json();
+		if (!res.ok || !order.id) {
+			throw new Error(order?.error?.description || `Razorpay order failed (${res.status})`);
 		}
-		return { mode: 'redirect', url: data.short_url };
+		return {
+			mode: 'checkout',
+			keyId: process.env.RAZORPAY_KEY_ID ?? '',
+			orderId: order.id,
+			amount: amountPaise,
+			name: input.name,
+			email: input.email,
+			phone: input.phone
+		};
 	},
 
+	// Not used for checkout (verification happens at /api/payment-verify), but the
+	// interface requires it. Kept as a safe no-op.
 	async verifyCallback({ url }) {
-		const p = url.searchParams;
-		const paymentId = p.get('razorpay_payment_id') ?? '';
-		const linkId = p.get('razorpay_payment_link_id') ?? '';
-		const refId = p.get('razorpay_payment_link_reference_id') ?? '';
-		const status = p.get('razorpay_payment_link_status') ?? '';
-		const signature = p.get('razorpay_signature') ?? '';
-		const id = refId || p.get('id') || '';
-
-		if (!paymentId || !signature) return { success: false, id };
-
-		const expected = crypto
-			.createHmac('sha256', process.env.RAZORPAY_KEY_SECRET ?? '')
-			.update(`${linkId}|${refId}|${status}|${paymentId}`)
-			.digest('hex');
-
-		const ok = expected === signature && status === 'paid';
-		return { success: ok, id };
+		return { success: false, id: url.searchParams.get('id') ?? '' };
 	}
 };
+
+/** Verify a Razorpay Checkout success payload: HMAC_SHA256(order_id|payment_id). */
+export function verifyRazorpaySignature(
+	orderId: string,
+	paymentId: string,
+	signature: string
+): boolean {
+	const expected = crypto
+		.createHmac('sha256', process.env.RAZORPAY_KEY_SECRET ?? '')
+		.update(`${orderId}|${paymentId}`)
+		.digest('hex');
+	return expected.length === signature.length &&
+		crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(signature));
+}
