@@ -1,13 +1,14 @@
 <script lang="ts">
-	import { Head, Section } from '$lib/ui';
+	import { Head } from '$lib/ui';
 	import PageHeader from '$lib/patterns/PageHeader.svelte';
-	import GalleryGrid from '$lib/patterns/GalleryGrid.svelte';
+	import EditionShowcase from '$lib/patterns/EditionShowcase.svelte';
+	import { EDITIONS } from '$lib/content/editions';
 	import { t } from '$lib/i18n';
 </script>
 
 <Head title={$t('nav.gallery')} description={$t('gallery.lead')} />
 <PageHeader title={$t('nav.gallery')} lead={$t('gallery.lead')} />
 
-<Section size="wide">
-	<GalleryGrid />
-</Section>
+{#each EDITIONS as edition (edition.year)}
+	<EditionShowcase {edition} full />
+{/each}
