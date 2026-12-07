@@ -31,6 +31,7 @@
 				poster={RACES_VIDEO.poster}
 				label={$t('race.video_label')}
 				ratio="9/16"
+				controls={false}
 			/>
 			<GridItem span={{ base: 1, lg: 2 }}>
 				<Grid columns={{ base: 1, sm: 2 }} spacing="md" reveal="stagger">

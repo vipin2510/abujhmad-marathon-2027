@@ -17,6 +17,6 @@
 				<Button href="/about" variant="secondary">{$t('home.hero_secondary')}</Button>
 			</VStack>
 		</Grid>
-		<Video src={VIDEO.src} poster={VIDEO.poster} label={$t('home.video_label')} />
+		<Video src={VIDEO.src} poster={VIDEO.poster} label={$t('home.video_label')} controls={false} />
 	</VStack>
 </Section>

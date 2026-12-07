@@ -9,13 +9,15 @@
 		poster,
 		label,
 		ratio = '16/9',
-		autoplay = true
+		autoplay = true,
+		controls = true
 	}: {
 		src: string;
 		poster?: string;
 		label: string;
 		ratio?: '16/9' | '4/3' | '9/16';
 		autoplay?: boolean;
+		controls?: boolean;
 	} = $props();
 
 	function playInView(video: HTMLVideoElement) {
@@ -42,7 +44,8 @@
 	{src}
 	{poster}
 	aria-label={label}
-	controls
+	{controls}
+	autoplay={autoplay && controls === false ? true : undefined}
 	muted
 	loop
 	playsinline
