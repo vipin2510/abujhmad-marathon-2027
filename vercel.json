@@ -1,5 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "bun install",
-  "buildCommand": "node node_modules/vite/bin/vite.js build"
+  "installCommand": "npm install --ignore-scripts --no-audit --no-fund",
+  "buildCommand": "npx vite build"
 }
