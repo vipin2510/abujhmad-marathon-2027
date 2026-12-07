@@ -133,7 +133,8 @@
 		if (s === 3) {
 			if (!f.first_name.trim()) e.first_name = $t('reg.name_err');
 			if (!f.city.trim()) e.city = $t('reg.city_err');
-			if (legend) {
+			if (!f.date_of_birth) e.date_of_birth = $t('reg.dob_err');
+			else if (legend) {
 				const age = ageOnRaceDay(f.date_of_birth);
 				if (age === null) e.date_of_birth = $t('reg.dob_err');
 				else if (age < LEGEND_MIN_AGE)
@@ -297,7 +298,6 @@
 						/>
 						<TextField
 							label={$t('reg.dob')}
-							optional={!legend}
 							type="date"
 							autocomplete="bday"
 							bind:value={f.date_of_birth}

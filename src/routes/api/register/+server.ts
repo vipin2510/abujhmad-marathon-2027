@@ -21,7 +21,7 @@ const schema = z.object({
 	mobile: z.string().regex(/^\d{7,15}$/),
 	gender: z.enum(['Male', 'Female']),
 	race: z.enum(RACES),
-	date_of_birth: z.string().optional().default(''),
+	date_of_birth: z.string().min(1),
 	pincode: z.string().optional().default(''),
 	state: z.string().optional().default(''),
 	city: z.string().min(1),
@@ -111,11 +111,15 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
 		meta
 	};
 
-	// Sequential ids can collide under concurrent inserts — retry on duplicate.
+	// Sequential ids can collide under concurrent inserts — retry on duplicate,
+	// and as a last resort append a random char so a registration never fails.
 	let identification_number = '';
 	let dbErr = null;
-	for (let attempt = 0; attempt < 4; attempt++) {
+	for (let attempt = 0; attempt < 12; attempt++) {
 		identification_number = await getUniqueIdentificationNumber(prefix);
+		if (attempt >= 8) {
+			identification_number += 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)];
+		}
 		({ error: dbErr } = await db()
 			.from(REG_TABLE)
 			.insert({ identification_number, ...row }));
