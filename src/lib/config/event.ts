@@ -23,10 +23,9 @@ export const EVENT = {
 };
 
 // ---- Pricing ----
-// TEMPORARY TEST PRICING — revert to registrationFee 299 / tshirtFee 220 before launch.
 export const PRICING = {
-	registrationFee: 1,
-	tshirtFee: 1,
+	registrationFee: 299,
+	tshirtFee: 200,
 	currency: '₹'
 };
 
