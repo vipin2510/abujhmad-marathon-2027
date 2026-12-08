@@ -3,4 +3,4 @@
 	import { TERMS } from '$lib/content/legal';
 </script>
 
-<LegalPage doc={TERMS} />
+<LegalPage docs={TERMS} />

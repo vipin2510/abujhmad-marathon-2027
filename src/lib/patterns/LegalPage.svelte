@@ -1,9 +1,11 @@
 <script lang="ts">
 	import { Head, Section, VStack, Text } from '$lib/ui';
 	import PageHeader from '$lib/patterns/PageHeader.svelte';
-	import type { LegalDoc } from '$lib/content/legal';
+	import { locale } from '$lib/i18n';
+	import type { BilingualDoc } from '$lib/content/legal';
 
-	let { doc }: { doc: LegalDoc } = $props();
+	let { docs }: { docs: BilingualDoc } = $props();
+	const doc = $derived(docs[$locale]);
 </script>
 
 <Head title={doc.title} description={doc.lead} />
@@ -21,6 +23,6 @@
 				{/each}
 			</VStack>
 		{/each}
-		<Text variant="caption" tone="subtle">Last updated: {doc.updated}</Text>
+		<Text variant="caption" tone="subtle">{doc.updated}</Text>
 	</VStack>
 </Section>

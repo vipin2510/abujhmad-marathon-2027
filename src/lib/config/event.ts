@@ -16,8 +16,8 @@ export const EVENT = {
 	venue: 'Narayanpur, Chhattisgarh',
 	startPoint: 'High School Ground',
 	supportEmail: 'support@runabhujhmad.in',
-	supportPhone: '+91 00000 00000', // TODO(2027)
-	instagram: 'https://instagram.com/',
+	supportPhone: '+91 94791 50759',
+	instagram: 'https://instagram.com/abujhmad_marathon',
 	// 'OPEN' | 'CLOSED' | 'MAINTENANCE' — gate the registration flow
 	registrationStatus: 'OPEN' as 'OPEN' | 'CLOSED' | 'MAINTENANCE'
 };

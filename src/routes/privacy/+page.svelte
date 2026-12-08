@@ -3,4 +3,4 @@
 	import { PRIVACY } from '$lib/content/legal';
 </script>
 
-<LegalPage doc={PRIVACY} />
+<LegalPage docs={PRIVACY} />

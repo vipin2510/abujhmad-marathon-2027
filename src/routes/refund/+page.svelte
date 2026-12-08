@@ -3,4 +3,4 @@
 	import { REFUND } from '$lib/content/legal';
 </script>
 
-<LegalPage doc={REFUND} />
+<LegalPage docs={REFUND} />
