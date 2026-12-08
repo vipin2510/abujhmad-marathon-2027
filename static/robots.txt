@@ -1,3 +1,5 @@
-# allow crawling everything by default
+# allow crawling everything except the admin dashboard
 User-agent: *
-Disallow:
+Disallow: /dashboard
+
+Sitemap: https://www.runabhujhmad.in/sitemap.xml
