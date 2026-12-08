@@ -111,15 +111,11 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
 		meta
 	};
 
-	// Sequential ids can collide under concurrent inserts — retry on duplicate,
-	// and as a last resort append a random char so a registration never fails.
+	// Random ids rarely collide; retry on the rare duplicate.
 	let identification_number = '';
 	let dbErr = null;
-	for (let attempt = 0; attempt < 12; attempt++) {
+	for (let attempt = 0; attempt < 6; attempt++) {
 		identification_number = await getUniqueIdentificationNumber(prefix);
-		if (attempt >= 8) {
-			identification_number += 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)];
-		}
 		({ error: dbErr } = await db()
 			.from(REG_TABLE)
 			.insert({ identification_number, ...row }));

@@ -90,7 +90,7 @@ export const dict: Record<Locale, Record<string, string>> = {
 
 		// ---- schedule ----
 		'schedule.lead': 'Race day is {date}.',
-		'schedule.expo.date': 'Dates soon',
+		'schedule.expo.date': 'From 25 December',
 		'schedule.expo.title': 'Bib Expo and kit collection',
 		'schedule.expo.desc':
 			'Collect your bib and race kit in Narayanpur before race day. Bring your registration ID.',
@@ -418,7 +418,7 @@ export const dict: Record<Locale, Record<string, string>> = {
 
 		// ---- schedule ----
 		'schedule.lead': 'दौड़ का दिन: {date}',
-		'schedule.expo.date': 'तारीख़ जल्द',
+		'schedule.expo.date': '25 दिसंबर से',
 		'schedule.expo.title': 'बिब एक्सपो और किट वितरण',
 		'schedule.expo.desc': 'दौड़ से पहले नारायणपुर में अपना बिब और रेस किट लें। अपनी रजिस्ट्रेशन ID साथ लाएँ।',
 		'schedule.report.title': 'रिपोर्टिंग',

@@ -12,7 +12,7 @@ export const EVENT = {
 	// Date & venue from the official category-reveal poster. TODO: confirm flag-off time.
 	dateISO: '2026-12-27T06:00:00+05:30',
 	dateLabel: '27 December 2026',
-	bibExpoLabel: 'dates to be announced', // TODO: bib expo dates
+	bibExpoLabel: '25 December 2026 onwards',
 	venue: 'Narayanpur, Chhattisgarh',
 	startPoint: 'High School Ground',
 	supportEmail: 'support@runabhujhmad.in',

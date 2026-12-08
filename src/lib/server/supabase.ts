@@ -16,30 +16,26 @@ export function db() {
 export const REG_TABLE = 'registrations_2027';
 
 /**
- * Booking id = 2-letter category code + sequential number, e.g. NM01, OF23, TF07.
+ * Booking id = 2-letter category code + "-" + 2 letters + 2 digits, e.g. BM-XK47.
  * Codes: N/B/O = Narayanpur/Bastar/Open 21K, T = 10K, L = Legend; M/F = gender.
- * The number is zero-padded to 2 digits and grows to 3+ past 99 per category.
+ * Letters exclude I/O to avoid confusion with 1/0.
  */
+function randomSuffix(): string {
+	const L = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+	const D = '0123456789';
+	const pick = (s: string) => s[Math.floor(Math.random() * s.length)];
+	return pick(L) + pick(L) + pick(D) + pick(D);
+}
+
 export async function getUniqueIdentificationNumber(prefix: string): Promise<string> {
-	// Highest number already used for this category code.
-	const { data } = await db()
-		.from(REG_TABLE)
-		.select('identification_number')
-		.like('identification_number', `${prefix}%`);
-	let max = 0;
-	for (const row of data ?? []) {
-		const n = parseInt(String(row.identification_number).slice(prefix.length), 10);
-		if (Number.isFinite(n) && n > max) max = n;
-	}
-	// Find the next free slot (guards against gaps / concurrent inserts).
-	for (let n = max + 1; n <= max + 50; n++) {
-		const candidate = prefix + String(n).padStart(2, '0');
-		const { data: exists } = await db()
+	for (let attempt = 0; attempt < 30; attempt++) {
+		const candidate = `${prefix}-${randomSuffix()}`;
+		const { data } = await db()
 			.from(REG_TABLE)
 			.select('id')
 			.eq('identification_number', candidate)
 			.maybeSingle();
-		if (!exists) return candidate;
+		if (!data) return candidate;
 	}
-	return prefix + String(max + 1).padStart(2, '0');
+	return `${prefix}-${randomSuffix()}`;
 }
