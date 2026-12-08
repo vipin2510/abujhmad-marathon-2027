@@ -8,11 +8,13 @@
 
 	let { children } = $props();
 
-	// The registration flow has its own focused chrome (see register/+layout.svelte).
-	const isRegister = $derived(page.url.pathname.startsWith('/register'));
+	// The registration flow and admin dashboard have their own focused chrome.
+	const bare = $derived(
+		page.url.pathname.startsWith('/register') || page.url.pathname.startsWith('/dashboard')
+	);
 </script>
 
-{#if isRegister}
+{#if bare}
 	{@render children()}
 {:else}
 	<VStack spacing="none" height="screen">
