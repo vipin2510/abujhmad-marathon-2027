@@ -54,7 +54,7 @@
 		first_name: '',
 		last_name: '',
 		email: '',
-		date_of_birth: '',
+		date_of_birth: '2004-01-01',
 		pincode: '',
 		state: '',
 		city: '',
@@ -100,6 +100,15 @@
 		}
 	]);
 	const legend = $derived(f.race === 'LEGEND');
+
+	// DOB bounds: at least 16 on race day; picker opens near 2004 (see default).
+	const dobMin = '1940-01-01';
+	const dobMax = `${new Date(EVENT.dateISO).getFullYear() - 16}-12-31`;
+
+	// Mobile: digits only; 10 for Indian numbers, up to 15 for international.
+	function onMobileInput(e: Event & { currentTarget: HTMLInputElement }) {
+		f.mobile = e.currentTarget.value.replace(/\D/g, '').slice(0, f.is_international ? 15 : 10);
+	}
 	const genderOptions = $derived([
 		{ value: 'Male', label: $t('reg.male') },
 		{ value: 'Female', label: $t('reg.female') }
@@ -227,13 +236,14 @@
 						type="tel"
 						inputmode="numeric"
 						autocomplete="tel-national"
-						maxlength={15}
+						maxlength={f.is_international ? 15 : 10}
 						placeholder={$t('reg.ph_mobile')}
 						prefix={f.is_international ? undefined : '+91'}
 						bind:value={f.mobile}
+						oninput={onMobileInput}
 						error={errors.mobile}
 					/>
-					<Checkbox bind:checked={f.is_international}>{$t('reg.international')}</Checkbox>
+					<Checkbox boxOnly bind:checked={f.is_international}>{$t('reg.international')}</Checkbox>
 				</FormSection>
 			{:else if step === 2}
 				<VStack spacing="2xs">
@@ -300,6 +310,8 @@
 							label={$t('reg.dob')}
 							type="date"
 							autocomplete="bday"
+							min={dobMin}
+							max={dobMax}
 							bind:value={f.date_of_birth}
 							error={errors.date_of_birth}
 						/>

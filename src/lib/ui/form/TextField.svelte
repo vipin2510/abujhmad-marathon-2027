@@ -19,7 +19,10 @@
 		disabled = false,
 		required = false,
 		prefix,
-		onblur
+		min,
+		max,
+		onblur,
+		oninput
 	}: {
 		label: string;
 		hint?: string;
@@ -35,7 +38,11 @@
 		required?: boolean;
 		/** Fixed text shown inside the field before the value, e.g. "+91". */
 		prefix?: string;
+		/** For date inputs — bounds the selectable range. */
+		min?: string;
+		max?: string;
 		onblur?: () => void;
+		oninput?: HTMLInputAttributes['oninput'];
 	} = $props();
 </script>
 
@@ -59,8 +66,11 @@
 				{placeholder}
 				{disabled}
 				{required}
+				{min}
+				{max}
 				bind:value
 				{onblur}
+				{oninput}
 				aria-invalid={invalid || undefined}
 				aria-describedby={describedBy}
 				class={cn(controlClass, controlBorder(invalid), prefix && 'pl-14')}
