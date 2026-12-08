@@ -13,7 +13,7 @@
 		FigureBand,
 		Icon
 	} from '$lib/ui';
-	import { FOOTER_EXPLORE, FOOTER_HELP } from '$lib/content/nav';
+	import { FOOTER_EXPLORE, FOOTER_HELP, FOOTER_LEGAL } from '$lib/content/nav';
 	import { EVENT } from '$lib/config/event';
 	import { t } from '$lib/i18n';
 </script>
@@ -55,6 +55,11 @@
 				</VStack>
 			</Grid>
 			<Divider />
+			<HStack spacing="md" wrap as="nav" aria-label="Legal">
+				{#each FOOTER_LEGAL as item (item.href)}
+					<Link href={item.href} tone="muted"><Text variant="caption">{$t(item.key)}</Text></Link>
+				{/each}
+			</HStack>
 			<Text variant="caption" tone="subtle">{$t('footer.rights', { year: EVENT.year })}</Text>
 		</VStack>
 	</Container>

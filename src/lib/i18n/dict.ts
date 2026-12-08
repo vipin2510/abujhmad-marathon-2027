@@ -115,6 +115,10 @@ export const dict: Record<Locale, Record<string, string>> = {
 
 		// ---- past editions ----
 		'nav.editions': 'Past editions',
+		'nav.terms': 'Terms & Conditions',
+		'nav.privacy': 'Privacy Policy',
+		'nav.shipping': 'Shipping Policy',
+		'nav.refund': 'Refund Policy',
 		'gallery.open': 'Open photo',
 		'gallery.close': 'Close',
 		'gallery.prev': 'Previous photo',
@@ -438,6 +442,10 @@ export const dict: Record<Locale, Record<string, string>> = {
 
 		// ---- past editions ----
 		'nav.editions': 'पिछले संस्करण',
+		'nav.terms': 'नियम एवं शर्तें',
+		'nav.privacy': 'गोपनीयता नीति',
+		'nav.shipping': 'शिपिंग नीति',
+		'nav.refund': 'रिफंड नीति',
 		'gallery.open': 'फ़ोटो खोलें',
 		'gallery.close': 'बंद करें',
 		'gallery.prev': 'पिछली फ़ोटो',

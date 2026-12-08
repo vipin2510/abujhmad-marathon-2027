@@ -12,3 +12,10 @@ export const NAV = [
 
 export const FOOTER_EXPLORE = NAV.slice(0, 6);
 export const FOOTER_HELP = NAV.slice(6);
+
+export const FOOTER_LEGAL = [
+	{ href: '/terms', key: 'nav.terms' },
+	{ href: '/privacy', key: 'nav.privacy' },
+	{ href: '/shipping', key: 'nav.shipping' },
+	{ href: '/refund', key: 'nav.refund' }
+] as const;
