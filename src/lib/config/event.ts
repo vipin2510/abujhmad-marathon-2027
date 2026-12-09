@@ -25,7 +25,7 @@ export const EVENT = {
 // ---- Pricing ----
 export const PRICING = {
 	registrationFee: 299,
-	tshirtFee: 200,
+	tshirtFee: 220,
 	currency: '₹'
 };
 
