@@ -19,6 +19,11 @@ export type CreateOrderResult =
 			name: string;
 			email: string;
 			phone: string;
+	  }
+	| {
+			mode: 'cashfree'; // open Cashfree checkout via its JS SDK
+			paymentSessionId: string;
+			env: 'production' | 'sandbox';
 	  };
 
 export interface VerifyInput {

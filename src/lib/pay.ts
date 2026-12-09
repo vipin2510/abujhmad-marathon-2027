@@ -13,16 +13,17 @@ type CheckoutOrder = {
 	email: string;
 	phone: string;
 };
-type OrderResult = { mode: 'redirect'; url: string } | FormOrder | CheckoutOrder;
+type CashfreeOrder = { mode: 'cashfree'; paymentSessionId: string; env: 'production' | 'sandbox' };
+type OrderResult = { mode: 'redirect'; url: string } | FormOrder | CheckoutOrder | CashfreeOrder;
 
 type PayPayload = { id: string; amount: number; name: string; email: string; phone: string };
 
-function loadRazorpay(): Promise<void> {
+function loadScript(src: string, globalName: string): Promise<void> {
 	return new Promise((resolve, reject) => {
-		if (typeof window !== 'undefined' && (window as unknown as { Razorpay?: unknown }).Razorpay)
+		if (typeof window !== 'undefined' && (window as unknown as Record<string, unknown>)[globalName])
 			return resolve();
 		const s = document.createElement('script');
-		s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+		s.src = src;
 		s.onload = () => resolve();
 		s.onerror = () => reject(new Error('Could not load the payment window'));
 		document.head.appendChild(s);
@@ -44,8 +45,18 @@ export async function startPayment(payload: PayPayload): Promise<FormOrder | nul
 	}
 	if (result.mode === 'form') return result;
 
+	if (result.mode === 'cashfree') {
+		// Cashfree JS SDK — redirects to Cashfree, then back to /api/cashfree-return.
+		await loadScript('https://sdk.cashfree.com/js/v3/cashfree.js', 'Cashfree');
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		const Cashfree = (window as unknown as { Cashfree: any }).Cashfree;
+		const cashfree = Cashfree({ mode: result.env });
+		cashfree.checkout({ paymentSessionId: result.paymentSessionId, redirectTarget: '_self' });
+		return null;
+	}
+
 	// Razorpay Checkout modal
-	await loadRazorpay();
+	await loadScript('https://checkout.razorpay.com/v1/checkout.js', 'Razorpay');
 	const go = (ok: boolean) =>
 		window.location.assign(
 			`/register/${ok ? 'success' : 'failure'}?id=${encodeURIComponent(payload.id)}`
