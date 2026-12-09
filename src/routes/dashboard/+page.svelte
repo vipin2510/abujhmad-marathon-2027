@@ -42,8 +42,7 @@
 				return;
 			}
 			if (!res.ok) throw new Error('Failed to load');
-			const data = await res.json();
-			rows = data.rows;
+			rows = (await res.json()).rows;
 			authed = true;
 			sessionStorage.setItem('mad-admin', pw);
 		} catch (e) {
@@ -63,16 +62,40 @@
 
 	const money = (n: number) => '₹' + n.toLocaleString('en-IN');
 	const fmtDate = (s: string) => new Date(s).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+	const dayKey = (s: string) => new Date(s).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
 
-	const stats = $derived.by(() => {
+	function tally(getKey: (r: Row) => string | null | undefined) {
+		const m = new Map<string, number>();
+		for (const r of rows) {
+			const k = getKey(r);
+			if (k == null || k === '') continue;
+			m.set(k, (m.get(k) ?? 0) + 1);
+		}
+		return [...m.entries()].sort((a, b) => b[1] - a[1]);
+	}
+
+	const a = $derived.by(() => {
 		const total = rows.length;
-		const by = (s: string) => rows.filter((r) => r.payment_status === s).length;
-		const done = by('DONE');
-		const revenue = rows.filter((r) => r.payment_status === 'DONE').reduce((a, r) => a + (r.amount || 0), 0);
-		const tshirts = rows.filter((r) => r.wants_tshirt).length;
-		const cats: Record<string, number> = {};
-		for (const r of rows) cats[r.race_category] = (cats[r.race_category] || 0) + 1;
-		return { total, done, pending: by('PENDING'), offline: by('OFFLINE'), failed: by('FAILED'), revenue, tshirts, cats };
+		const status = (s: string) => rows.filter((r) => r.payment_status === s).length;
+		const done = status('DONE');
+		const pending = status('PENDING');
+		const offline = status('OFFLINE'); // free (Narayanpur)
+		const failed = status('FAILED');
+		const revenue = rows.filter((r) => r.payment_status === 'DONE').reduce((x, r) => x + (r.amount || 0), 0);
+		const tshirtYes = rows.filter((r) => r.wants_tshirt).length;
+		const tshirtRevenue = rows.filter((r) => r.wants_tshirt && r.payment_status === 'DONE').length * 220;
+		// daily series (chronological)
+		const dayMap = new Map<string, number>();
+		for (const r of [...rows].sort((x, y) => x.created_at.localeCompare(y.created_at)))
+			dayMap.set(dayKey(r.created_at), (dayMap.get(dayKey(r.created_at)) ?? 0) + 1);
+		return {
+			total, done, pending, offline, failed, revenue, tshirtYes, tshirtNo: total - tshirtYes, tshirtRevenue,
+			sizes: tally((r) => (r.wants_tshirt ? r.t_shirt_size : null)),
+			cats: tally((r) => r.race_category),
+			gender: tally((r) => r.gender),
+			cities: tally((r) => r.city).slice(0, 8),
+			days: [...dayMap.entries()]
+		};
 	});
 
 	const filtered = $derived(
@@ -90,29 +113,46 @@
 	);
 
 	function exportCsv() {
-		const cols = [
-			'identification_number', 'first_name', 'last_name', 'email', 'mobile', 'gender',
-			'date_of_birth', 'city', 'state', 'pincode', 'blood_group', 'race_category',
-			't_shirt_size', 'wants_tshirt', 'amount', 'payment_status', 'created_at'
-		] as const;
+		const cols = ['identification_number','first_name','last_name','email','mobile','gender','date_of_birth','city','state','pincode','blood_group','race_category','t_shirt_size','wants_tshirt','amount','payment_status','created_at'] as const;
 		const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-		const csv = [cols.join(',')]
-			.concat(rows.map((r) => cols.map((c) => esc((r as Record<string, unknown>)[c])).join(',')))
-			.join('\n');
+		const csv = [cols.join(',')].concat(rows.map((r) => cols.map((c) => esc((r as Record<string, unknown>)[c])).join(','))).join('\n');
 		const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-		const a = document.createElement('a');
-		a.href = url;
-		a.download = `abujhmad-registrations-${new Date().toISOString().slice(0, 10)}.csv`;
-		a.click();
+		const el = document.createElement('a');
+		el.href = url;
+		el.download = `abujhmad-registrations-${new Date().toISOString().slice(0, 10)}.csv`;
+		el.click();
 		URL.revokeObjectURL(url);
 	}
 
 	const statusColor: Record<string, string> = {
-		DONE: 'bg-green-500/20 text-green-300',
+		DONE: 'bg-emerald-500/20 text-emerald-300',
 		PENDING: 'bg-amber-500/20 text-amber-300',
 		OFFLINE: 'bg-sky-500/20 text-sky-300',
 		FAILED: 'bg-red-500/20 text-red-300'
 	};
+	const PIE = [
+		{ k: 'DONE', label: 'Paid (confirmed)', color: '#10b981' },
+		{ k: 'OFFLINE', label: 'Free (Narayanpur)', color: '#0ea5e9' },
+		{ k: 'PENDING', label: 'Pending', color: '#f59e0b' },
+		{ k: 'FAILED', label: 'Failed', color: '#ef4444' }
+	];
+	const barColors = ['#10b981', '#0ea5e9', '#a78bfa', '#f59e0b', '#ef4444', '#ec4899', '#14b8a6', '#eab308'];
+
+	// conic-gradient string for the status donut
+	const pieGradient = $derived.by(() => {
+		const segs = PIE.map((p) => ({ ...p, v: a[p.k.toLowerCase() as 'done' | 'offline' | 'pending' | 'failed'] }));
+		const tot = segs.reduce((s, x) => s + x.v, 0) || 1;
+		let acc = 0;
+		const stops: string[] = [];
+		for (const s of segs) {
+			const start = (acc / tot) * 360;
+			acc += s.v;
+			const end = (acc / tot) * 360;
+			stops.push(`${s.color} ${start}deg ${end}deg`);
+		}
+		return `conic-gradient(${stops.join(',')})`;
+	});
+	const maxDay = $derived(Math.max(1, ...a.days.map(([, n]) => n)));
 </script>
 
 <svelte:head><title>Dashboard — AbujhMAD Marathon 2027</title><meta name="robots" content="noindex" /></svelte:head>
@@ -120,35 +160,18 @@
 <div class="min-h-dvh bg-neutral-950 text-neutral-100">
 	{#if !authed}
 		<div class="flex min-h-dvh items-center justify-center p-4">
-			<form
-				class="w-full max-w-sm space-y-4 rounded-2xl border border-neutral-800 bg-neutral-900 p-6"
-				onsubmit={(e) => {
-					e.preventDefault();
-					load(password);
-				}}
-			>
+			<form class="w-full max-w-sm space-y-4 rounded-2xl border border-neutral-800 bg-neutral-900 p-6" onsubmit={(e) => { e.preventDefault(); load(password); }}>
 				<h1 class="text-xl font-bold">AbujhMAD Admin</h1>
 				<p class="text-sm text-neutral-400">Enter the admin password to view registrations.</p>
-				<input
-					type="password"
-					bind:value={password}
-					placeholder="Admin password"
-					class="w-full rounded-lg border border-neutral-700 bg-neutral-800 px-4 py-3 outline-none focus:border-emerald-500"
-				/>
+				<input type="password" bind:value={password} placeholder="Admin password" class="w-full rounded-lg border border-neutral-700 bg-neutral-800 px-4 py-3 outline-none focus:border-emerald-500" />
 				{#if err}<p class="text-sm text-red-400">{err}</p>{/if}
-				<button
-					class="w-full rounded-lg bg-emerald-600 px-4 py-3 font-semibold hover:bg-emerald-500 disabled:opacity-50"
-					disabled={loading}
-				>
-					{loading ? 'Checking…' : 'Open dashboard'}
-				</button>
+				<button class="w-full rounded-lg bg-emerald-600 px-4 py-3 font-semibold hover:bg-emerald-500 disabled:opacity-50" disabled={loading}>{loading ? 'Checking…' : 'Open dashboard'}</button>
 			</form>
 		</div>
 	{:else}
 		<div class="mx-auto max-w-7xl p-4 sm:p-6">
-			<!-- header -->
 			<div class="flex flex-wrap items-center justify-between gap-3">
-				<h1 class="text-2xl font-black">Registrations</h1>
+				<h1 class="text-2xl font-black">AbujhMAD Dashboard</h1>
 				<div class="flex gap-2">
 					<button class="rounded-lg border border-neutral-700 px-3 py-2 text-sm hover:bg-neutral-800" onclick={() => load(password)}>↻ Refresh</button>
 					<button class="rounded-lg bg-emerald-600 px-3 py-2 text-sm font-semibold hover:bg-emerald-500" onclick={exportCsv}>⭳ Export CSV</button>
@@ -157,28 +180,133 @@
 			</div>
 
 			<!-- stat cards -->
-			<div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-				{#each [{ l: 'Total', v: stats.total }, { l: 'Confirmed', v: stats.done }, { l: 'Pending', v: stats.pending }, { l: 'Free (local)', v: stats.offline }, { l: 'T-shirts', v: stats.tshirts }, { l: 'Revenue', v: money(stats.revenue) }] as s (s.l)}
+			<div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+				{#each [{ l: 'Total', v: a.total }, { l: 'Paid', v: a.done }, { l: 'Free', v: a.offline }, { l: 'Pending', v: a.pending }, { l: 'T-shirts', v: a.tshirtYes }, { l: 'Revenue', v: money(a.revenue) }, { l: 'T-shirt ₹', v: money(a.tshirtRevenue) }] as s (s.l)}
 					<div class="rounded-xl border border-neutral-800 bg-neutral-900 p-4">
 						<div class="text-2xl font-black text-emerald-400">{s.v}</div>
-						<div class="mt-1 text-xs text-neutral-400 uppercase tracking-wide">{s.l}</div>
+						<div class="mt-1 text-xs tracking-wide text-neutral-400 uppercase">{s.l}</div>
 					</div>
 				{/each}
 			</div>
 
-			<!-- category breakdown -->
-			<div class="mt-3 flex flex-wrap gap-2">
-				{#each Object.entries(stats.cats) as [cat, n] (cat)}
-					<span class="rounded-full border border-neutral-800 bg-neutral-900 px-3 py-1 text-xs">{cat}: <b class="text-emerald-400">{n}</b></span>
-				{/each}
+			<!-- charts -->
+			<div class="mt-5 grid gap-4 lg:grid-cols-3">
+				<!-- payment status donut -->
+				<div class="rounded-xl border border-neutral-800 bg-neutral-900 p-4">
+					<h3 class="mb-3 text-sm font-semibold text-neutral-300">Payment status</h3>
+					<div class="flex items-center gap-4">
+						<div class="relative size-28 shrink-0 rounded-full" style="background:{pieGradient}">
+							<div class="absolute inset-[18%] flex flex-col items-center justify-center rounded-full bg-neutral-900">
+								<span class="text-lg font-black">{a.total}</span>
+								<span class="text-[10px] text-neutral-400">total</span>
+							</div>
+						</div>
+						<div class="space-y-1 text-sm">
+							{#each PIE as p (p.k)}
+								<div class="flex items-center gap-2">
+									<span class="size-3 rounded-sm" style="background:{p.color}"></span>
+									<span class="text-neutral-300">{p.label}</span>
+									<b class="ml-auto">{a[p.k.toLowerCase() as 'done' | 'offline' | 'pending' | 'failed']}</b>
+								</div>
+							{/each}
+						</div>
+					</div>
+				</div>
+
+				<!-- free vs paid vs tshirt -->
+				<div class="rounded-xl border border-neutral-800 bg-neutral-900 p-4">
+					<h3 class="mb-3 text-sm font-semibold text-neutral-300">T-shirts & free vs paid</h3>
+					{#snippet bar2(label: string, yes: number, no: number, yesLabel: string, noLabel: string)}
+						{@const tot = yes + no || 1}
+						<div class="mb-3">
+							<div class="mb-1 flex justify-between text-xs text-neutral-400"><span>{label}</span></div>
+							<div class="flex h-6 overflow-hidden rounded-md">
+								<div class="flex items-center justify-center bg-emerald-500 text-xs font-semibold text-emerald-950" style="width:{(yes / tot) * 100}%">{yes}</div>
+								<div class="flex items-center justify-center bg-neutral-700 text-xs" style="width:{(no / tot) * 100}%">{no}</div>
+							</div>
+							<div class="mt-1 flex justify-between text-[11px] text-neutral-500"><span>{yesLabel}</span><span>{noLabel}</span></div>
+						</div>
+					{/snippet}
+					{@render bar2('T-shirt purchased', a.tshirtYes, a.tshirtNo, 'Wants T-shirt', 'No T-shirt')}
+					{@render bar2('Free vs paid', a.done, a.offline, 'Paid', 'Free (Narayanpur)')}
+				</div>
+
+				<!-- gender -->
+				<div class="rounded-xl border border-neutral-800 bg-neutral-900 p-4">
+					<h3 class="mb-3 text-sm font-semibold text-neutral-300">Gender</h3>
+					<div class="space-y-2">
+						{#each a.gender as [g, n], i (g)}
+							{@const max = Math.max(1, ...a.gender.map(([, v]) => v))}
+							<div>
+								<div class="mb-0.5 flex justify-between text-xs"><span class="text-neutral-300">{g}</span><b>{n}</b></div>
+								<div class="h-3 overflow-hidden rounded bg-neutral-800"><div class="h-full rounded" style="width:{(n / max) * 100}%;background:{barColors[i % barColors.length]}"></div></div>
+							</div>
+						{/each}
+					</div>
+				</div>
 			</div>
 
-			<!-- filters -->
-			<div class="mt-5 flex flex-wrap gap-3">
-				<input bind:value={search} placeholder="Search name / mobile / email / ID" class="flex-1 min-w-48 rounded-lg border border-neutral-700 bg-neutral-900 px-4 py-2 text-sm outline-none focus:border-emerald-500" />
+			<div class="mt-4 grid gap-4 lg:grid-cols-2">
+				<!-- category bars -->
+				<div class="rounded-xl border border-neutral-800 bg-neutral-900 p-4">
+					<h3 class="mb-3 text-sm font-semibold text-neutral-300">By race category</h3>
+					<div class="space-y-2">
+						{#each a.cats as [cat, n], i (cat)}
+							{@const max = Math.max(1, ...a.cats.map(([, v]) => v))}
+							<div>
+								<div class="mb-0.5 flex justify-between text-xs"><span class="text-neutral-300">{cat}</span><b>{n}</b></div>
+								<div class="h-3 overflow-hidden rounded bg-neutral-800"><div class="h-full rounded" style="width:{(n / max) * 100}%;background:{barColors[i % barColors.length]}"></div></div>
+							</div>
+						{/each}
+					</div>
+				</div>
+
+				<!-- t-shirt sizes + top cities -->
+				<div class="rounded-xl border border-neutral-800 bg-neutral-900 p-4">
+					<h3 class="mb-3 text-sm font-semibold text-neutral-300">T-shirt sizes</h3>
+					<div class="mb-4 grid grid-cols-5 gap-2 text-center">
+						{#each ['S', 'M', 'L', 'XL', 'XXL'] as sz (sz)}
+							{@const n = a.sizes.find(([s]) => s === sz)?.[1] ?? 0}
+							<div class="rounded-lg bg-neutral-800 py-2">
+								<div class="text-lg font-black text-emerald-400">{n}</div>
+								<div class="text-[11px] text-neutral-400">{sz}</div>
+							</div>
+						{/each}
+					</div>
+					<h3 class="mb-2 text-sm font-semibold text-neutral-300">Top cities / districts</h3>
+					<div class="space-y-1.5">
+						{#each a.cities as [city, n] (city)}
+							{@const max = Math.max(1, ...a.cities.map(([, v]) => v))}
+							<div class="flex items-center gap-2 text-xs">
+								<span class="w-28 shrink-0 truncate text-neutral-300">{city}</span>
+								<div class="h-2.5 flex-1 overflow-hidden rounded bg-neutral-800"><div class="h-full rounded bg-sky-500" style="width:{(n / max) * 100}%"></div></div>
+								<b class="w-6 text-right">{n}</b>
+							</div>
+						{/each}
+					</div>
+				</div>
+			</div>
+
+			<!-- daily registrations -->
+			<div class="mt-4 rounded-xl border border-neutral-800 bg-neutral-900 p-4">
+				<h3 class="mb-3 text-sm font-semibold text-neutral-300">Registrations per day</h3>
+				<div class="flex h-40 items-end gap-1 overflow-x-auto">
+					{#each a.days as [day, n] (day)}
+						<div class="flex min-w-6 flex-1 flex-col items-center gap-1">
+							<span class="text-[10px] text-neutral-400">{n}</span>
+							<div class="w-full rounded-t bg-emerald-500" style="height:{(n / maxDay) * 100}%" title="{day}: {n}"></div>
+							<span class="text-[9px] text-neutral-500">{day}</span>
+						</div>
+					{/each}
+				</div>
+			</div>
+
+			<!-- filters + table -->
+			<div class="mt-6 flex flex-wrap gap-3">
+				<input bind:value={search} placeholder="Search name / mobile / email / ID" class="min-w-48 flex-1 rounded-lg border border-neutral-700 bg-neutral-900 px-4 py-2 text-sm outline-none focus:border-emerald-500" />
 				<select bind:value={statusFilter} class="rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm">
 					<option value="ALL">All statuses</option>
-					<option value="DONE">Confirmed (DONE)</option>
+					<option value="DONE">Paid (DONE)</option>
 					<option value="PENDING">Pending</option>
 					<option value="OFFLINE">Free (OFFLINE)</option>
 					<option value="FAILED">Failed</option>
@@ -186,15 +314,10 @@
 			</div>
 			<p class="mt-2 text-sm text-neutral-400">Showing {filtered.length} of {rows.length}</p>
 
-			<!-- table -->
 			<div class="mt-2 overflow-x-auto rounded-xl border border-neutral-800">
 				<table class="w-full min-w-[900px] text-left text-sm">
 					<thead class="bg-neutral-900 text-neutral-400">
-						<tr>
-							{#each ['ID', 'Name', 'Mobile', 'Email', 'Gender', 'DOB', 'City', 'Category', 'T-shirt', 'Amount', 'Status', 'Registered'] as h (h)}
-								<th class="whitespace-nowrap px-3 py-2 font-medium">{h}</th>
-							{/each}
-						</tr>
+						<tr>{#each ['ID', 'Name', 'Mobile', 'Email', 'Gender', 'DOB', 'City', 'Category', 'T-shirt', 'Amount', 'Status', 'Registered'] as h (h)}<th class="whitespace-nowrap px-3 py-2 font-medium">{h}</th>{/each}</tr>
 					</thead>
 					<tbody>
 						{#each filtered as r (r.identification_number)}
