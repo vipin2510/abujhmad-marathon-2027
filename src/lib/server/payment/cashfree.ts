@@ -26,9 +26,9 @@ function headers() {
 export const cashfreeProvider: PaymentProvider = {
 	name: 'cashfree',
 	async createOrder(input) {
-		// Unique Cashfree order id per attempt; our registration id rides on the
-		// return URL (`rid`). `{order_id}` is substituted by Cashfree on return.
-		const cfOrderId = `${input.id}-${Date.now().toString(36)}`;
+		// Unique Cashfree order id per attempt. Uses "__" so the webhook can recover
+		// our registration id as cfOrderId.split('__')[0] (our ids contain '-').
+		const cfOrderId = `${input.id}__${Date.now().toString(36)}`;
 		const returnUrl = `${input.appUrl}/api/cashfree-return?rid=${encodeURIComponent(input.id)}&cfid={order_id}`;
 
 		const res = await fetch(`${base()}/orders`, {
