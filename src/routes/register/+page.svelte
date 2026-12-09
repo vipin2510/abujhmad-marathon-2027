@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
 	import {
 		Head,
 		VStack,
@@ -26,6 +27,7 @@
 	import {
 		EVENT,
 		PRICING,
+		TEST_FEE,
 		LEGEND_MIN_AGE,
 		ageOnRaceDay,
 		type Race,
@@ -77,19 +79,26 @@
 		}
 	});
 
+	const isTest = $derived(f.race === 'TEST');
 	const free = $derived(isFreeDistrict(f.city, f.is_from_narayanpur, f.pincode));
 	const category = $derived(
 		f.race && f.city && f.gender ? resolveCategory(f.city, f.gender, f.race) : ''
 	);
-	const fee = $derived(free ? 0 : PRICING.registrationFee);
-	const total = $derived(fee + (f.wants_tshirt ? PRICING.tshirtFee : 0));
-	const feeLines = $derived([
-		{ label: $t('reg.fee_line'), amount: fee },
-		...(f.wants_tshirt ? [{ label: $t('reg.tshirt_line'), amount: PRICING.tshirtFee }] : [])
-	]);
+	const fee = $derived(isTest ? TEST_FEE : free ? 0 : PRICING.registrationFee);
+	const total = $derived(isTest ? TEST_FEE : fee + (f.wants_tshirt ? PRICING.tshirtFee : 0));
+	const feeLines = $derived(
+		isTest
+			? [{ label: 'Test', amount: TEST_FEE }]
+			: [
+					{ label: $t('reg.fee_line'), amount: fee },
+					...(f.wants_tshirt ? [{ label: $t('reg.tshirt_line'), amount: PRICING.tshirtFee }] : [])
+				]
+	);
 
 	const stepNames = $derived([$t('reg.step_mobile'), $t('reg.step_about'), $t('reg.step_details')]);
 
+	// Hidden ₹1 test race — only via /register?test=1
+	const showTest = $derived(page.url.searchParams.has('test'));
 	const raceOptions = $derived([
 		{ value: '21K', label: $t('reg.race_21k'), description: $t('reg.race_21k_sub') },
 		{ value: '10K', label: $t('reg.race_10k'), description: $t('reg.race_10k_sub') },
@@ -97,7 +106,10 @@
 			value: 'LEGEND',
 			label: $t('reg.race_legend'),
 			description: $t('reg.race_legend_sub', { age: LEGEND_MIN_AGE })
-		}
+		},
+		...(showTest
+			? [{ value: 'TEST', label: 'Test Run · ₹1', description: 'Payment test only' }]
+			: [])
 	]);
 	const legend = $derived(f.race === 'LEGEND');
 
@@ -149,7 +161,7 @@
 				else if (age < LEGEND_MIN_AGE)
 					e.date_of_birth = $t('reg.legend_age_err', { age: LEGEND_MIN_AGE });
 			}
-			if (f.wants_tshirt && !f.t_shirt_size) e.t_shirt_size = $t('reg.tshirt_size_err');
+			if (!isTest && f.wants_tshirt && !f.t_shirt_size) e.t_shirt_size = $t('reg.tshirt_size_err');
 			if (!f.terms) e.terms = $t('reg.terms_err');
 		}
 		errors = e;

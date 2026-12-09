@@ -52,6 +52,8 @@ export async function notifyEventLoop(id: string): Promise<boolean> {
 	}
 	// Only confirmed runners: paid (DONE) or free (OFFLINE, amount 0).
 	if (r.payment_status !== 'DONE' && r.payment_status !== 'OFFLINE') return false;
+	// Never push the hidden ₹1 test category to EventLoop.
+	if ((r.race_category ?? '').startsWith('Test')) return false;
 
 	try {
 		const res = await fetch(API_URL, {

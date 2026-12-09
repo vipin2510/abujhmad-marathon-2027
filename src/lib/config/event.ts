@@ -53,8 +53,10 @@ export const ID_TYPES = [
 ] as const;
 
 // ---- Races (same fee for both; free for Narayanpur district) ----
-export const RACES = ['21K', '10K', 'LEGEND'] as const;
+// 'TEST' is a hidden ₹1 category for payment testing (shown only via ?test=1).
+export const RACES = ['21K', '10K', 'LEGEND', 'TEST'] as const;
 export type Race = (typeof RACES)[number];
+export const TEST_FEE = 1;
 
 /** Legend Run: the 21 km for runners aged 45+ on race day. */
 export const LEGEND_MIN_AGE = 45;
@@ -71,6 +73,7 @@ export function ageOnRaceDay(dob: string): number | null {
 // district split. The Legend Run is its own 21 km race for runners aged 45+.
 export function resolveCategory(city: string, gender: string, race: Race = '21K'): string {
 	const male = gender === 'Male' || gender === 'male';
+	if (race === 'TEST') return 'Test Run (₹1)';
 	if (race === '10K') return male ? 'Men 10 KM' : 'Women 10 KM';
 	if (race === 'LEGEND') return 'Legend Run 21 KM (45+)';
 	if (city === 'Narayanpur') return male ? 'Narayanpur Open 21 KM' : 'Narayanpur Women 21 KM';
@@ -84,6 +87,7 @@ export function resolveCategory(city: string, gender: string, race: Race = '21K'
  */
 export function bookingCode(race: Race, gender: string, city: string, fromNarayanpur: boolean): string {
 	const g = gender === 'Female' ? 'F' : 'M';
+	if (race === 'TEST') return 'Z' + g;
 	if (race === '10K') return 'T' + g;
 	if (race === 'LEGEND') return 'L' + g;
 	const d = fromNarayanpur || city === 'Narayanpur' ? 'N' : BASTAR_DISTRICTS.includes(city) ? 'B' : 'O';

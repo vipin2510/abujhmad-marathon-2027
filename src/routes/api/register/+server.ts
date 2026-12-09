@@ -6,6 +6,7 @@ import { notifyEventLoop } from '$lib/server/eventloop';
 import {
 	PRICING,
 	RACES,
+	TEST_FEE,
 	LEGEND_MIN_AGE,
 	ageOnRaceDay,
 	resolveCategory,
@@ -81,7 +82,10 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
 	};
 
 	const free = isFreeDistrict(d.city, d.is_from_narayanpur, d.pincode);
-	const amount = (free ? 0 : PRICING.registrationFee) + (d.wants_tshirt ? PRICING.tshirtFee : 0);
+	const amount =
+		d.race === 'TEST'
+			? TEST_FEE
+			: (free ? 0 : PRICING.registrationFee) + (d.wants_tshirt ? PRICING.tshirtFee : 0);
 	const race_category = resolveCategory(d.city, d.gender, d.race);
 	const prefix = bookingCode(d.race, d.gender, d.city, d.is_from_narayanpur);
 
