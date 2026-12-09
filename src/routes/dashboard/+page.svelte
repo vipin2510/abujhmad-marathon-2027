@@ -29,6 +29,8 @@
 	let rows = $state<Row[]>([]);
 	let search = $state('');
 	let statusFilter = $state('ALL');
+	let timeGran = $state<'hour' | 'day' | 'week'>('day');
+	let barW = $state(36);
 
 	async function load(pw: string) {
 		loading = true;
@@ -153,6 +155,32 @@
 		return `conic-gradient(${stops.join(',')})`;
 	});
 	const maxDay = $derived(Math.max(1, ...a.days.map(([, n]) => n)));
+
+	// Interactive registration-vs-time series (bucketed by hour/day/week).
+	function bucketLabel(iso: string, gran: 'hour' | 'day' | 'week'): string {
+		const d = new Date(iso);
+		if (gran === 'hour')
+			return d.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', hour12: false }) + 'h';
+		if (gran === 'week') {
+			const s = new Date(d);
+			s.setDate(s.getDate() - ((s.getDay() + 6) % 7)); // Monday
+			return s.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+		}
+		return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+	}
+	const series = $derived.by(() => {
+		const m = new Map<string, number>();
+		for (const r of [...rows].sort((x, y) => x.created_at.localeCompare(y.created_at))) {
+			const k = bucketLabel(r.created_at, timeGran);
+			m.set(k, (m.get(k) ?? 0) + 1);
+		}
+		let cum = 0;
+		return [...m.entries()].map(([label, n]) => ({ label, n, cum: (cum += n) }));
+	});
+	const sMaxN = $derived(Math.max(1, ...series.map((s) => s.n)));
+	const sMaxCum = $derived(Math.max(1, ...series.map((s) => s.cum)));
+	const labelStep = $derived(Math.max(1, Math.round(52 / barW)));
+	const CH = 200;
 </script>
 
 <svelte:head><title>Dashboard — AbujhMAD Marathon 2027</title><meta name="robots" content="noindex" /></svelte:head>
@@ -287,17 +315,42 @@
 				</div>
 			</div>
 
-			<!-- daily registrations -->
+			<!-- registrations vs time (zoomable + scrollable) -->
 			<div class="mt-4 rounded-xl border border-neutral-800 bg-neutral-900 p-4">
-				<h3 class="mb-3 text-sm font-semibold text-neutral-300">Registrations per day</h3>
-				<div class="flex h-40 items-end gap-1 overflow-x-auto">
-					{#each a.days as [day, n] (day)}
-						<div class="flex min-w-6 flex-1 flex-col items-center gap-1">
-							<span class="text-[10px] text-neutral-400">{n}</span>
-							<div class="w-full rounded-t bg-emerald-500" style="height:{(n / maxDay) * 100}%" title="{day}: {n}"></div>
-							<span class="text-[9px] text-neutral-500">{day}</span>
+				<div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+					<h3 class="text-sm font-semibold text-neutral-300">Registrations over time</h3>
+					<div class="flex items-center gap-2 text-xs">
+						<div class="flex overflow-hidden rounded-lg border border-neutral-700">
+							{#each ['hour', 'day', 'week'] as g (g)}
+								<button class="px-2.5 py-1 capitalize {timeGran === g ? 'bg-emerald-600 text-white' : 'text-neutral-300 hover:bg-neutral-800'}" onclick={() => (timeGran = g as 'hour' | 'day' | 'week')}>{g}</button>
+							{/each}
 						</div>
-					{/each}
+						<span class="text-neutral-500">zoom</span>
+						<button class="rounded border border-neutral-700 px-2 py-1 hover:bg-neutral-800" onclick={() => (barW = Math.max(12, barW - 8))} aria-label="zoom out">−</button>
+						<button class="rounded border border-neutral-700 px-2 py-1 hover:bg-neutral-800" onclick={() => (barW = Math.min(96, barW + 8))} aria-label="zoom in">+</button>
+					</div>
+				</div>
+				<div class="overflow-x-auto">
+					<svg width={Math.max(series.length * barW, 300)} height={CH + 30} class="block">
+						{#each series as s, i (s.label)}
+							{@const bh = (s.n / sMaxN) * CH}
+							<rect x={i * barW + 3} y={CH - bh} width={Math.max(2, barW - 6)} height={bh} rx="2" fill="#10b981" opacity="0.85">
+								<title>{s.label}: {s.n} new · total {s.cum}</title>
+							</rect>
+							{#if i % labelStep === 0}
+								<text x={i * barW + barW / 2} y={CH + 16} text-anchor="middle" font-size="9" fill="#9ca3af">{s.label}</text>
+							{/if}
+						{/each}
+						<polyline fill="none" stroke="#0ea5e9" stroke-width="2" points={series.map((s, i) => `${i * barW + barW / 2},${CH - (s.cum / sMaxCum) * CH}`).join(' ')} />
+						{#each series as s, i (s.label)}
+							<circle cx={i * barW + barW / 2} cy={CH - (s.cum / sMaxCum) * CH} r="2.5" fill="#0ea5e9"><title>{s.label}: total {s.cum}</title></circle>
+						{/each}
+					</svg>
+				</div>
+				<div class="mt-2 flex flex-wrap gap-4 text-xs text-neutral-400">
+					<span class="flex items-center gap-1"><span class="size-3 rounded-sm bg-emerald-500"></span> New per {timeGran}</span>
+					<span class="flex items-center gap-1"><span class="size-3 rounded-sm bg-sky-500"></span> Cumulative total ({a.total})</span>
+					<span class="text-neutral-500">scroll sideways to pan · use hour/day/week + −/+ to zoom</span>
 				</div>
 			</div>
 
