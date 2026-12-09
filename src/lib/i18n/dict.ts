@@ -67,14 +67,14 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'about.when_title': 'When and where',
 		'about.categories_title': 'Race categories',
 		'about.categories_body':
-			'Individual runners only. The 21 km has separate prizes for Open, Narayanpur district and Bastar division runners, for men and women. The 21 km Legend Run is a separate race for runners aged 45 and over. There are separate prizes for the 10 km, for men and women.',
+			'Individual runners only. The 21 km has separate prizes for Open, Narayanpur district and Bastar division runners, for men and women. The 21 km Legend Run is a separate race for runners aged 45 and over.',
 		'about.who_title': 'Who can run',
 		'about.who_body': 'Anyone aged 16 or older. Runners under 18 need a guardian’s consent.',
 
 		// ---- prizes ----
 		'prizes.lead': '{total} in prize money. Ten places are paid in every category.',
 		'prizes.note':
-			'21 km prizes are the same as in 2026. The 10 km and Legend Run prizes are new for 2027. Total prize money of {total} is provided by the Khel Vibhag.',
+			'21 km prizes are the same as in 2026. The Legend Run prizes are new for 2027. Total prize money of {total} is provided by the Khel Vibhag.',
 		'prizes.group_total': 'Category total',
 		'prizes.place': 'Place',
 		'prizes.amount': 'Prize',
@@ -175,7 +175,7 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'race.narayanpur_desc': 'Only for runners from Narayanpur district.',
 		'race.bastar_desc': 'For runners from the other districts of Bastar division.',
 		'race.legend_desc': 'The 21 km for runners aged 45 and over on race day.',
-		'race.10k_desc': 'A shorter race with its own prizes for men and women.',
+		'race.10k_desc': 'A shorter race, open to men and women.',
 		'race.prize': '{amount} in prizes',
 		'race.total': 'Total prize money',
 		'race.day': 'Race day',
@@ -394,7 +394,7 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'about.when_title': 'कब और कहाँ',
 		'about.categories_title': 'दौड़ की श्रेणियाँ',
 		'about.categories_body':
-			'केवल व्यक्तिगत धावक। 21 किमी में ओपन, नारायणपुर ज़िला और बस्तर संभाग के धावकों को पुरुष और महिला वर्ग में अलग-अलग इनाम मिलते हैं। 21 किमी लेजेंड रन 45 वर्ष और उससे अधिक आयु के धावकों की अलग दौड़ है। 10 किमी में पुरुष और महिला वर्ग के अलग इनाम हैं।',
+			'केवल व्यक्तिगत धावक। 21 किमी में ओपन, नारायणपुर ज़िला और बस्तर संभाग के धावकों को पुरुष और महिला वर्ग में अलग-अलग इनाम मिलते हैं। 21 किमी लेजेंड रन 45 वर्ष और उससे अधिक आयु के धावकों की अलग दौड़ है।',
 		'about.who_title': 'कौन दौड़ सकता है',
 		'about.who_body':
 			'16 साल या उससे बड़ा कोई भी व्यक्ति। 18 साल से कम उम्र के धावकों को अभिभावक की सहमति चाहिए।',
@@ -402,7 +402,7 @@ export const dict: Record<Locale, Record<string, string>> = {
 		// ---- prizes ----
 		'prizes.lead': '{total} की इनामी राशि। हर श्रेणी में पहले दस स्थानों को इनाम।',
 		'prizes.note':
-			'21 किमी के इनाम 2026 के समान हैं। 10 किमी और लेजेंड रन के इनाम 2027 में नए हैं। कुल {total} की इनामी राशि खेल विभाग की ओर से।',
+			'21 किमी के इनाम 2026 के समान हैं। लेजेंड रन के इनाम 2027 में नए हैं। कुल {total} की इनामी राशि खेल विभाग की ओर से।',
 		'prizes.group_total': 'श्रेणी की कुल राशि',
 		'prizes.place': 'स्थान',
 		'prizes.amount': 'इनाम',
@@ -497,7 +497,7 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'race.narayanpur_desc': 'सिर्फ़ नारायणपुर ज़िले के धावकों के लिए।',
 		'race.bastar_desc': 'बस्तर संभाग के अन्य ज़िलों के धावकों के लिए।',
 		'race.legend_desc': 'दौड़ के दिन 45 वर्ष या उससे अधिक आयु के धावकों के लिए 21 किमी।',
-		'race.10k_desc': 'छोटी दौड़, पुरुष और महिला वर्ग के अलग इनाम।',
+		'race.10k_desc': 'छोटी दौड़, पुरुष और महिला दोनों के लिए।',
 		'race.prize': '{amount} के इनाम',
 		'race.total': 'कुल पुरस्कार राशि',
 		'race.day': 'दौड़ का दिन',

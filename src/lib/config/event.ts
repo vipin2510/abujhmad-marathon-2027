@@ -105,7 +105,6 @@ export function isFreeDistrict(city: string, fromNarayanpur: boolean, pincode = 
 // ---- Prize pool (2027 sheet: 21 km as in 2026, Team Run removed, 10 km + 21 km Legend Run age 45+ added) ----
 export const PRIZE_TOTAL_LAKH = 15; // shown as ₹15 lakh via i18n 'common.lakh'
 const PRIZES_21K = [100000, 50000, 20000, 15000, 10000, 5000, 4000, 3000, 2500, 2000];
-const PRIZES_10K = [40000, 20000, 10000, 6000, 4000, 3500, 2500, 2000, 1500, 1000];
 const PRIZES_LEGEND = Array<number>(10).fill(5000);
 
 /** Prize groups → divisions → ten paid places. Copy keys live under `prizes.*`. */
@@ -129,13 +128,6 @@ export const PRIZE_GROUPS = [
 		divisions: [
 			{ key: 'prizes.div.open', prizes: PRIZES_21K },
 			{ key: 'prizes.div.women', prizes: PRIZES_21K }
-		]
-	},
-	{
-		key: 'prizes.cat.10k',
-		divisions: [
-			{ key: 'prizes.div.men', prizes: PRIZES_10K },
-			{ key: 'prizes.div.women', prizes: PRIZES_10K }
 		]
 	},
 	{
@@ -196,7 +188,7 @@ export const RACE_CARDS = [
 	}
 ].map((c) => ({
 	...c,
-	prize: PRIZE_GROUPS.find((g) => g.key === c.group)!.total
+	prize: PRIZE_GROUPS.find((g) => g.key === c.group)?.total ?? 0
 }));
 
 // ---- Schedule (TODO(2027): confirm) ----

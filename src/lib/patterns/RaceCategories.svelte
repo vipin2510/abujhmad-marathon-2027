@@ -54,9 +54,11 @@
 									<HStack spacing="xs">
 										{#each race.chips as chip (chip)}<Badge>{$t(chip)}</Badge>{/each}
 									</HStack>
-									<Text variant="callout" weight="semibold" tabular>
-										{$t('race.prize', { amount: formatRupees(race.prize) })}
-									</Text>
+									{#if race.prize > 0}
+										<Text variant="callout" weight="semibold" tabular>
+											{$t('race.prize', { amount: formatRupees(race.prize) })}
+										</Text>
+									{/if}
 								</HStack>
 							</VStack>
 						</Box>
