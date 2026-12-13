@@ -1,4 +1,5 @@
-import adapter from '@sveltejs/adapter-vercel';
+import adapterVercel from '@sveltejs/adapter-vercel';
+import adapterNode from '@sveltejs/adapter-node';
 import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, loadEnv } from 'vite';
@@ -7,6 +8,10 @@ export default defineConfig(({ mode }) => {
 	// Load .env (all keys, no prefix filter) into process.env so server code can
 	// read it in dev & build. On Vercel the vars are already in process.env.
 	Object.assign(process.env, loadEnv(mode, process.cwd(), ''));
+
+	// ADAPTER=node → standalone Node server (VPS). Otherwise Vercel (default).
+	const adapter =
+		process.env.ADAPTER === 'node' ? adapterNode() : adapterVercel({ regions: ['bom1'] });
 
 	return {
 		plugins: [
@@ -17,9 +22,7 @@ export default defineConfig(({ mode }) => {
 					runes: ({ filename }) =>
 						filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 				},
-				// Run serverless functions in Mumbai — co-located with Supabase,
-				// Razorpay and EventLoop (all in India) to cut cross-region latency.
-				adapter: adapter({ regions: ['bom1'] }),
+				adapter,
 				alias: { $lib: 'src/lib' }
 			})
 		]
