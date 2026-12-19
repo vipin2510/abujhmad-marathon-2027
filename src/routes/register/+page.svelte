@@ -101,7 +101,8 @@
 	const showTest = $derived(page.url.searchParams.has('test'));
 	const raceOptions = $derived([
 		{ value: '21K', label: $t('reg.race_21k'), description: $t('reg.race_21k_sub') },
-		{ value: '10K', label: $t('reg.race_10k'), description: $t('reg.race_10k_sub') },
+		// 10 km hidden from the website for now — re-add this line to restore it.
+		// { value: '10K', label: $t('reg.race_10k'), description: $t('reg.race_10k_sub') },
 		{
 			value: 'LEGEND',
 			label: $t('reg.race_legend'),

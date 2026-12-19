@@ -8,7 +8,7 @@
 
 	const SITE = 'https://www.runabhujhmad.in';
 	const DEFAULT_DESC =
-		"AbujhMAD Marathon 2027 — Central India's biggest half marathon, ₹15 lakh prize pool. 21 km, 10 km & Legend Run in Narayanpur, Chhattisgarh. Free for Narayanpur district runners.";
+		"AbujhMAD Marathon 2027 — Central India's biggest half marathon, ₹15 lakh prize pool. 21 km & Legend Run in Narayanpur, Chhattisgarh. Free for Narayanpur district runners.";
 
 	const full = $derived(
 		title

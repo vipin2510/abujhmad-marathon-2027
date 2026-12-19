@@ -181,16 +181,17 @@ export const RACE_CARDS = [
 		desc: 'race.legend_desc',
 		chips: ['prizes.div.45'],
 		group: 'prizes.cat.legend'
-	},
-	{
-		n: '05',
-		kind: 'race.kind.10k',
-		km: 10,
-		title: 'race.kind.10k',
-		desc: 'race.10k_desc',
-		chips: ['prizes.div.men', 'prizes.div.women'],
-		group: 'prizes.cat.10k'
 	}
+	// 10 km hidden from the website for now — re-add this card to restore it:
+	// {
+	// 	n: '05',
+	// 	kind: 'race.kind.10k',
+	// 	km: 10,
+	// 	title: 'race.kind.10k',
+	// 	desc: 'race.10k_desc',
+	// 	chips: ['prizes.div.men', 'prizes.div.women'],
+	// 	group: 'prizes.cat.10k'
+	// }
 ].map((c) => ({
 	...c,
 	prize: PRIZE_GROUPS.find((g) => g.key === c.group)?.total ?? 0

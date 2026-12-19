@@ -37,7 +37,7 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'event.venue': 'Narayanpur, Chhattisgarh',
 		'event.start_point': 'High School Ground',
 		'event.distance': 'Half marathon, 21 km',
-		'event.distances': 'Half marathon (21 km) and 10 km run',
+		'event.distances': 'Half marathon (21 km)',
 		'event.edition': '6th edition',
 
 		// ---- home ----
@@ -46,7 +46,7 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'home.cta': 'Register now',
 		'home.hero_secondary': 'About the race',
 		'home.facts_label': 'Race facts',
-		'home.fact_distance': 'Half marathon, plus a 10 km run',
+		'home.fact_distance': 'Half marathon (21 km)',
 		'home.fact_date': 'Flag-off at {time}',
 		'home.fact_prize': 'Prize money across 5 categories',
 		'home.fact_free_value': 'Free',
@@ -364,7 +364,7 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'event.venue': 'नारायणपुर, छत्तीसगढ़',
 		'event.start_point': 'हाई स्कूल ग्राउंड',
 		'event.distance': 'हाफ़ मैराथन, 21 किमी',
-		'event.distances': 'हाफ़ मैराथन (21 किमी) और 10 किमी दौड़',
+		'event.distances': 'हाफ़ मैराथन (21 किमी)',
 		'event.edition': '6वाँ संस्करण',
 
 		// ---- home ----
@@ -373,7 +373,7 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'home.cta': 'अभी रजिस्टर करें',
 		'home.hero_secondary': 'दौड़ के बारे में',
 		'home.facts_label': 'दौड़ की जानकारी',
-		'home.fact_distance': 'हाफ़ मैराथन, साथ में 10 किमी दौड़',
+		'home.fact_distance': 'हाफ़ मैराथन (21 किमी)',
 		'home.fact_date': 'सुबह {time} बजे शुरुआत',
 		'home.fact_prize': '5 श्रेणियों में इनामी राशि',
 		'home.fact_free_value': 'मुफ़्त',
