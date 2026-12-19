@@ -10,13 +10,18 @@ export const EVENT = {
 	edition: '6th Edition',
 	year: 2027,
 	// Date & venue from the official category-reveal poster. TODO: confirm flag-off time.
-	dateISO: '2026-12-27T06:00:00+05:30',
-	dateLabel: '27 December 2026',
-	bibExpoLabel: '25 December 2026 onwards',
+	dateISO: '2027-01-10T06:00:00+05:30',
+	dateLabel: '10 January 2027',
+	bibExpoLabel: '8 January 2027 onwards',
 	venue: 'Narayanpur, Chhattisgarh',
 	startPoint: 'High School Ground',
 	supportEmail: 'support@runabhujhmad.in',
 	supportPhone: '+91 94791 50759',
+	// Query / helpline contacts shown in the contact list.
+	queryContacts: [
+		{ name: 'गणेश यादव', phone: '+91 75872 36652' },
+		{ name: 'नरेंद्र मेश्राम', phone: '+91 83198 81829' }
+	],
 	instagram: 'https://instagram.com/abujhmad_marathon',
 	// 'OPEN' | 'CLOSED' | 'MAINTENANCE' — gate the registration flow
 	registrationStatus: 'OPEN' as 'OPEN' | 'CLOSED' | 'MAINTENANCE'

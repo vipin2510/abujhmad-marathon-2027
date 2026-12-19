@@ -18,6 +18,12 @@
 			value: EVENT.supportPhone,
 			href: `tel:${EVENT.supportPhone.replace(/\s/g, '')}`
 		},
+		...EVENT.queryContacts.map((c) => ({
+			icon: 'phone' as IconName,
+			label: c.name,
+			value: c.phone,
+			href: `tel:${c.phone.replace(/\s/g, '')}`
+		})),
 		{
 			icon: 'pin',
 			label: $t('contact.venue'),
@@ -27,7 +33,7 @@
 </script>
 
 <VStack as="ul" spacing="none" border="top">
-	{#each items as item (item.icon)}
+	{#each items as item (item.value)}
 		<HStack as="li" spacing="md" paddingY="md" border="bottom" align="start">
 			<Icon name={item.icon} size="lg" tone="accent" />
 			<VStack spacing="none">
