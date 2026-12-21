@@ -18,16 +18,25 @@ export const GET: RequestHandler = async ({ request }) => {
 	const pw = request.headers.get('x-admin-password') ?? '';
 	if (!passwordOk(pw)) error(401, 'Unauthorized');
 
-	const { data, error: dbErr } = await db()
-		.from(REG_TABLE)
-		.select(
-			'identification_number, first_name, last_name, email, mobile, gender, date_of_birth, pincode, state, city, blood_group, race_category, t_shirt_size, wants_tshirt, is_from_narayanpur, is_international, amount, payment_status, created_at, meta'
-		)
-		.order('created_at', { ascending: false });
-
-	if (dbErr) {
-		console.error('[admin/registrations]', dbErr);
-		error(500, 'Could not load registrations');
+	// PostgREST caps each response at ~1000 rows, so page through until the
+	// table is exhausted — otherwise the dashboard silently sees only a slice.
+	const COLUMNS =
+		'identification_number, first_name, last_name, email, mobile, gender, date_of_birth, pincode, state, city, blood_group, race_category, t_shirt_size, wants_tshirt, is_from_narayanpur, is_international, amount, payment_status, created_at, meta';
+	const PAGE = 1000;
+	const rows: unknown[] = [];
+	for (let from = 0; ; from += PAGE) {
+		const { data, error: dbErr } = await db()
+			.from(REG_TABLE)
+			.select(COLUMNS)
+			.order('created_at', { ascending: false })
+			.range(from, from + PAGE - 1);
+		if (dbErr) {
+			console.error('[admin/registrations]', dbErr);
+			error(500, 'Could not load registrations');
+		}
+		if (!data || data.length === 0) break;
+		rows.push(...data);
+		if (data.length < PAGE) break;
 	}
-	return json({ rows: data ?? [] });
+	return json({ rows });
 };
