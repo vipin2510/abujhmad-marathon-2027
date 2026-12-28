@@ -20,8 +20,10 @@ export const GET: RequestHandler = async ({ request }) => {
 
 	// PostgREST caps each response at ~1000 rows, so page through until the
 	// table is exhausted — otherwise the dashboard silently sees only a slice.
+	// NOTE: `meta` (cookies/IP/UA) is intentionally excluded — the dashboard never
+	// uses it and it bloated the payload to ~5 MB / 40 s, timing out the browser.
 	const COLUMNS =
-		'identification_number, first_name, last_name, email, mobile, gender, date_of_birth, pincode, state, city, blood_group, race_category, t_shirt_size, wants_tshirt, is_from_narayanpur, is_international, amount, payment_status, created_at, meta';
+		'identification_number, first_name, last_name, email, mobile, gender, date_of_birth, pincode, state, city, blood_group, race_category, t_shirt_size, wants_tshirt, is_from_narayanpur, is_international, amount, payment_status, created_at';
 	const PAGE = 1000;
 	const rows: unknown[] = [];
 	for (let from = 0; ; from += PAGE) {
