@@ -22,6 +22,7 @@
 	} from '$lib/ui';
 	import RegistrationLayout from '$lib/patterns/RegistrationLayout.svelte';
 	import RegistrationSummary from '$lib/patterns/RegistrationSummary.svelte';
+	import TShirt3D from '$lib/patterns/TShirt3D.svelte';
 	import { t } from '$lib/i18n';
 	import { collectClientMeta } from '$lib/meta';
 	import {
@@ -392,6 +393,11 @@
 				</FormSection>
 
 				<FormSection icon="shirt" title={$t('reg.sec_kit')}>
+					{#if !isTest}
+						<div class="tshirt-preview">
+							<TShirt3D />
+						</div>
+					{/if}
 					<Checkbox bind:checked={f.wants_tshirt}>
 						{$t('reg.want_tshirt', { fee: formatRupees(PRICING.tshirtFee) })}
 					</Checkbox>
@@ -448,3 +454,12 @@
 </RegistrationLayout>
 
 {#if order}<PaymentRedirect url={order.url} fields={order.fields} />{/if}
+
+<style>
+	/* Keep the 3D preview a sensible size inside the form column. */
+	.tshirt-preview {
+		max-width: 20rem;
+		margin: 0 auto 0.25rem;
+		width: 100%;
+	}
+</style>

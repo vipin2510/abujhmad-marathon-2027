@@ -184,6 +184,11 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'home.eyebrow_past': 'Since 2019',
 		'home.eyebrow_weekend': 'Beyond race day',
 		'home.eyebrow_partners': 'Partners',
+		'home.tshirt_eyebrow': 'Official merchandise',
+		'home.tshirt_title': 'The 2027 finisher T-shirt',
+		'home.tshirt_body':
+			'Teal and coral, made for the AbujhMAD trails. Drag to spin it around and see it from every angle. Add it to your registration for {fee}.',
+		'home.tshirt_cta': 'Register & add yours',
 		'home.legacy_title': 'Past editions',
 		'home.legacy_lead':
 			'Five editions since 2019. Here are the last two race days, from the start arch before dawn to the finish line.',
@@ -506,6 +511,11 @@ export const dict: Record<Locale, Record<string, string>> = {
 		'home.eyebrow_past': '2019 से',
 		'home.eyebrow_weekend': 'दौड़ से आगे',
 		'home.eyebrow_partners': 'साझेदार',
+		'home.tshirt_eyebrow': 'आधिकारिक मर्चेंडाइज़',
+		'home.tshirt_title': '2027 फ़िनिशर टी-शर्ट',
+		'home.tshirt_body':
+			'टील और कोरल रंग, अबूझमाड़ की राहों के लिए बनी। घुमाकर हर कोण से देखें। रजिस्ट्रेशन के साथ {fee} में जोड़ें।',
+		'home.tshirt_cta': 'रजिस्टर करें और जोड़ें',
 		'home.legacy_title': 'पिछले संस्करण',
 		'home.legacy_lead':
 			'2019 से पाँच संस्करण। ये हैं पिछले दो दौड़ के दिन, भोर से पहले स्टार्ट गेट से फ़िनिश लाइन तक।',

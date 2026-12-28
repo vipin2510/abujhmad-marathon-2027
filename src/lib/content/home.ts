@@ -3,6 +3,7 @@
 import Hero from '$lib/patterns/Hero.svelte';
 import RaceFacts from '$lib/patterns/RaceFacts.svelte';
 import RaceCategories from '$lib/patterns/RaceCategories.svelte';
+import TShirtShowcase from '$lib/patterns/TShirtShowcase.svelte';
 import RaceStory from '$lib/patterns/RaceStory.svelte';
 import LegacySection from '$lib/patterns/LegacySection.svelte';
 import MoreThanARace from '$lib/patterns/MoreThanARace.svelte';
@@ -13,6 +14,7 @@ export const HOME_SECTIONS = [
 	Hero,
 	RaceFacts,
 	RaceCategories,
+	TShirtShowcase,
 	RaceStory,
 	LegacySection,
 	MoreThanARace,
